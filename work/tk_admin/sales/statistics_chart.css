@@ -163,7 +163,7 @@ input,textarea,button,select {font-family: inherit;}
 
 /* 그래프 */
 body.statistics_chart_page { min-width:0; padding:40px 20px 60px; background:var(--basic-bg); }
-.chart_wrap { max-width:1440px; margin:0 auto; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; }
+.chart_wrap {  margin:0 auto; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; }
 .chart_wrap .card { min-width:0; padding:24px;border-radius:16px; box-shadow: var(--box-shadow); background:var(--basic-white); }
 .chart_wrap .wide { grid-column:1/-1; }
 .chart_wrap .title_box { display: flex;  align-items: center;  justify-content: space-between;  gap: 12px; margin-bottom: 24px;}
@@ -194,12 +194,13 @@ body.statistics_chart_page { min-width:0; padding:40px 20px 60px; background:var
 .switch_box.reverse { flex-direction: row-reverse;}
 .chart_wrap .chart_controls select { appearance: none;  font-size: 13px;  color: var(--basic-black);  width: 150px;  height: 36px;  padding: 0 26px 0 10px;  background: url(https://funkoreatrip.com/org/img/select_arrow.png) no-repeat right 10px center / 16px var(--basic-white); border: 1px solid var(--basic-border);  border-radius: 6px;  cursor: pointer;}
 .chart_wrap .scroll { width:100%; overflow-x:auto; padding-bottom:4px; }
-.chart_wrap .chart { min-width:920px; padding:12px 10px 4px 80px; }
+.chart_wrap .chart { min-width:920px; padding:12px 64px 4px 80px; }
 .chart_wrap .plot { position:relative; display:flex; height:265px; align-items:flex-end; border-bottom:1px solid var(--basic-lightgray); background:repeating-linear-gradient(to top, var(--basic-border) 0 1px, transparent 1px 20%); border-top: 1px solid var(--basic-border); }
 .chart_wrap .axis_labelbox { position: absolute;  right: calc(100% + 16px);  top: -0.5em;  display: flex; flex-direction: column-reverse; justify-content: space-between;    width: 64px; height: calc(100% + 1em);  font-size: 11px; line-height: 1;  color: var(--basic-middlegray); text-align: right;}
 .chart_wrap .columns { display:flex; width:100%; height:100%; }
 .chart_wrap .col { position:relative; flex:1; min-width:0; height:100%; display:flex; justify-content:center; align-items:flex-end; gap:4px; padding:0 3px; }
 .chart_wrap .col:hover,.chart_wrap .col:focus-within { background:rgba(8,107,241,.055); }
+.chart_wrap .chart7 .col:hover,.chart_wrap .chart7 .col:focus-within { background:rgba(105,65,198,.055); }
 .chart_wrap .bar { width:30px; max-width:45%; height:var(--bar-height); flex:none; background:var(--bar-color,var(--brand-primary)); border-radius:6px 6px 0 0; }
 .chart_wrap .month_row,.chart_wrap .rate_row { display:flex; text-align:center; font-size:11px; padding-top:10px; }
 .chart_wrap .month_row span,.chart_wrap .rate_row span {flex:1; min-width:0; color:var(--basic-middlegray); white-space:nowrap;}
@@ -215,25 +216,25 @@ body.statistics_chart_page { min-width:0; padding:40px 20px 60px; background:var
 .chart_wrap .chart_legend {display:flex;align-items:center;justify-content:center;gap:20px;flex-wrap:wrap;margin-top:16px;font-size:12px;color:var(--basic-darkgray);}
 .chart_wrap .chart_legend span {display:inline-flex;align-items:center;gap:7px;}
 .chart_wrap .chart_legend i {width:10px;height:10px;display:inline-block;background:var(--dot);border-radius:50%;}
-.chart_wrap .trend .bar--repeat {display:none;background:var(--state-success);min-width:2px;}
-.chart_wrap .trend.on .bar--repeat:not([data-missing]) {display:block;}
-.chart_wrap .trend .chart_legend .repeat-dot {opacity:.45;}
-.chart_wrap .trend.on .chart_legend .repeat-dot {opacity:1;}
-.chart_wrap .sales .chart {padding-left:80px;}
-.chart_wrap .sales .bar {width:24px;max-width:40%;}
-.chart_wrap .sales .bar--previous {background:var(--primary-primary300);}
-.chart_wrap .sales .bar--current {background:var(--brand-primary);}
-.chart_wrap .sales .bar--repeat {display:none;background:var(--state-success);min-width:2px;}
-.chart_wrap .sales .bar--rate {display:none;background:var(--state-success);}
-.chart_wrap .sales .bar--rate.down {background:var(--state-error);}
-.chart_wrap .sales.on .bar--rate {display:block;}
-.chart_wrap .sales.on .bar--rate:not(.no-data) {min-height:0.25rem;}
-.chart_wrap .sales.on .bar--rate.no-data {visibility:hidden;}
-.chart_wrap .sales.on .bar {width:1.2rem;max-width:28%;}
 
-.chart_wrap .sales.on .bar--repeat:not([data-missing]) {display:block;}
-.chart_wrap .sales .chart_legend .repeat-dot {opacity:.45;}
-.chart_wrap .sales.on .chart_legend .repeat-dot {opacity:1;}
+.chart_wrap .barchart .bar {width:24px;max-width:40%;}
+.chart_wrap .barchart .bar--previous {background:var(--primary-primary300);}
+.chart_wrap .barchart .bar--current {background:var(--brand-primary);}
+.chart_wrap .barchart.chart7 .bar--previous {background:var(--pastel-pp);}
+.chart_wrap .barchart.chart7 .bar--current {background:var(--badge-pp-color);}
+.chart_wrap .rate_axisbox { position:absolute; left:calc(100% + 16px); top:-0.5em; display:flex; flex-direction:column-reverse; justify-content:space-between; width:48px; height:calc(100% + 1em); font-size:11px; line-height:1; color:var(--basic-middlegray); text-align:left; opacity: 0; transition: var(--transition);}
+.chart_wrap .rate_line { position:absolute; left:0; top:0; width:100%; height:100%; overflow:visible; pointer-events:none; opacity: 0; transition: var(--transition); }
+.chart_wrap .rate_line line { stroke:var(--state-success); stroke-width:2; stroke-linecap:round; }
+.chart_wrap .rate_dot { position:absolute; left:50%; bottom:var(--rate-pos); width:10px; height:10px; transform:translate(-50%,50%); border-radius:50%; background:var(--state-success); border:2px solid var(--basic-white); pointer-events:none; opacity: 0; transition: var(--transition);}
+.chart_wrap .barchart.on .rate_axisbox {opacity: 1; }
+.chart_wrap .barchart.on .rate_line,.chart_wrap .barchart.on .rate_dot { display:block; }
+.chart_wrap .barchart.on .rate_line,.chart_wrap .barchart.on .rate_dot { opacity: 1;  }
+.chart_wrap .barchart .bar--repeat {display:none;background:var(--state-success);min-width:2px;}
+
+.chart_wrap .barchart.on .bar--repeat:not([data-missing]) {display:block;}
+.chart_wrap .barchart .chart_legend .repeat-dot {opacity:.45;}
+.chart_wrap .barchart.on .chart_legend .repeat-dot {opacity:1;}
+
 .chart_wrap .rate_row {margin-top:7px; padding-top:9px; border-top:1px solid var(--basic-border2);}
 .chart_wrap .rate_row .up{color:var(--state-success);font-weight:700;}
 .chart_wrap .rate_row .down{color:var(--state-error);font-weight:700;}
