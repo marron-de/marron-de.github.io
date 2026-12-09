@@ -1,161 +1,161 @@
-<!DOCTYPE html>
-<html lang="en">
+<?php
+	include $_SERVER['DOCUMENT_ROOT'].'/admin/top.php';
+	$toMonth	= date("Y-m", time());		/* 이번달 */
 
-<head>
+	/* ============================================================
+	 * 공통 함수
+	 * ========================================================== */
+	function h($s) { return htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8'); }
 
-	<meta charset="UTF-8">
-	<meta http-equiv="X-UA-Compatible" content="IE=edge">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>그래프</title>
+	/* 55.0 -> "55", 12.5 -> "12.5" */
+	function numFmt($v) {
+		$v = round((float)$v, 1);
+		return (floor($v) == $v) ? (string)(int)$v : (string)$v;
+	}
 
-	<!-- Phosphor Icons -->
-	<script src="https://unpkg.com/@phosphor-icons/web"></script>
+	/* 밝은 색이면 true (원형 안 퍼센트 글자를 어둡게 처리) */
+	function isLight($hex) {
+		$hex = ltrim($hex, '#');
+		$r = hexdec(substr($hex, 0, 2));
+		$g = hexdec(substr($hex, 2, 2));
+		$b = hexdec(substr($hex, 4, 2));
+		return (0.299 * $r + 0.587 * $g + 0.114 * $b) > 160;
+	}
 
-	<!-- CSS -->
-	<link rel="stylesheet" href="statistics_chart.css">
+	/* 증감률 계산 (전년이 0이면 0%) */
+	function calcRate($c, $p) { return $p > 0 ? ($c - $p) / $p * 100 : 0; }
 
-	<!-- Font -->
-	<link rel="preconnect" href="https://fonts.googleapis.com">
-	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link
-		href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100..900&family=Noto+Sans+SC:wght@100..900&family=Noto+Sans+TC:wght@100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
-		rel="stylesheet">
+	/* 증감률 텍스트 / class */
+	function rateText($r) {
+		$r = (int)round($r);
+		if ($r === 0) return '0%';
+		return ($r > 0 ? '+' : '-') . number_format(abs($r)) . '%';
+	}
+	function rateClass($r) {
+		$r = (int)round($r);
+		return $r > 0 ? 'up' : ($r < 0 ? 'down' : 'none');
+	}
 
-</head>
+	/* 세로축 눈금 간격: 5칸으로 나눠 떨어지는 보기 좋은 값 */
+	function niceStep($max) {
+		if ($max <= 0) return 1;
+		$raw  = $max / 5;
+		$exp  = floor(log10($raw));
+		$base = pow(10, $exp);
+		foreach ([1, 2, 4, 5, 6, 8, 10] as $m) {
+			if ($raw <= $m * $base) return $m * $base;
+		}
+		return 10 * $base;
+	}
 
-<body class="statistics_chart_page" data-theme="light">
+	/* 증감률 축: [최소값, 간격]  (눈금 6개 = 5칸) */
+	function rateAxis($rates) {
+		$minR = min(0, min($rates));
+		$maxR = max(0, max($rates));
+		$steps = [10, 20, 25, 50, 100, 200, 400, 500, 1000, 2000, 4000, 5000, 10000, 20000, 50000, 100000];
+		foreach ($steps as $s) {
+			$low  = $minR < 0 ? (int)ceil(-$minR / $s) : 0;
+			$high = (int)ceil($maxR / $s);
+			if ($low + $high <= 5) {
+				return [-$low * $s, $s];
+			}
+		}
+		return [0, end($steps)];
+	}
 
+	/* ------------------------------------------------------------
+	 * 원형 그래프 1개 출력
+	 *   $no     : chart 번호 (1~6)
+	 *   $labels : 항목명 배열
+	 *   $values : 비율(%) 배열
+	 *   $colors : 색상 배열 (항목 수보다 적으면 반복)
+	 * ---------------------------------------------------------- */
+	function renderPie($no, $title, $labels, $values, $colors) {
+		$n = count($labels);
+		$grad = [];
+		$spans = '';
+		$legend = '';
+		$aria = [];
+		$cum = 0;
 
-	<div id="wrap" class="chart_wrap">
+		for ($i = 0; $i < $n; $i++) {
+			$v     = (float)$values[$i];
+			$color = $colors[$i % count($colors)];
+			$grad[] = $color.' '.round($cum, 2).'% '.round($cum + $v, 2).'%';
 
-		<!-- 01. 국가별 -->
-		<section class="card pie_card chart1">
+			// 퍼센트 글자 위치 (조각의 중간 각도)
+			$mid = ($cum + $v / 2) * 3.6 * M_PI / 180;
+			$r   = $v >= 10 ? 35 : 30;
+			$x   = 50 + $r * sin($mid);
+			$y   = 50 - $r * cos($mid);
+			$dark = isLight($color) ? ' dark' : '';
+			$spans .= '<span class="percent'.$dark.'" style="--x:'.round($x, 1).'%;--y:'.round($y, 1).'%">'.numFmt($v).'%</span>'."\n\t\t\t\t\t";
+
+			$legend .= '<li style="--dot:'.h($color).'"><i class="legend_dot"></i><span class="legend_name">'.h($labels[$i]).'</span><strong>'.numFmt($v).'%</strong></li>'."\n\t\t\t\t\t";
+			$aria[]  = $labels[$i].' '.numFmt($v).'%';
+			$cum += $v;
+		}
+		if ($cum < 100 && $n > 0) {			// 합이 100% 미만이면 나머지는 회색
+			$grad[] = '#eeeeee '.round($cum, 2).'% 100%';
+		}
+		if ($n === 0) $grad[] = '#eeeeee 0% 100%';
+		?>
+		<section class="card pie_card chart<?= $no ?>">
 			<div class="title_box">
-				<h2 id="pie-title-1">국가별</h2>
+				<h2 id="pie-title-<?= $no ?>"><?= h($title) ?></h2>
 			</div>
 			<div class="graph_box pie_box">
-				<div class="pie" aria-label="국가별: 한국 55%, 중국 20%, 일본 15%, 대만 10%" style="background:conic-gradient(#cc1717 0% 55%, #fc6767 55% 75%, #ffabab 75% 90%, #ffdfdf 90% 100%)">
-					<span class="percent" style="--x:84.6%;--y:55.5%">55%</span>
-					<span class="percent" style="--x:21.7%;--y:70.6%">20%</span>
-					<span class="percent dark" style="--x:18.8%;--y:34.1%">15%</span>
-					<span class="percent dark" style="--x:39.8%;--y:18.6%">10%</span>
+				<div class="pie" aria-label="<?= h($title.': '.implode(', ', $aria)) ?>" style="background:conic-gradient(<?= implode(', ', $grad) ?>)">
+					<?= $spans ?>
 				</div>
 				<ul class="pie_legend">
-					<li style="--dot:#cc1717"><i class="legend_dot"></i><span class="legend_name">한국</span><strong>55%</strong></li>
-					<li style="--dot:#fc6767"><i class="legend_dot"></i><span class="legend_name">중국</span><strong>20%</strong></li>
-					<li style="--dot:#ffabab"><i class="legend_dot"></i><span class="legend_name">일본</span><strong>15%</strong></li>
-					<li style="--dot:#ffdfdf"><i class="legend_dot"></i><span class="legend_name">대만</span><strong>10%</strong></li>
+					<?= $legend ?>
 				</ul>
 			</div>
 		</section>
+		<?php
+	}
 
-		<!-- 02. 연령대별 -->
-		<section class="card pie_card chart2">
-			<div class="title_box">
-				<h2 id="pie-title-2">연령대별</h2>		
-			</div>
-			<div class="graph_box pie_box">
-				<div class="pie" aria-label="연령대별: 10대 8%, 20대 24%, 30대 28%, 40대 18%, 50대 12%, 60대 7%, 70대 이상 3%" style="background:conic-gradient(#F6B0B0 0% 8%, #F6C1A2 8% 32%, #FAE8A4 32% 60%, #D4E6A5 60% 78%, #BFE3E0 78% 90%, #A7C7E7 90% 97%, #D2B8E2 97% 100%)">
-					<span class="percent dark" style="--x:58.2%;--y:18.0%">8%</span>
-					<span class="percent dark" style="--x:83.3%;--y:39.2%">24%</span>
-					<span class="percent dark" style="--x:58.7%;--y:83.9%">28%</span>
-					<span class="percent dark" style="--x:17.5%;--y:62.9%">18%</span>
-					<span class="percent dark" style="--x:22.1%;--y:32.3%">12%</span>
-					<span class="percent dark" style="--x:37.7%;--y:21.5%">7%</span>
-					<span class="percent dark" style="--x:47.8%;--y:27.1%">3%</span>
-				</div>
-				<ul class="pie_legend">
-					<li style="--dot:#F6B0B0"><i class="legend_dot"></i><span class="legend_name">10대</span><strong>8%</strong></li>
-					<li style="--dot:#F6C1A2"><i class="legend_dot"></i><span class="legend_name">20대</span><strong>24%</strong></li>
-					<li style="--dot:#FAE8A4"><i class="legend_dot"></i><span class="legend_name">30대</span><strong>28%</strong></li>
-					<li style="--dot:#D4E6A5"><i class="legend_dot"></i><span class="legend_name">40대</span><strong>18%</strong></li>
-					<li style="--dot:#BFE3E0"><i class="legend_dot"></i><span class="legend_name">50대</span><strong>12%</strong></li>
-					<li style="--dot:#A7C7E7"><i class="legend_dot"></i><span class="legend_name">60대</span><strong>7%</strong></li>
-					<li style="--dot:#D2B8E2"><i class="legend_dot"></i><span class="legend_name">70대 이상</span><strong>3%</strong></li>
-				</ul>
-			</div>
-		</section>
+	/* ------------------------------------------------------------
+	 * 전년 대비 막대 그래프 1개 출력 (지역별 / 월별 매출 공용)
+	 *   $o['cls']        : 섹션 class  (예: 'trend chart7')
+	 *   $o['title']      : 제목 HTML
+	 *   $o['titleId']    : 제목 id
+	 *   $o['toggleId']   : 토글 checkbox id
+	 *   $o['plotAria']   : plot aria-label
+	 *   $o['labels']     : x축 라벨 배열
+	 *   $o['prev'/'cur'] : 전년/올해 값 배열
+	 *   $o['prevYear'/'year']
+	 *   $o['axisUnit']   : y축 눈금 단위 ('명' / '')
+	 *   $o['valUnit']    : 툴팁 값 단위 ('명' / '원')
+	 *   $o['tipSuffix']  : 툴팁 항목 뒤 문구 (' 방문' / '')
+	 *   $o['colPrev'/'colCur'] : 막대 색상
+	 *   $o['idx']        : data-month-index 속성 출력 여부
+	 * ---------------------------------------------------------- */
+	function renderBar($o) {
+		$n    = count($o['labels']);
+		$step = niceStep(max(array_merge($o['prev'], $o['cur'], [0])));
+		$axisMax = $step * 5;
 
-		<!-- 03. 국내 유입채널별 -->
-		<section class="card pie_card chart3">
-			<div class="title_box">
-				<h2 id="pie-title-3">국내 유입채널별</h2>
-			</div>
-			<div class="graph_box pie_box">
-				<div class="pie" aria-label="국내 유입채널별: 홈페이지 45%, 네이버 35%, 쿠팡 20%" style="background:conic-gradient(#ed5e86 0% 45%, #ff95b8 45% 80%, #ffcad9 80% 100%)">
-					<span class="percent" style="--x:84.6%;--y:44.5%">45%</span>
-					<span class="percent dark" style="--x:25.3%;--y:74.7%">35%</span>
-					<span class="percent dark" style="--x:29.4%;--y:21.7%">20%</span>
-				</div>
-				<ul class="pie_legend">
-					<li style="--dot:#ed5e86"><i class="legend_dot"></i><span class="legend_name">홈페이지</span><strong>45%</strong></li>
-					<li style="--dot:#ff95b8"><i class="legend_dot"></i><span class="legend_name">네이버</span><strong>35%</strong></li>
-					<li style="--dot:#ffcad9"><i class="legend_dot"></i><span class="legend_name">쿠팡</span><strong>20%</strong></li>
-				</ul>
-			</div>
-		</section>
+		$rates = [];
+		for ($i = 0; $i < $n; $i++) $rates[] = calcRate($o['cur'][$i], $o['prev'][$i]);
+		list($rMin, $rStep) = rateAxis($rates);
+		$rRange = $rStep * 5;
 
-		<!-- 04. 해외 유입채널별 -->
-		<section class="card pie_card chart4">
-			<div class="title_box">
-				<h2 id="pie-title-4">해외 유입채널별</h2>
-			</div>
-			<div class="graph_box pie_box">
-				<div class="pie" aria-label="해외 유입채널별: KKDAY 35%, KLOOK 45%, Trazy 20%" style="background:conic-gradient(#ff9a42 0% 35%, #ffbe85 35% 80%, #ffe8d4 80% 100%)">
-					<span class="percent" style="--x:81.2%;--y:34.1%">35%</span>
-					<span class="percent dark" style="--x:34.1%;--y:81.2%">45%</span>
-					<span class="percent dark" style="--x:29.4%;--y:21.7%">20%</span>
-				</div>
-				<ul class="pie_legend">
-					<li style="--dot:#ff9a42"><i class="legend_dot"></i><span class="legend_name">KKDAY</span><strong>35%</strong></li>
-					<li style="--dot:#ffbe85"><i class="legend_dot"></i><span class="legend_name">KLOOK</span><strong>45%</strong></li>
-					<li style="--dot:#ffe8d4"><i class="legend_dot"></i><span class="legend_name">Trazy</span><strong>20%</strong></li>
-				</ul>
-			</div>
-		</section>
+		$pos = [];
+		foreach ($rates as $r) {
+			$pos[] = max(0, min(100, ($r - $rMin) / $rRange * 100));
+		}
 
-		<!-- 05. 매출유형별 -->
-		<section class="card pie_card chart5">
-			<div class="title_box">
-				<h2 id="pie-title-5">매출유형별</h2>		
-			</div>
-			<div class="graph_box pie_box">
-				<div class="pie" aria-label="매출유형별: FIT 65%, 단체예약 35%" style="background:conic-gradient(#94c75c 0% 65%, #e4efb3 65% 100%)">
-					<span class="percent" style="--x:81.2%;--y:65.9%">65%</span>
-					<span class="percent dark" style="--x:18.8%;--y:34.1%">35%</span>
-				</div>
-				<ul class="pie_legend">
-					<li style="--dot:#94c75c"><i class="legend_dot"></i><span class="legend_name">FIT</span><strong>65%</strong></li>
-					<li style="--dot:#e4efb3"><i class="legend_dot"></i><span class="legend_name">단체예약</span><strong>35%</strong></li>
-				</ul>
-			</div>
-		</section>
-
-		<!-- 06. 온라인/현장예약 -->
-		<section class="card pie_card chart6">
-			<div class="title_box">
-				<h2 id="pie-title-6">온라인/현장예약</h2>
-			</div>
-			<div class="graph_box pie_box">
-				<div class="pie" aria-label="온라인/현장예약: 온라인예약 72%, 현장예약 28%" style="background:conic-gradient(#21ccc3 0% 72%, #b6fbfd 72% 100%)">
-					<span class="percent" style="--x:77.0%;--y:72.3%">72%</span>
-					<span class="percent dark" style="--x:23.0%;--y:27.7%">28%</span>
-				</div>
-				<ul class="pie_legend">
-					<li style="--dot:#21ccc3"><i class="legend_dot"></i><span class="legend_name">온라인예약</span><strong>72%</strong></li>
-					<li style="--dot:#b6fbfd"><i class="legend_dot"></i><span class="legend_name">현장예약</span><strong>28%</strong></li>
-				</ul>
-			</div>
-		</section>
-
-		<!-- 07. 신규 / 재방문 고객 추이 -->
-		<section class="card barchart wide trend chart7">
+		$val = function($v) use ($o) { return number_format($v).$o['valUnit']; };
+		?>
+		<section class="card barchart wide <?= h($o['cls']) ?>">
 			<div class="chart_header">
 				<div class="title_box">
-					<h2 id="region-title">지역별 <span class="point">(방문객 통계)</span></h2>
+					<h2 id="<?= h($o['titleId']) ?>"><?= $o['title'] ?></h2>
 				</div>
 				<div class="chart_controls">
-					<label for="repeatToggle">전년 대비 증감률<input type="checkbox" id="repeatToggle"></label>
+					<label for="<?= h($o['toggleId']) ?>">전년 대비 증감률<input type="checkbox" id="<?= h($o['toggleId']) ?>"></label>
 					<select>
 						<option value="">전년 대비 증감률</option>
 					</select>
@@ -163,477 +163,297 @@
 			</div>
 			<div class="graph_box scroll">
 				<div class="chart">
-					<div class="plot" aria-label="지역별 재방문 고객 수">
+					<div class="plot" aria-label="<?= h($o['plotAria']) ?>">
 						<div class="axis_labelbox">
-							<span class="axis_label">0명</span>
-							<span class="axis_label">40명</span>
-							<span class="axis_label">80명</span>
-							<span class="axis_label">120명</span>
-							<span class="axis_label">160명</span>
-							<span class="axis_label">200명</span>
+							<?php for ($k = 0; $k <= 5; $k++) { ?>
+							<span class="axis_label"><?= number_format($step * $k).$o['axisUnit'] ?></span>
+							<?php } ?>
 						</div>
 						<div class="columns">
-							<div class="col" data-month-index="0" tabindex="0" aria-label="서울 2025년 재방문 65명, 2026년 재방문 85명, 전년 대비 +31%">
-								<div class="bar bar--previous" style="--bar-height:32.5000%"></div>
-								<div class="bar bar--current" style="--bar-height:42.5000%"></div>
-								<span class="rate_dot" style="--rate-pos:71.0000%"></span>
-								<div class="tip" role="tooltip"><strong>서울</strong><hr>
-									<p class="tip_row" style="--dot:#D2B8E2"><i class="dot"></i>2025년 재방문<b>65명</b></p>
-									<p class="tip_row" style="--dot:#6941C6"><i class="dot"></i>2026년 재방문<b>85명</b></p>
-									<p class="tip_row" style="--dot:#0ec174"><i class="dot"></i>전년 대비<b class="up">+31%</b></p>
+							<?php for ($i = 0; $i < $n; $i++) {
+								$lb  = $o['labels'][$i];
+								$p   = $o['prev'][$i];
+								$c   = $o['cur'][$i];
+								$r   = $rates[$i];
+								$idx = $o['idx'] ? ' data-month-index="'.$i.'"' : '';
+							?>
+							<div class="col"<?= $idx ?> tabindex="0" aria-label="<?= h($lb.' '.$o['prevYear'].'년'.$o['tipSuffix'].' '.$val($p).', '.$o['year'].'년'.$o['tipSuffix'].' '.$val($c).', 전년 대비 '.rateText($r)) ?>">
+								<div class="bar bar--previous" style="--bar-height:<?= sprintf('%.4f', $axisMax > 0 ? $p / $axisMax * 100 : 0) ?>%"></div>
+								<div class="bar bar--current" style="--bar-height:<?= sprintf('%.4f', $axisMax > 0 ? $c / $axisMax * 100 : 0) ?>%"></div>
+								<span class="rate_dot" style="--rate-pos:<?= sprintf('%.4f', $pos[$i]) ?>%"></span>
+								<div class="tip" role="tooltip"><strong><?= h($lb) ?></strong><hr>
+									<p class="tip_row" style="--dot:<?= h($o['colPrev']) ?>"><i class="dot"></i><?= $o['prevYear'] ?>년<?= h($o['tipSuffix']) ?><b><?= $val($p) ?></b></p>
+									<p class="tip_row" style="--dot:<?= h($o['colCur']) ?>"><i class="dot"></i><?= $o['year'] ?>년<?= h($o['tipSuffix']) ?><b><?= $val($c) ?></b></p>
+									<p class="tip_row" style="--dot:#0ec174"><i class="dot"></i>전년 대비<b class="<?= rateClass($r) ?>"><?= rateText($r) ?></b></p>
 								</div>
 							</div>
-							<div class="col" data-month-index="1" tabindex="0" aria-label="부산 2025년 재방문 90명, 2026년 재방문 120명, 전년 대비 +33%">
-								<div class="bar bar--previous" style="--bar-height:45.0000%"></div>
-								<div class="bar bar--current" style="--bar-height:60.0000%"></div>
-								<span class="rate_dot" style="--rate-pos:73.0000%"></span>
-								<div class="tip" role="tooltip"><strong>부산</strong><hr>
-									<p class="tip_row" style="--dot:#D2B8E2"><i class="dot"></i>2025년 재방문<b>90명</b></p>
-									<p class="tip_row" style="--dot:#6941C6"><i class="dot"></i>2026년 재방문<b>120명</b></p>
-									<p class="tip_row" style="--dot:#0ec174"><i class="dot"></i>전년 대비<b class="up">+33%</b></p>
-								</div>
-							</div>
-							<div class="col" data-month-index="2" tabindex="0" aria-label="인천 2025년 재방문 10명, 2026년 재방문 6명, 전년 대비 -40%">
-								<div class="bar bar--previous" style="--bar-height:5.0000%"></div>
-								<div class="bar bar--current" style="--bar-height:3.0000%"></div>
-								<span class="rate_dot" style="--rate-pos:0.0000%"></span>
-								<div class="tip" role="tooltip"><strong>인천</strong><hr>
-									<p class="tip_row" style="--dot:#D2B8E2"><i class="dot"></i>2025년 재방문<b>10명</b></p>
-									<p class="tip_row" style="--dot:#6941C6"><i class="dot"></i>2026년 재방문<b>6명</b></p>
-									<p class="tip_row" style="--dot:#0ec174"><i class="dot"></i>전년 대비<b class="down">-40%</b></p>
-								</div>
-							</div>
-							<div class="col" data-month-index="3" tabindex="0" aria-label="대구 2025년 재방문 60명, 2026년 재방문 74명, 전년 대비 +23%">
-								<div class="bar bar--previous" style="--bar-height:30.0000%"></div>
-								<div class="bar bar--current" style="--bar-height:37.0000%"></div>
-								<span class="rate_dot" style="--rate-pos:63.0000%"></span>
-								<div class="tip" role="tooltip"><strong>대구</strong><hr>
-									<p class="tip_row" style="--dot:#D2B8E2"><i class="dot"></i>2025년 재방문<b>60명</b></p>
-									<p class="tip_row" style="--dot:#6941C6"><i class="dot"></i>2026년 재방문<b>74명</b></p>
-									<p class="tip_row" style="--dot:#0ec174"><i class="dot"></i>전년 대비<b class="up">+23%</b></p>
-								</div>
-							</div>
-							<div class="col" data-month-index="4" tabindex="0" aria-label="대전 2025년 재방문 100명, 2026년 재방문 128명, 전년 대비 +28%">
-								<div class="bar bar--previous" style="--bar-height:50.0000%"></div>
-								<div class="bar bar--current" style="--bar-height:64.0000%"></div>
-								<span class="rate_dot" style="--rate-pos:68.0000%"></span>
-								<div class="tip" role="tooltip"><strong>대전</strong><hr>
-									<p class="tip_row" style="--dot:#D2B8E2"><i class="dot"></i>2025년 재방문<b>100명</b></p>
-									<p class="tip_row" style="--dot:#6941C6"><i class="dot"></i>2026년 재방문<b>128명</b></p>
-									<p class="tip_row" style="--dot:#0ec174"><i class="dot"></i>전년 대비<b class="up">+28%</b></p>
-								</div>
-							</div>
-							<div class="col" data-month-index="5" tabindex="0" aria-label="광주 2025년 재방문 80명, 2026년 재방문 95명, 전년 대비 +19%">
-								<div class="bar bar--previous" style="--bar-height:40.0000%"></div>
-								<div class="bar bar--current" style="--bar-height:47.5000%"></div>
-								<span class="rate_dot" style="--rate-pos:59.0000%"></span>
-								<div class="tip" role="tooltip"><strong>광주</strong><hr>
-									<p class="tip_row" style="--dot:#D2B8E2"><i class="dot"></i>2025년 재방문<b>80명</b></p>
-									<p class="tip_row" style="--dot:#6941C6"><i class="dot"></i>2026년 재방문<b>95명</b></p>
-									<p class="tip_row" style="--dot:#0ec174"><i class="dot"></i>전년 대비<b class="up">+19%</b></p>
-								</div>
-							</div>
-							<div class="col" data-month-index="6" tabindex="0" aria-label="세종 2025년 재방문 60명, 2026년 재방문 81명, 전년 대비 +35%">
-								<div class="bar bar--previous" style="--bar-height:30.0000%"></div>
-								<div class="bar bar--current" style="--bar-height:40.5000%"></div>
-								<span class="rate_dot" style="--rate-pos:75.0000%"></span>
-								<div class="tip" role="tooltip"><strong>세종</strong><hr>
-									<p class="tip_row" style="--dot:#D2B8E2"><i class="dot"></i>2025년 재방문<b>60명</b></p>
-									<p class="tip_row" style="--dot:#6941C6"><i class="dot"></i>2026년 재방문<b>81명</b></p>
-									<p class="tip_row" style="--dot:#0ec174"><i class="dot"></i>전년 대비<b class="up">+35%</b></p>
-								</div>
-							</div>
-							<div class="col" data-month-index="7" tabindex="0" aria-label="강원 2025년 재방문 70명, 2026년 재방문 63명, 전년 대비 -10%">
-								<div class="bar bar--previous" style="--bar-height:35.0000%"></div>
-								<div class="bar bar--current" style="--bar-height:31.5000%"></div>
-								<span class="rate_dot" style="--rate-pos:30.0000%"></span>
-								<div class="tip" role="tooltip"><strong>강원</strong><hr>
-									<p class="tip_row" style="--dot:#D2B8E2"><i class="dot"></i>2025년 재방문<b>70명</b></p>
-									<p class="tip_row" style="--dot:#6941C6"><i class="dot"></i>2026년 재방문<b>63명</b></p>
-									<p class="tip_row" style="--dot:#0ec174"><i class="dot"></i>전년 대비<b class="down">-10%</b></p>
-								</div>
-							</div>
-							<div class="col" data-month-index="8" tabindex="0" aria-label="경남 2025년 재방문 25명, 2026년 재방문 32명, 전년 대비 +28%">
-								<div class="bar bar--previous" style="--bar-height:12.5000%"></div>
-								<div class="bar bar--current" style="--bar-height:16.0000%"></div>
-								<span class="rate_dot" style="--rate-pos:68.0000%"></span>
-								<div class="tip" role="tooltip"><strong>경남</strong><hr>
-									<p class="tip_row" style="--dot:#D2B8E2"><i class="dot"></i>2025년 재방문<b>25명</b></p>
-									<p class="tip_row" style="--dot:#6941C6"><i class="dot"></i>2026년 재방문<b>32명</b></p>
-									<p class="tip_row" style="--dot:#0ec174"><i class="dot"></i>전년 대비<b class="up">+28%</b></p>
-								</div>
-							</div>
-							<div class="col" data-month-index="9" tabindex="0" aria-label="경북 2025년 재방문 40명, 2026년 재방문 51명, 전년 대비 +28%">
-								<div class="bar bar--previous" style="--bar-height:20.0000%"></div>
-								<div class="bar bar--current" style="--bar-height:25.5000%"></div>
-								<span class="rate_dot" style="--rate-pos:68.0000%"></span>
-								<div class="tip" role="tooltip"><strong>경북</strong><hr>
-									<p class="tip_row" style="--dot:#D2B8E2"><i class="dot"></i>2025년 재방문<b>40명</b></p>
-									<p class="tip_row" style="--dot:#6941C6"><i class="dot"></i>2026년 재방문<b>51명</b></p>
-									<p class="tip_row" style="--dot:#0ec174"><i class="dot"></i>전년 대비<b class="up">+28%</b></p>
-								</div>
-							</div>
-							<div class="col" data-month-index="10" tabindex="0" aria-label="충남 2025년 재방문 60명, 2026년 재방문 76명, 전년 대비 +27%">
-								<div class="bar bar--previous" style="--bar-height:30.0000%"></div>
-								<div class="bar bar--current" style="--bar-height:38.0000%"></div>
-								<span class="rate_dot" style="--rate-pos:67.0000%"></span>
-								<div class="tip" role="tooltip"><strong>충남</strong><hr>
-									<p class="tip_row" style="--dot:#D2B8E2"><i class="dot"></i>2025년 재방문<b>60명</b></p>
-									<p class="tip_row" style="--dot:#6941C6"><i class="dot"></i>2026년 재방문<b>76명</b></p>
-									<p class="tip_row" style="--dot:#0ec174"><i class="dot"></i>전년 대비<b class="up">+27%</b></p>
-								</div>
-							</div>
-							<div class="col" data-month-index="11" tabindex="0" aria-label="충북 2025년 재방문 50명, 2026년 재방문 58명, 전년 대비 +16%">
-								<div class="bar bar--previous" style="--bar-height:25.0000%"></div>
-								<div class="bar bar--current" style="--bar-height:29.0000%"></div>
-								<span class="rate_dot" style="--rate-pos:56.0000%"></span>
-								<div class="tip" role="tooltip"><strong>충북</strong><hr>
-									<p class="tip_row" style="--dot:#D2B8E2"><i class="dot"></i>2025년 재방문<b>50명</b></p>
-									<p class="tip_row" style="--dot:#6941C6"><i class="dot"></i>2026년 재방문<b>58명</b></p>
-									<p class="tip_row" style="--dot:#0ec174"><i class="dot"></i>전년 대비<b class="up">+16%</b></p>
-								</div>
-							</div>
-							<div class="col" data-month-index="12" tabindex="0" aria-label="전남 2025년 재방문 50명, 2026년 재방문 42명, 전년 대비 -16%">
-								<div class="bar bar--previous" style="--bar-height:25.0000%"></div>
-								<div class="bar bar--current" style="--bar-height:21.0000%"></div>
-								<span class="rate_dot" style="--rate-pos:24.0000%"></span>
-								<div class="tip" role="tooltip"><strong>전남</strong><hr>
-									<p class="tip_row" style="--dot:#D2B8E2"><i class="dot"></i>2025년 재방문<b>50명</b></p>
-									<p class="tip_row" style="--dot:#6941C6"><i class="dot"></i>2026년 재방문<b>42명</b></p>
-									<p class="tip_row" style="--dot:#0ec174"><i class="dot"></i>전년 대비<b class="down">-16%</b></p>
-								</div>
-							</div>
-							<div class="col" data-month-index="13" tabindex="0" aria-label="전북 2025년 재방문 60명, 2026년 재방문 76명, 전년 대비 +27%">
-								<div class="bar bar--previous" style="--bar-height:30.0000%"></div>
-								<div class="bar bar--current" style="--bar-height:38.0000%"></div>
-								<span class="rate_dot" style="--rate-pos:67.0000%"></span>
-								<div class="tip" role="tooltip"><strong>전북</strong><hr>
-									<p class="tip_row" style="--dot:#D2B8E2"><i class="dot"></i>2025년 재방문<b>60명</b></p>
-									<p class="tip_row" style="--dot:#6941C6"><i class="dot"></i>2026년 재방문<b>76명</b></p>
-									<p class="tip_row" style="--dot:#0ec174"><i class="dot"></i>전년 대비<b class="up">+27%</b></p>
-								</div>
-							</div>
-							<div class="col" data-month-index="14" tabindex="0" aria-label="제주 2025년 재방문 40명, 2026년 재방문 58명, 전년 대비 +45%">
-								<div class="bar bar--previous" style="--bar-height:20.0000%"></div>
-								<div class="bar bar--current" style="--bar-height:29.0000%"></div>
-								<span class="rate_dot" style="--rate-pos:85.0000%"></span>
-								<div class="tip" role="tooltip"><strong>제주</strong><hr>
-									<p class="tip_row" style="--dot:#D2B8E2"><i class="dot"></i>2025년 재방문<b>40명</b></p>
-									<p class="tip_row" style="--dot:#6941C6"><i class="dot"></i>2026년 재방문<b>58명</b></p>
-									<p class="tip_row" style="--dot:#0ec174"><i class="dot"></i>전년 대비<b class="up">+45%</b></p>
-								</div>
-							</div>
+							<?php } ?>
 						</div>
 						<svg class="rate_line" aria-hidden="true">
-							<line x1="3.3333%" y1="29.0000%" x2="10.0000%" y2="27.0000%" />
-							<line x1="10.0000%" y1="27.0000%" x2="16.6667%" y2="100.0000%" />
-							<line x1="16.6667%" y1="100.0000%" x2="23.3333%" y2="37.0000%" />
-							<line x1="23.3333%" y1="37.0000%" x2="30.0000%" y2="32.0000%" />
-							<line x1="30.0000%" y1="32.0000%" x2="36.6667%" y2="41.0000%" />
-							<line x1="36.6667%" y1="41.0000%" x2="43.3333%" y2="25.0000%" />
-							<line x1="43.3333%" y1="25.0000%" x2="50.0000%" y2="70.0000%" />
-							<line x1="50.0000%" y1="70.0000%" x2="56.6667%" y2="32.0000%" />
-							<line x1="56.6667%" y1="32.0000%" x2="63.3333%" y2="32.0000%" />
-							<line x1="63.3333%" y1="32.0000%" x2="70.0000%" y2="33.0000%" />
-							<line x1="70.0000%" y1="33.0000%" x2="76.6667%" y2="44.0000%" />
-							<line x1="76.6667%" y1="44.0000%" x2="83.3333%" y2="76.0000%" />
-							<line x1="83.3333%" y1="76.0000%" x2="90.0000%" y2="33.0000%" />
-							<line x1="90.0000%" y1="33.0000%" x2="96.6667%" y2="15.0000%" />
+							<?php for ($i = 0; $i < $n - 1; $i++) {
+								$x1 = ($i + 0.5) / $n * 100;
+								$x2 = ($i + 1.5) / $n * 100;
+							?>
+							<line x1="<?= sprintf('%.4f', $x1) ?>%" y1="<?= sprintf('%.4f', 100 - $pos[$i]) ?>%" x2="<?= sprintf('%.4f', $x2) ?>%" y2="<?= sprintf('%.4f', 100 - $pos[$i + 1]) ?>%" />
+							<?php } ?>
 						</svg>
 						<div class="rate_axisbox">
-							<span class="axis_label">-40%</span>
-							<span class="axis_label">-20%</span>
-							<span class="axis_label">0%</span>
-							<span class="axis_label">+20%</span>
-							<span class="axis_label">+40%</span>
-							<span class="axis_label">+60%</span>
+							<?php for ($k = 0; $k <= 5; $k++) {
+								$rv = $rMin + $rStep * $k;
+								$txt = $rv === 0 ? '0%' : (($rv > 0 ? '+' : '-').number_format(abs($rv)).'%');
+							?>
+							<span class="axis_label"><?= $txt ?></span>
+							<?php } ?>
 						</div>
 					</div>
 					<div class="month_row">
-						<span data-month-index="0">서울</span>
-						<span data-month-index="1">부산</span>
-						<span data-month-index="2">인천</span>
-						<span data-month-index="3">대구</span>
-						<span data-month-index="4">대전</span>
-						<span data-month-index="5">광주</span>
-						<span data-month-index="6">세종</span>
-						<span data-month-index="7">강원</span>
-						<span data-month-index="8">경남</span>
-						<span data-month-index="9">경북</span>
-						<span data-month-index="10">충남</span>
-						<span data-month-index="11">충북</span>
-						<span data-month-index="12">전남</span>
-						<span data-month-index="13">전북</span>
-						<span data-month-index="14">제주</span>
-					</div>
-					<div class="rate_row" aria-label="재작년 대비 재방문 고객 증감률">
-						<span class="up" data-month-index="0">+31%</span>
-						<span class="up" data-month-index="1">+33%</span>
-						<span class="down" data-month-index="2">-40%</span>
-						<span class="up" data-month-index="3">+23%</span>
-						<span class="up" data-month-index="4">+28%</span>
-						<span class="up" data-month-index="5">+19%</span>
-						<span class="up" data-month-index="6">+35%</span>
-						<span class="down" data-month-index="7">-10%</span>
-						<span class="up" data-month-index="8">+28%</span>
-						<span class="up" data-month-index="9">+28%</span>
-						<span class="up" data-month-index="10">+27%</span>
-						<span class="up" data-month-index="11">+16%</span>
-						<span class="down" data-month-index="12">-16%</span>
-						<span class="up" data-month-index="13">+27%</span>
-						<span class="up" data-month-index="14">+45%</span>
-					</div>
-				</div>
-			</div>
-			<div class="chart_legend">
-				<span style="--dot:#D2B8E2"><i></i>2025년</span>
-				<span style="--dot:#6941C6"><i></i>2026년</span>
-				<span style="--dot:#0ec174" class="repeat-dot"><i></i>전년 대비 증감률</span>
-			</div>
-		</section>
-
-		<!-- 08. 월별 매출 / 직전년도 비교 -->
-		<section class="card barchart wide sales chart8">
-			<div class="chart_header">
-				<div class="title_box">
-					<h2 id="sales-title">2026년 vs 2025년 월별 매출</h2>
-				</div>
-				<div class="chart_controls">
-					<label for="rateToggle">전년 대비 증감률<input type="checkbox" id="rateToggle"></label>
-					<select>
-						<option value="">전년 대비 증감률</option>
-					</select>
-				</div>
-			</div>
-			<div class="graph_box scroll">
-				<div class="chart">
-					<div class="plot" aria-label="2025년과 2026년 월별 매출 비교, 세로축 매출액 (원)">		
-						<div class="axis_labelbox">
-							<span class="axis_label">0</span>
-							<span class="axis_label">60,000,000</span>
-							<span class="axis_label">120,000,000</span>
-							<span class="axis_label">180,000,000</span>
-							<span class="axis_label">240,000,000</span>
-							<span class="axis_label">300,000,000</span>
-						</div>
-						<div class="columns">
-							<div class="col" tabindex="0" aria-label="1월 2025년 0원, 2026년 174,000,000원, 전년 대비 0%">
-								<div class="bar bar--previous" style="--bar-height:0.0000%"></div>
-								<div class="bar bar--current" style="--bar-height:58.0000%"></div>
-								<span class="rate_dot" style="--rate-pos:20.0000%"></span>
-								<div class="tip" role="tooltip"><strong>1월</strong><hr>
-									<p class="tip_row" style="--dot:#92c5fd"><i class="dot"></i>2025년<b>0원</b></p>
-									<p class="tip_row" style="--dot:#086bf1"><i class="dot"></i>2026년<b>174,000,000원</b></p>
-									<p class="tip_row" style="--dot:#0ec174"><i class="dot"></i>전년 대비 <b class="none">0%</b></p>
-								</div>
-							</div>
-							<div class="col" tabindex="0" aria-label="2월 2025년 0원, 2026년 293,000,000원, 전년 대비 0%">
-								<div class="bar bar--previous" style="--bar-height:0.0000%"></div>
-								<div class="bar bar--current" style="--bar-height:97.6667%"></div>
-								<span class="rate_dot" style="--rate-pos:20.0000%"></span>
-								<div class="tip" role="tooltip"><strong>2월</strong><hr>
-									<p class="tip_row" style="--dot:#92c5fd"><i class="dot"></i>2025년<b>0원</b></p>
-									<p class="tip_row" style="--dot:#086bf1"><i class="dot"></i>2026년<b>293,000,000원</b></p>
-									<p class="tip_row" style="--dot:#0ec174"><i class="dot"></i>전년 대비 <b class="none">0%</b></p>
-								</div>
-							</div>
-							<div class="col" tabindex="0" aria-label="3월 2025년 0원, 2026년 27,000,000원, 전년 대비 0%">
-								<div class="bar bar--previous" style="--bar-height:0.0000%"></div>
-								<div class="bar bar--current" style="--bar-height:9.0000%"></div>
-								<span class="rate_dot" style="--rate-pos:20.0000%"></span>
-								<div class="tip" role="tooltip"><strong>3월</strong><hr>
-									<p class="tip_row" style="--dot:#92c5fd"><i class="dot"></i>2025년<b>0원</b></p>
-									<p class="tip_row" style="--dot:#086bf1"><i class="dot"></i>2026년<b>27,000,000원</b></p>
-									<p class="tip_row" style="--dot:#0ec174"><i class="dot"></i>전년 대비 <b class="none">0%</b></p>
-								</div>
-							</div>
-							<div class="col" tabindex="0" aria-label="4월 2025년 0원, 2026년 98,000,000원, 전년 대비 0%">
-								<div class="bar bar--previous" style="--bar-height:0.0000%"></div>
-								<div class="bar bar--current" style="--bar-height:32.6667%"></div>
-								<span class="rate_dot" style="--rate-pos:20.0000%"></span>
-								<div class="tip" role="tooltip"><strong>4월</strong><hr>
-									<p class="tip_row" style="--dot:#92c5fd"><i class="dot"></i>2025년<b>0원</b></p>
-									<p class="tip_row" style="--dot:#086bf1"><i class="dot"></i>2026년<b>98,000,000원</b></p>
-									<p class="tip_row" style="--dot:#0ec174"><i class="dot"></i>전년 대비 <b class="none">0%</b></p>
-								</div>
-							</div>
-							<div class="col" tabindex="0" aria-label="5월 2025년 2,700,000원, 2026년 45,000,000원, 전년 대비 +1,567%">
-								<div class="bar bar--previous" style="--bar-height:0.9000%"></div>
-								<div class="bar bar--current" style="--bar-height:15.0000%"></div>
-								<span class="rate_dot" style="--rate-pos:98.3500%"></span>
-								<div class="tip" role="tooltip"><strong>5월</strong><hr>
-									<p class="tip_row" style="--dot:#92c5fd"><i class="dot"></i>2025년<b>2,700,000원</b></p>
-									<p class="tip_row" style="--dot:#086bf1"><i class="dot"></i>2026년<b>45,000,000원</b></p>
-									<p class="tip_row" style="--dot:#0ec174"><i class="dot"></i>전년 대비 <b class="up">+1,567%</b></p>
-								</div>
-							</div>
-							<div class="col" tabindex="0" aria-label="6월 2025년 2,400,000원, 2026년 38,000,000원, 전년 대비 +1,483%">
-								<div class="bar bar--previous" style="--bar-height:0.8000%"></div>
-								<div class="bar bar--current" style="--bar-height:12.6667%"></div>
-								<span class="rate_dot" style="--rate-pos:94.1500%"></span>
-								<div class="tip" role="tooltip"><strong>6월</strong><hr>
-									<p class="tip_row" style="--dot:#92c5fd"><i class="dot"></i>2025년<b>2,400,000원</b></p>
-									<p class="tip_row" style="--dot:#086bf1"><i class="dot"></i>2026년<b>38,000,000원</b></p>
-									<p class="tip_row" style="--dot:#0ec174"><i class="dot"></i>전년 대비 <b class="up">+1,483%</b></p>
-								</div>
-							</div>
-							<div class="col" tabindex="0" aria-label="7월 2025년 0원, 2026년 36,000,000원, 전년 대비 0%">
-								<div class="bar bar--previous" style="--bar-height:0.0000%"></div>
-								<div class="bar bar--current" style="--bar-height:12.0000%"></div>
-								<span class="rate_dot" style="--rate-pos:20.0000%"></span>
-								<div class="tip" role="tooltip"><strong>7월</strong><hr>
-									<p class="tip_row" style="--dot:#92c5fd"><i class="dot"></i>2025년<b>0원</b></p>
-									<p class="tip_row" style="--dot:#086bf1"><i class="dot"></i>2026년<b>36,000,000원</b></p>
-									<p class="tip_row" style="--dot:#0ec174"><i class="dot"></i>전년 대비 <b class="none">0%</b></p>
-								</div>
-							</div>
-							<div class="col" tabindex="0" aria-label="8월 2025년 56,000,000원, 2026년 50,000,000원, 전년 대비 -11%">
-								<div class="bar bar--previous" style="--bar-height:18.6667%"></div>
-								<div class="bar bar--current" style="--bar-height:16.6667%"></div>
-								<span class="rate_dot" style="--rate-pos:19.4500%"></span>
-								<div class="tip" role="tooltip"><strong>8월</strong><hr>
-									<p class="tip_row" style="--dot:#92c5fd"><i class="dot"></i>2025년<b>56,000,000원</b></p>
-									<p class="tip_row" style="--dot:#086bf1"><i class="dot"></i>2026년<b>50,000,000원</b></p>
-									<p class="tip_row" style="--dot:#0ec174"><i class="dot"></i>전년 대비 <b class="down">-11%</b></p>
-								</div>
-							</div>
-							<div class="col" tabindex="0" aria-label="9월 2025년 55,000,000원, 2026년 36,000,000원, 전년 대비 -35%">
-								<div class="bar bar--previous" style="--bar-height:18.3333%"></div>
-								<div class="bar bar--current" style="--bar-height:12.0000%"></div>
-								<span class="rate_dot" style="--rate-pos:18.2500%"></span>
-								<div class="tip" role="tooltip"><strong>9월</strong><hr>
-									<p class="tip_row" style="--dot:#92c5fd"><i class="dot"></i>2025년<b>55,000,000원</b></p>
-									<p class="tip_row" style="--dot:#086bf1"><i class="dot"></i>2026년<b>36,000,000원</b></p>
-									<p class="tip_row" style="--dot:#0ec174"><i class="dot"></i>전년 대비 <b class="down">-35%</b></p>
-								</div>
-							</div>
-							<div class="col" tabindex="0" aria-label="10월 2025년 70,000,000원, 2026년 50,000,000원, 전년 대비 -29%">
-								<div class="bar bar--previous" style="--bar-height:23.3333%"></div>
-								<div class="bar bar--current" style="--bar-height:16.6667%"></div>
-								<span class="rate_dot" style="--rate-pos:18.5500%"></span>
-								<div class="tip" role="tooltip"><strong>10월</strong><hr>
-									<p class="tip_row" style="--dot:#92c5fd"><i class="dot"></i>2025년<b>70,000,000원</b></p>
-									<p class="tip_row" style="--dot:#086bf1"><i class="dot"></i>2026년<b>50,000,000원</b></p>
-									<p class="tip_row" style="--dot:#0ec174"><i class="dot"></i>전년 대비 <b class="down">-29%</b></p>
-								</div>
-							</div>
-							<div class="col" tabindex="0" aria-label="11월 2025년 97,000,000원, 2026년 87,000,000원, 전년 대비 -10%">
-								<div class="bar bar--previous" style="--bar-height:32.3333%"></div>
-								<div class="bar bar--current" style="--bar-height:29.0000%"></div>
-								<span class="rate_dot" style="--rate-pos:19.5000%"></span>
-								<div class="tip" role="tooltip"><strong>11월</strong><hr>
-									<p class="tip_row" style="--dot:#92c5fd"><i class="dot"></i>2025년<b>97,000,000원</b></p>
-									<p class="tip_row" style="--dot:#086bf1"><i class="dot"></i>2026년<b>87,000,000원</b></p>
-									<p class="tip_row" style="--dot:#0ec174"><i class="dot"></i>전년 대비 <b class="down">-10%</b></p>
-								</div>
-							</div>
-							<div class="col" tabindex="0" aria-label="12월 2025년 283,000,000원, 2026년 233,000,000원, 전년 대비 -18%">
-								<div class="bar bar--previous" style="--bar-height:94.3333%"></div>
-								<div class="bar bar--current" style="--bar-height:77.6667%"></div>
-								<span class="rate_dot" style="--rate-pos:19.1000%"></span>
-								<div class="tip" role="tooltip"><strong>12월</strong><hr>
-									<p class="tip_row" style="--dot:#92c5fd"><i class="dot"></i>2025년<b>283,000,000원</b></p>
-									<p class="tip_row" style="--dot:#086bf1"><i class="dot"></i>2026년<b>233,000,000원</b></p>
-									<p class="tip_row" style="--dot:#0ec174"><i class="dot"></i>전년 대비 <b class="down">-18%</b></p>
-								</div>
-							</div>
-						</div>
-						<svg class="rate_line" aria-hidden="true">
-							<line x1="4.1667%" y1="80.0000%" x2="12.5000%" y2="80.0000%" />
-							<line x1="12.5000%" y1="80.0000%" x2="20.8333%" y2="80.0000%" />
-							<line x1="20.8333%" y1="80.0000%" x2="29.1667%" y2="80.0000%" />
-							<line x1="29.1667%" y1="80.0000%" x2="37.5000%" y2="1.6500%" />
-							<line x1="37.5000%" y1="1.6500%" x2="45.8333%" y2="5.8500%" />
-							<line x1="45.8333%" y1="5.8500%" x2="54.1667%" y2="80.0000%" />
-							<line x1="54.1667%" y1="80.0000%" x2="62.5000%" y2="80.5500%" />
-							<line x1="62.5000%" y1="80.5500%" x2="70.8333%" y2="81.7500%" />
-							<line x1="70.8333%" y1="81.7500%" x2="79.1667%" y2="81.4500%" />
-							<line x1="79.1667%" y1="81.4500%" x2="87.5000%" y2="80.5000%" />
-							<line x1="87.5000%" y1="80.5000%" x2="95.8333%" y2="80.9000%" />
-						</svg>
-						<div class="rate_axisbox">
-							<span class="axis_label">-400%</span>
-							<span class="axis_label">0%</span>
-							<span class="axis_label">+400%</span>
-							<span class="axis_label">+800%</span>
-							<span class="axis_label">+1,200%</span>
-							<span class="axis_label">+1,600%</span>
-						</div>
-					</div>
-					<div class="month_row">
-						<span>1월</span>
-						<span>2월</span>
-						<span>3월</span>
-						<span>4월</span>
-						<span>5월</span>
-						<span>6월</span>
-						<span>7월</span>
-						<span>8월</span>
-						<span>9월</span>
-						<span>10월</span>
-						<span>11월</span>
-						<span>12월</span>
+						<?php for ($i = 0; $i < $n; $i++) { ?>
+						<span<?= $o['idx'] ? ' data-month-index="'.$i.'"' : '' ?>><?= h($o['labels'][$i]) ?></span>
+						<?php } ?>
 					</div>
 					<div class="rate_row" aria-label="전년 대비 증감률">
-						<span class="none">0%</span>
-						<span class="none">0%</span>
-						<span class="none">0%</span>
-						<span class="none">0%</span>
-						<span class="up">+1,567%</span>
-						<span class="up">+1,483%</span>
-						<span class="none">0%</span>
-						<span class="down">-11%</span>
-						<span class="down">-35%</span>
-						<span class="down">-29%</span>
-						<span class="down">-10%</span>
-						<span class="down">-18%</span>
+						<?php for ($i = 0; $i < $n; $i++) { ?>
+						<span class="<?= rateClass($rates[$i]) ?>"<?= $o['idx'] ? ' data-month-index="'.$i.'"' : '' ?>><?= rateText($rates[$i]) ?></span>
+						<?php } ?>
 					</div>
 				</div>
 			</div>
 			<div class="chart_legend">
-				<span style="--dot:#92c5fd"><i></i>2025년</span>
-				<span style="--dot:#086bf1"><i></i>2026년</span>
+				<span style="--dot:<?= h($o['colPrev']) ?>"><i></i><?= $o['prevYear'] ?>년</span>
+				<span style="--dot:<?= h($o['colCur']) ?>"><i></i><?= $o['year'] ?>년</span>
 				<span style="--dot:#0ec174" class="repeat-dot"><i></i>전년 대비 증감률</span>
 			</div>
 		</section>
+		<?php
+	}
+
+	/* ============================================================
+	 * 데이터 조회
+	 * ========================================================== */
+
+	/* 1. 국가별 (상위 4개) */
+	$sql = "SELECT COALESCE(NULLIF(TRIM(nat_cd), ''), '기타') AS nation,
+				COUNT(*) AS cnt,
+				ROUND(COUNT(*) * 100 / SUM(COUNT(*)) OVER (), 1) AS rate
+			FROM TB_RES_GOOD_PERSON
+			WHERE LEFT(ev_start, 7)='{$toMonth}'
+			GROUP BY nation
+			ORDER BY cnt DESC";
+	$rows = sql_select($sql);
+	$natLabels = [];
+	$natValues = [];
+	if(!empty($rows)) {
+		foreach($rows as $list) {
+			$natLabels[] = $list['nation'];
+			$natValues[] = (float)$list['rate'];
+		}
+	}
+	$natLabels = array_slice($natLabels, 0, 4);
+	$natValues = array_slice($natValues, 0, 4);
+
+	/* 2. 유입채널별 (국내 / 해외 분리)
+	 *    ※ 국내 채널 목록은 실제 agent_id 값에 맞게 수정 */
+	$domesticAgents = ['홈페이지', '네이버', '쿠팡'];
+
+	$cQue = "SELECT agent_id, COUNT(*) AS cnt
+			FROM TB_RES_GOOD
+			WHERE order_state='B'
+			AND LEFT(ev_start, 7)='{$toMonth}'
+			GROUP BY agent_id ORDER BY cnt DESC";
+	$cRows = sql_select($cQue);
+
+	$dom = ['labels'=>[], 'cnt'=>[]];
+	$ovs = ['labels'=>[], 'cnt'=>[]];
+	if(!empty($cRows)) {
+		foreach($cRows as $clist) {
+			$name = ($clist['agent_id'] === null || $clist['agent_id'] === '') ? '기타' : $clist['agent_id'];
+			if(in_array($name, $domesticAgents, true)) { $dom['labels'][] = $name; $dom['cnt'][] = (int)$clist['cnt']; }
+			else                                       { $ovs['labels'][] = $name; $ovs['cnt'][] = (int)$clist['cnt']; }
+		}
+	}
+	function toPercent($cnts) {
+		$sum = array_sum($cnts);
+		if($sum <= 0) return [];
+		return array_map(function($v) use ($sum) { return round($v / $sum * 100, 1); }, $cnts);
+	}
+	$domPercent = toPercent($dom['cnt']);
+	$ovsPercent = toPercent($ovs['cnt']);
+
+	/* 3. 연령대별 / 매출유형별 / 온라인·현장예약
+	 *    ※ 샘플값입니다. 실제 쿼리로 교체 필요 */
+	$ageLabels	 = ['10대','20대','30대','40대','50대','60대','70대 이상'];
+	$agePercent	 = [8, 24, 28, 18, 12, 7, 3];
+	$typeLabels	 = ['FIT','단체예약'];
+	$typePercent = [65, 35];
+	$bookLabels	 = ['온라인예약','현장예약'];
+	$bookPercent = [72, 28];
+
+	/* 4. 지역별 방문객 (전년 / 올해)
+	 *    ※ 샘플값입니다. 승선확인서 기준 지역별 인원 쿼리로 교체 필요 */
+	$year		= isset($_GET['year']) ? (int)$_GET['year'] : (int)date('Y');
+	$prevYear	= $year - 1;
+
+	$regionLabels = ['서울','부산','인천','대구','대전','광주','세종','강원','경남','경북','충남','충북','전남','전북','제주'];
+	$regionPrev   = [65, 90, 10, 60, 100, 80, 60, 70, 25, 40, 60, 50, 50, 60, 40];
+	$regionCur    = [85, 120, 6, 74, 128, 95, 81, 63, 32, 51, 76, 58, 42, 76, 58];
+
+	/* 5. 월별 매출 (전년 / 올해) */
+	$cur  = array_fill(1, 12, 0);
+	$prev = array_fill(1, 12, 0);
+	$start = $prevYear . '-01-01';
+	$end   = ($year + 1) . '-01-01';
+
+	$sql = "SELECT YEAR(ev_start) AS y, MONTH(ev_start) AS m, SUM(sales_total) AS amount
+			  FROM TB_RES_GOOD
+			 WHERE ev_start >= '{$start}' AND ev_start < '{$end}'
+			 GROUP BY YEAR(ev_start), MONTH(ev_start)";
+	$rows = sql_select($sql);
+	if(!empty($rows)) {
+		foreach($rows as $list) {
+			$y = (int)$list['y'];
+			$m = (int)$list['m'];
+			$a = (float)$list['amount'];
+			if ($y === $year)     $cur[$m]  = $a;
+			if ($y === $prevYear) $prev[$m] = $a;
+		}
+	}
+	$s_labels = [];
+	for($i = 1; $i <= 12; $i++) $s_labels[] = $i.'월';
+?>
+	<!-- 그래프 전용 CSS (경로는 실제 위치에 맞게 수정) -->
+	<link rel="stylesheet" href="statistics_chart.css">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100..900&family=Poppins:wght@100..900&family=Roboto:wght@100..900&display=swap" rel="stylesheet">
+<style>
+	.form_box { border-top: 0 !important; border-bottom: 0 !important; }
+</style>
+	<script src="https://t1.kakaocdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js"></script>
+	<div id="wrap" class="layout setting_wrap sideopen" data-title="매출/통계" data-icon="ph-gear">
+
+		<!-- sidenav -->
+		<div id="sidenav"></div>
+
+		<!-- container -->
+		<div id="container" class="container">
+
+			<!-- header -->
+			<div id="sub_header"><?php include "../common/sub_header.html"; ?></div>
+
+			<!-- contents -->
+			<div id="contents" class="contents">
+				<div class="content_title">
+					<p class="page_title">
+						<i class="ph-fill ph-gear icon"></i>
+						매출/통계
+					</p>
+				</div>
+
+				<div class="content_write content_tbl">
+					<div class="board bo_write">
+						<p class="sub_title">매출/통계</p>
+						<div class="form_box statistics_chart_page" data-theme="light">
+
+							<div class="chart_wrap">
+								<?php
+								/* 01~06. 원형 그래프 */
+								renderPie(1, '국가별',          $natLabels,  $natValues,  ['#cc1717','#fc6767','#ffabab','#ffdfdf']);
+								renderPie(2, '연령대별',        $ageLabels,  $agePercent, ['#F6B0B0','#F6C1A2','#FAE8A4','#D4E6A5','#BFE3E0','#A7C7E7','#D2B8E2']);
+								renderPie(3, '국내 유입채널별', array_slice($dom['labels'], 0, 3), array_slice($domPercent, 0, 3), ['#ed5e86','#ff95b8','#ffcad9']);
+								renderPie(4, '해외 유입채널별', array_slice($ovs['labels'], 0, 3), array_slice($ovsPercent, 0, 3), ['#ff9a42','#ffbe85','#ffe8d4']);
+								renderPie(5, '매출유형별',      $typeLabels, $typePercent, ['#94c75c','#e4efb3']);
+								renderPie(6, '온라인/현장예약', $bookLabels, $bookPercent, ['#21ccc3','#b6fbfd']);
+
+								/* 07. 지역별 방문객 통계 */
+								renderBar([
+									'cls'      => 'trend chart7',
+									'title'    => '지역별 <span class="point">(방문객 통계)</span>',
+									'titleId'  => 'region-title',
+									'toggleId' => 'repeatToggle',
+									'plotAria' => '지역별 방문객 수',
+									'labels'   => $regionLabels,
+									'prev'     => $regionPrev,
+									'cur'      => $regionCur,
+									'prevYear' => $prevYear,
+									'year'     => $year,
+									'axisUnit' => '명',
+									'valUnit'  => '명',
+									'tipSuffix'=> ' 방문',
+									'colPrev'  => '#D2B8E2',
+									'colCur'   => '#6941C6',
+									'idx'      => true,
+								]);
+
+								/* 08. 월별 매출 / 전년도 비교 */
+								renderBar([
+									'cls'      => 'sales chart8',
+									'title'    => h($year.'년 vs '.$prevYear.'년 월별 매출'),
+									'titleId'  => 'sales-title',
+									'toggleId' => 'rateToggle',
+									'plotAria' => $prevYear.'년과 '.$year.'년 월별 매출 비교, 세로축 매출액 (원)',
+									'labels'   => $s_labels,
+									'prev'     => array_values($prev),
+									'cur'      => array_values($cur),
+									'prevYear' => $prevYear,
+									'year'     => $year,
+									'axisUnit' => '',
+									'valUnit'  => '원',
+									'tipSuffix'=> '',
+									'colPrev'  => '#92c5fd',
+									'colCur'   => '#086bf1',
+									'idx'      => false,
+								]);
+								?>
+							</div>
+
+						</div>
+					</div>
+				</div>
+
+			</div>
+
+			<!-- footer -->
+			<div id="footer"></div>
+
+		</div>
 	</div>
 
-		
 	<!-- JS -->
 	<script>
 		document.addEventListener('DOMContentLoaded', () => {
+			// 07. 지역별 / 08. 월별 매출 - 전년 대비 증감률 함께보기
+			[['.chart7.trend', 'repeatToggle'], ['.chart8.sales', 'rateToggle']].forEach(([sel, id]) => {
+				const section = document.querySelector(sel);
+				const toggle  = document.getElementById(id);
+				if (!section || !toggle) return;
+				const update = () => section.classList.toggle('on', toggle.checked);
+				toggle.addEventListener('change', update);
+				update();
+			});
+		});
 
-			// 07. 재방문 함께보기
-			const trendSection = document.querySelector('.chart7.trend');
-			const repeatToggle = document.getElementById('repeatToggle');
+		/* 공통요소 추가 */
+		function replaceModule(url, selector) {
+			fetch(url)
+				.then(res => res.text())
+				.then(html => {
+					const container = document.querySelector(selector);
+					const tempDiv = document.createElement('div');
+					tempDiv.innerHTML = html.trim();
+					const newElement = tempDiv.firstElementChild;
+					if (container && newElement) {
+						container.replaceWith(newElement);
+					}
+				});
+		}
 
-			if (trendSection && repeatToggle) {
-				const updateRepeat = () => {
-					trendSection.classList.toggle('on', repeatToggle.checked);
-				};
+		replaceModule('../common/footer.html', '#footer');
+		replaceModule('../common/sidenav_sales.html?gb=<?=$gb?>', '#sidenav');
 
-				repeatToggle.addEventListener('change', updateRepeat);
-				updateRepeat();
-			}
-
-
-			// 08. 전년 대비 증감률 함께보기
-			const salesSection = document.querySelector('.chart8.sales');
-			const rateToggle = document.getElementById('rateToggle');
-
-			if (salesSection && rateToggle) {
-				const updateRate = () => {
-					salesSection.classList.toggle('on', rateToggle.checked);
-				};
-
-				rateToggle.addEventListener('change', updateRate);
-				updateRate();
-			}
-
+		$(window).on("load", function () {
+			setTimeout(() => {
+				$(".sidenav .side_cont .side_submenubox .menu_list .side_item").eq(0).addClass("active");
+			}, 100);
 		});
 	</script>
-
-
-
-</body>
-</html>
+	<script src="../js/common.js"></script>
