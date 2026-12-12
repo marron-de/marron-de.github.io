@@ -6,81 +6,83 @@
 				<div class="logobox">
 					<a href="<?php echo $path ?>index.php">
 						<img src="<?php echo $path ?>img/logo.png" alt="" class="logo" />
-						<img src="<?php echo $path ?>img/logo_w.png" alt="" class="logo_w" />
 					</a>
 				</div>
 			</div>	
 			<div class="h_right">
-				<a href="<?php echo $path ?>account/login.php" class="side_btn pc">
-					<i class="ph ph-sign-in"></i>
-				</a>
-				<!-- 로그아웃
-				<a href="<?php echo $path ?>account/login.php" class="side_btn pc">
-					<i class="ph ph-sign-out"></i>
-				</a> 
-				-->
-				<a href="<?php echo $path ?>mypage/profile_edit.php" class="side_btn pc"><i class="ph ph-user"></i></a>
-				<button type="button" class="side_btn menu_close"><i class="ph ph-x"></i></button>
+				<div class="rsv_btnbox">
+					<a href="<?php echo $path ?>reservation/group.php" class="rsv_btn">단체예약</a>
+					<a href="<?php echo $path ?>reservation/list.php" class="rsv_btn">예약하기</a>
+				</div>
+				<div class="side_btnbox">
+					<a href="<?php echo $path ?>account/login.php" class="side_btn pc">
+						<i class="ph ph-sign-in"></i>
+					</a>
+					<!-- 로그아웃
+					<a href="<?php echo $path ?>account/login.php" class="side_btn pc">
+						<i class="ph ph-sign-out"></i>
+					</a> 
+					-->
+					<a href="<?php echo $path ?>mypage/bookings.php" class="side_btn pc"><i class="ph ph-user"></i></a>
+					<button type="button" class="side_btn menu_close"><i class="ph ph-x"></i></button>
+				</div>
 			</div>
 		</div>
 	</div>
 	<div class="nav_menupop inner">
-		<div class="nav_title">
-			Personalised experiences, <br>
-			lasting memories
+		<div class="nav_imgbox">
+			<p class="nav_title">Let’s Sail Away!</p>
 		</div>
 		<ul class="nav_menu">
 			<li class="nav_menuitem">
-				<a href="<?php echo $path ?>company/about.php" class="title">About Us</a>
+				<a href="<?php echo $path ?>company/about.php" class="title">이사부소개</a>
 				<ul class="nav_menucont">
-					<li><a href="<?php echo $path ?>company/about.php" class="link">회사소개</a></li>
-					<li><a href="<?php echo $path ?>company/about.php#keymember" class="link">파일럿소개</a></li>
-					<li><a href="<?php echo $path ?>company/about.php#location" class="link">오시는길</a></li>
+					<li><a href="<?php echo $path ?>company/about.php" class="link">선박안내</a></li>
+					<li><a href="<?php echo $path ?>company/certification.php" class="link">인증현황</a></li>
+					<li><a href="<?php echo $path ?>company/event.php" class="link">새해 해돋이</a></li>
 				</ul>
 			</li>
 			<li class="line"></li>
 			<li class="nav_menuitem">
-				<a href="<?php echo $path ?>certification/certification.php" class="title">Certification</a>
+				<a href="<?php echo $path ?>cruise/cruise1.php" class="title">상품안내</a>
 				<ul class="nav_menucont">
-					<li><a href="<?php echo $path ?>certification/certification.php" class="link">인증현황</a></li>
+					<li><a href="<?php echo $path ?>cruise/cruise1.php" class="link">야경불꽃크루즈</a></li>
+					<li><a href="<?php echo $path ?>cruise/cruise2.php" class="link">낭만밤바다크루즈</a></li>
+					<li><a href="<?php echo $path ?>cruise/cruise3.php" class="link">해상관광크루즈</a></li>
+					<li><a href="<?php echo $path ?>cruise/cruise4.php" class="link">불꽃투어+예술랜드</a></li>
 				</ul>
 			</li>
 			<li class="line"></li>
 			<li class="nav_menuitem">
-				<a href="<?php echo $path ?>flights/free.php" class="title">Balloon Flights</a>
+				<a href="<?php echo $path ?>location/location.php" class="title">승선장소</a>
 				<ul class="nav_menucont">
-					<li><a href="<?php echo $path ?>flights/free.php" class="link">열기구자유여행</a></li>
-					<li><a href="<?php echo $path ?>flights/promo.php" class="link">홍보비행</a></li>
-					<li><a href="<?php echo $path ?>flights/training.php" class="link">교육비행</a></li>
-					<li><a href="<?php echo $path ?>flights/event.php" class="link">이벤트비행</a></li>
-					<li><a href="<?php echo $path ?>flights/unmanned.php" class="link">무인모형열기구</a></li>
-					<li><a href="<?php echo $path ?>flights/competition.php" class="link">열기구대회</a></li>
+					<li><a href="<?php echo $path ?>location/location.php" class="link">승선장소</a></li>
 				</ul>
 			</li>
 			<li class="line"></li>
 			<li class="nav_menuitem">
-				<a href="<?php echo $path ?>reservation/list.php" class="title">Book Now</a>				
+				<a href="<?php echo $path ?>guide/information.php" class="title">이용안내</a>
 				<ul class="nav_menucont">
-					<li><a href="<?php echo $path ?>reservation/list.php" class="link">예약하기</a></li>
+					<li><a href="<?php echo $path ?>guide/information.php" class="link">필독안내</a></li>
+					<li><a href="<?php echo $path ?>guide/refund.php" class="link">환불규정</a></li>
 				</ul>
 			</li>
 			<li class="line"></li>
 			<li class="nav_menuitem">
-				<a href="<?php echo $path ?>" class="title">Community</a>
+				<a href="<?php echo $path ?>community/notice.php" class="title">커뮤니티</a>
 				<ul class="nav_menucont">
-					<li><a href="<?php echo $path ?>community/notice.php"  class="link">공지사항</a></li>
-					<li><a href="<?php echo $path ?>community/gallery.php"  class="link">여행사진</a></li>
-					<li><a href="<?php echo $path ?>community/contact.php"  class="link">문의하기</a></li>
-					<li><a href="<?php echo $path ?>community/balloonTechLab.php"  class="link">열기구 비행안전 기술연구소</a></li>
-					<li><a href="<?php echo $path ?>community/pilotCamp.php"  class="link">조종사 체험 캠프</a></li>
+					<li><a href="<?php echo $path ?>community/notice.php" class="link">공지사항</a></li>
+					<li><a href="<?php echo $path ?>community/gallery.php" class="link">갤러리</a></li>
+					<li><a href="<?php echo $path ?>community/contact.php" class="link">문의하기</a></li>
+					<li><a href="<?php echo $path ?>community/faq.php" class="link">자주하는 질문</a></li>
 				</ul>
 			</li>
 			<li class="line"></li>
 			<li class="nav_menuitem">
-				<a href="<?php echo $path ?>mypage/profile_edit.php" class="title">My Page</a>
+				<a href="<?php echo $path ?>mypage/bookings.php" class="title">마이페이지</a>
 				<ul class="nav_menucont">
-					<li><a href="<?php echo $path ?>mypage/profile_edit.php" class="link">회원 정보</a></li>					
 					<li><a href="<?php echo $path ?>mypage/bookings.php" class="link">예약 조회</a></li>
+					<li><a href="<?php echo $path ?>mypage/profile_edit.php" class="link">회원 정보</a></li>					
 				</ul>
 			</li>
 		</ul>
@@ -100,7 +102,7 @@
 				</div>
 			</div>
 			<div class="btnbox">
-				<a href="<?php echo $path ?>mypage/travel.php" class="button typeB">나의 예약</a>
+				<a href="<?php echo $path ?>mypage/bookings.php" class="button typeB">예약 조회</a>
 				<a href="<?php echo $path ?>account/login.php" class="button typeA">로그아웃</a>
 			</div>			
 		</div>
@@ -110,7 +112,7 @@
 				회원가입하고 <br>다양한 혜택 받으세요 🎉
 			</p>
 			<div class="btnbox">
-				<a href="<?php echo $path ?>mypage/travel.php" class="button typeB">나의 예약</a>
+				<a href="<?php echo $path ?>mypage/bookings.php" class="button typeB">예약 조회</a>
 				<a href="<?php echo $path ?>account/login.php" class="button typeA">로그인/회원가입</a>
 			</div>			
 		</div>
@@ -128,52 +130,74 @@
 					<ul class="tab_cont on bodyitem accordion">
 						<li>
 							<div class="title acc_tit">
-								<span class="tit">회사소개</span>
+								<span class="tit">이사부 소개</span>
 								<span class="icon"></span>
 							</div>
 							<ul class="acc_cont">
-								<li><a href="<?php echo $path ?>company/about.php" class="link">회사소개</a></li>
-								<li><a href="<?php echo $path ?>company/about.php#keymember" class="link">파일럿소개</a></li>
-								<li><a href="<?php echo $path ?>company/about.php#location" class="link">오시는길</a></li>
+								<li><a href="<?php echo $path ?>company/about.php" class="link">선박안내</a></li>
+								<li><a href="<?php echo $path ?>company/certification.php" class="link">인증현황</a></li>
+								<li><a href="<?php echo $path ?>company/event.php" class="link">새해 해돋이</a></li>
 							</ul>
 						</li>
 						<li>
-							<a href="<?php echo $path ?>certification/certification.php" class="title acc_tit">
-								<span class="tit">인증현황</span>
+							<div class="title acc_tit">
+								<span class="tit">상품안내</span>
+								<span class="icon"></span>
+							</div>
+							<ul class="acc_cont">
+								<li><a href="<?php echo $path ?>cruise/cruise1.php" class="link">야경불꽃크루즈</a></li>
+								<li><a href="<?php echo $path ?>cruise/cruise2.php" class="link">낭만밤바다크루즈</a></li>
+								<li><a href="<?php echo $path ?>cruise/cruise3.php" class="link">해상관광크루즈</a></li>
+								<li><a href="<?php echo $path ?>cruise/cruise4.php" class="link">불꽃투어+예술랜드</a></li>
+							</ul>
+						</li>
+						<li>
+							<a href="<?php echo $path ?>location/location.php" class="title acc_tit">
+								<span class="tit">승선장소</span>
 							</a>
 						</li>
 						<li>
 							<div class="title acc_tit">
-								<span class="tit">열기구체험</span>
+								<span class="tit">이용안내</span>
 								<span class="icon"></span>
 							</div>
 							<ul class="acc_cont">
-								<li><a href="<?php echo $path ?>flights/free.php" class="link">열기구자유여행</a></li>
-								<li><a href="<?php echo $path ?>flights/promo.php" class="link">홍보비행</a></li>
-								<li><a href="<?php echo $path ?>flights/training.php" class="link">교육비행</a></li>
-								<li><a href="<?php echo $path ?>flights/event.php" class="link">이벤트비행</a></li>
-								<li><a href="<?php echo $path ?>flights/unmanned.php" class="link">무인모형열기구</a></li>
-								<li><a href="<?php echo $path ?>flights/competition.php" class="link">열기구대회</a></li>
+								<li><a href="<?php echo $path ?>guide/information.php" class="link">필독안내</a></li>
+								<li><a href="<?php echo $path ?>guide/refund.php" class="link">환불규정</a></li>
 							</ul>
+						</li>
+						<li>
+							<a href="<?php echo $path ?>reservation/group.php" class="title acc_tit">
+								<span class="tit">단체예약</span>
+							</a>
 						</li>
 						<li>
 							<a href="<?php echo $path ?>reservation/list.php" class="title acc_tit">
 								<span class="tit">예약하기</span>
 							</a>
 						</li>
-						<!-- <li class="bar"></li>
-						<li class="mob_show">
-							<a href="<?php echo $path ?>schedule/schedule2.php" class="title">
-								<span class="tit">출발일정</span>
-							</a>
-						</li> -->
 					</ul>	
 					<ul class="tab_cont bodyitem">
-						<li><a href="<?php echo $path ?>community/notice.php"  class="title link">공지사항</a></li>
-						<li><a href="<?php echo $path ?>community/gallery.php"  class="title link">여행사진</a></li>
-						<li><a href="<?php echo $path ?>community/contact.php"  class="title link">문의하기</a></li>
-						<li><a href="<?php echo $path ?>community/balloonTechLab.php"  class="title link">열기구 비행안전 기술연구소</a></li>
-						<li><a href="<?php echo $path ?>community/pilotCamp.php"  class="title link">조종사 체험 캠프</a></li>
+						<li>
+							<a href="<?php echo $path ?>community/notice.php" class="title acc_tit">
+								<span class="tit">공지사항</span>
+							</a>
+						</li>
+						<li>
+							<a href="<?php echo $path ?>community/gallery.php" class="title acc_tit">
+								<span class="tit">갤러리</span>
+							</a>
+						</li>
+						<li>
+							<a href="<?php echo $path ?>community/contact.php" class="title acc_tit">
+								<span class="tit">문의하기</span>
+							</a>
+						</li>
+						<li>
+							<a href="<?php echo $path ?>community/faq.php" class="title acc_tit">
+								<span class="tit">자주하는 질문</span>
+							</a>
+						</li>
 					</ul>	
 				</div>
 			</div>
@@ -183,7 +207,7 @@
 				<img src="<?php echo $path ?>img/ic_help.png" alt="" class="icon">
 				<span class="txt">도움이 필요하신가요?</span>
 			</div>
-			<a href="<?php echo $path ?>cs/qna_online.php" class="inq_btn">1:1 문의하기</a>
+			<a href="<?php echo $path ?>community/contact.php" class="inq_btn">1:1 문의하기</a>
 		</div>	
 	</div>
 </div>

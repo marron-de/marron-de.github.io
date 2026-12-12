@@ -6,7 +6,7 @@
 		</a>
    </div>
    <div class="item cs_btn">
-		<a href="community/contact" class="link" target="_blank">
+		<a href="<?php echo $path ?>community/contact.php" class="link">
 			<img src="<?php echo $path ?>img/fixed_cs.png" alt="">
 		</a>
    </div>

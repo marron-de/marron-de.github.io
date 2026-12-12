@@ -93,5 +93,8 @@
 				</div>
 			</div>
 		</div>
+		<div class="modal_btnbox tablet">
+			<button type="button" class="modal_close modal_btn typeA full"> 닫기</button>
+		</div>
 	</div>
 </div>

@@ -6,19 +6,18 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>벌룬어드벤처코리아</title>
 
     <?php include "../script.php" ?>
 
 </head>
 
-<body>
+<body class="logged">
 
 
     <div class="wrap mypage_wrap">     
 
 
-    	<?php include $path."common/header.php" ?>
+    	<?php include $path."common/header_login.php" ?>
 
     	<?php include $path."common/fixed_nav.php" ?>
 
@@ -42,12 +41,13 @@
 							</button>
 							<div class="popup cate_popup">
 								<div class="linkbox">
-									<a href="<?php echo $path ?>company/about.php" class="link">회사소개</a>
-									<a href="<?php echo $path ?>certification/certification.php" class="link">인증현황</a>
-									<a href="<?php echo $path ?>flights/free.php" class="link">열기구체험</a>
+									<a href="<?php echo $path ?>company/about.php" class="link">이사부소개</a>
+									<a href="<?php echo $path ?>cruise/cruise1.php" class="link">상품안내</a>
+									<a href="<?php echo $path ?>location/location.php" class="link">승선장소</a>
+									<a href="<?php echo $path ?>guide/information.php" class="link">이용안내</a>
+									<a href="<?php echo $path ?>community/notice.php" class="link">커뮤니티</a>
 									<a href="<?php echo $path ?>reservation/list.php" class="link">예약하기</a>
-									<a href="<?php echo $path ?>community/notice.php" class="link ">커뮤니티</a>
-									<a href="<?php echo $path ?>mypage/profile_edit.php" class="link on">마이페이지</a>
+									<a href="<?php echo $path ?>mypage/bookings.php" class="link on">마이페이지</a>
 								</div>
 							</div>
 						</div>
@@ -59,9 +59,9 @@
 							</button>
 							<div class="popup cate_popup">
 								<div class="linkbox ">
+									<a href="<?php echo $path ?>mypage/bookings.php" class="link">예약조회</a>
 									<a href="<?php echo $path ?>mypage/profile_edit.php" class="link on">회원정보</a>
 									<a href="<?php echo $path ?>mypage/profile_delete.php" class="link">회원탈퇴</a>
-									<a href="<?php echo $path ?>mypage/bookings.php" class="link">예약조회</a>
 								</div>
 							</div>
 						</div>
@@ -71,9 +71,9 @@
 
 			<section class="sub_section my_sec">
 				<div class="inner mob_inner">
-					<div class="board_titbox">
-						<p class="s_tit">회원정보</p>
-						<p class="desc">ACCOUNT INFORMATION</p>
+					<div class="sub_titbox">
+						<p class="s_txt1">ACCOUNT INFORMATION</p>
+						<p class="s_txt2">회원 정보</p>
 					</div>
 					<div class="my_form ver2">
 						<div class="infobox">
@@ -173,8 +173,8 @@
 								</div>
 							</div>
 						</div>
-						<div class="button_box">
-							<button type="button" class="button typeB medium">취소</ㅠ>
+						<div class="button_box center">
+							<!-- <button type="button" class="button typeB medium">취소</ㅠ> -->
 							<button type="button" class="button typeA medium">확인</button>
 						</div>
 					</div>

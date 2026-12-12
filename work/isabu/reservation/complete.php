@@ -6,7 +6,6 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>벌룬어드벤처코리아</title>
 
     <?php include "../script.php" ?>
 
@@ -15,7 +14,7 @@
 <body>
 
 
-    <div class="wrap reservation_wrap ver2">     
+    <div class="wrap reservation_wrap ver3">     
 
 
     	<?php include $path."common/header.php" ?>
@@ -42,12 +41,26 @@
 							</button>
 							<div class="popup cate_popup">
 								<div class="linkbox">
-									<a href="<?php echo $path ?>company/about.php" class="link">회사소개</a>
-									<a href="<?php echo $path ?>certification/certification.php" class="link">인증현황</a>
-									<a href="<?php echo $path ?>flights/free.php" class="link">열기구체험</a>
-									<a href="<?php echo $path ?>reservation/list.php" class="link on">예약하기</a>
+									<a href="<?php echo $path ?>company/about.php" class="link">이사부소개</a>
+									<a href="<?php echo $path ?>cruise/cruise1.php" class="link">상품안내</a>
+									<a href="<?php echo $path ?>location/location.php" class="link">승선장소</a>
+									<a href="<?php echo $path ?>guide/information.php" class="link">이용안내</a>
 									<a href="<?php echo $path ?>community/notice.php" class="link">커뮤니티</a>
-									<a href="<?php echo $path ?>mypage/profile_edit.php" class="link">마이페이지</a>
+									<a href="<?php echo $path ?>reservation/list.php" class="link on">예약하기</a>
+									<a href="<?php echo $path ?>mypage/bookings.php" class="link">마이페이지</a>
+								</div>
+							</div>
+						</div>
+						<span class="bar"></span>
+						<div class="catebox">
+							<button type="button" class="catetit cate_btn">
+								<span class="txt">상품예약</span>
+								<span class="arrow"></span>
+							</button>
+							<div class="popup cate_popup">
+								<div class="linkbox">
+									<a href="<?php echo $path ?>reservation/list.php" class="link on">상품예약</a>
+									<a href="<?php echo $path ?>reservation/group.php" class="link">단쳬예약</a>
 								</div>
 							</div>
 						</div>
@@ -68,7 +81,7 @@
 						</p>
 					</div>
 					<div class="infobox">
-						<p class="title">부여 열기구 자유여행 탑승권</p>
+						<p class="title">야경불꽃크루즈</p>
 						<div class="descbox">
 							<div class="descitem">
 								<p class="tit">예약 번호</p>
@@ -77,26 +90,24 @@
 								</p>
 							</div>
 							<div class="descitem">
-								<p class="tit">상품 옵션</p>
-								<p class="desc">
-									1인 탑승권(주중 성인) + 1인 탑승권(주중 소인)
-								</p>
+								<p class="tit">탑승권</p>
+								<p class="desc">야경불꽃크루즈 탑승권</p>
 							</div>
 							<div class="descitem">
-								<p class="tit">상품 일정</p>
-								<p class="desc">
-									2026.01.16 (금)
-								</p>
+								<p class="tit">탑승 인원</p>
+								<p class="desc">대인 2명 / 소인 1명</p>
+							</div>
+							<div class="descitem">
+								<p class="tit">출항일정</p>
+								<p class="desc">2026.01.16 (금) 17:30</p>
 							</div>
 							<div class="descitem total">
 								<p class="tit">결제 금액</p>
-								<p class="desc">
-									460,000원
-								</p>
+								<p class="desc">94,000원</p>
 							</div>
 						</div>
 					</div>
-					<div class="button_box">
+					<div class="button_box center">
 						<a href="<?php echo $path ?>mypage/bookings.php" class="button typeB">예약조회</a>
 						<a href="<?php echo $path ?>index.php" class="button typeA">메인으로</a>
 					</div>

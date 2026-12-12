@@ -7,7 +7,7 @@
 		</div>
 		<div class="modal_body">
 			<div class="calender_wrap">
-				<div class="calender ver2">
+				<div class="calender ver3">
 					<div class="cal_head">
 						<button type="button" class="cal_btn prev"></button>
 						<div class="cal_date">
@@ -25,7 +25,7 @@
 								<option value="2030">2030년</option>
 							</select>
 							<select class="date_select">
-								<option value="1" selected>01월</option>
+								<option value="1">01월</option>
 								<option value="2">02월</option>
 								<option value="3">03월</option>
 								<option value="4">04월</option>
@@ -36,7 +36,7 @@
 								<option value="9">09월</option>
 								<option value="10">10월</option>
 								<option value="11">11월</option>
-								<option value="12">12월</option>
+								<option value="12" selected>12월</option>
 							</select>
 						</div>
 						<button type="button" class="cal_btn next"></button>
@@ -53,153 +53,179 @@
 						</div>
 						<div class="week_date">
 							<div class="date red hide">
-								<span class="num">28</span>
-								<span class="price">12만원</span>
-							</div>
-							<div class="date hide">
 								<span class="num">29</span>
-								<span class="price">12만원</span>
+								<span class="price">20석</span>
 							</div>
 							<div class="date hide">
 								<span class="num">30</span>
-								<span class="price">12만원</span>
+								<span class="price">20석</span>
 							</div>
 							<div class="date hide">
-								<span class="num">31</span>
-								<span class="price">12만원</span>
-							</div>
-							<div class="date">
 								<span class="num">1</span>
-								<span class="price">12만원</span>
+								<span class="price">20석</span>
 							</div>
-							<div class="date">
+							<div class="date hide">
 								<span class="num">2</span>
-								<span class="price">12만원</span>
+								<span class="price">20석</span>
 							</div>
-							<div class="date blue">
+							<div class="date today soldout">
 								<span class="num">3</span>
-								<span class="price">12만원</span>
+								<span class="price">매진</span>
 							</div>
-						</div>
-						<div class="week_date">
-							<div class="date red">
+							<div class="date selectable">
 								<span class="num">4</span>
-								<span class="price">12만원</span>
+								<span class="price">20석</span>
 							</div>
-							<div class="date">
+							<div class="date blue selectable">
 								<span class="num">5</span>
-								<span class="price">12만원</span>
+								<span class="price">20석</span>
 							</div>
-							<div class="date">
+						</div>
+						<div class="week_date">
+							<div class="date red selectable">
 								<span class="num">6</span>
-								<span class="price">12만원</span>
+								<span class="price">20석</span>
 							</div>
-							<div class="date">
+							<div class="date soldout">
 								<span class="num">7</span>
-								<span class="price">12만원</span>
+								<span class="price">매진</span>
 							</div>
-							<div class="date">
+							<div class="date soldout">
 								<span class="num">8</span>
-								<span class="price">12만원</span>
+								<span class="price">매진</span>
 							</div>
-							<div class="date">
+							<div class="date soldout">
 								<span class="num">9</span>
-								<span class="price">12만원</span>
+								<span class="price">매진</span>
 							</div>
-							<div class="date blue">
+							<div class="date soldout">
 								<span class="num">10</span>
-								<span class="price">12만원</span>
+								<span class="price">매진</span>
 							</div>
-						</div>
-						<div class="week_date">
-							<div class="date red">
+							<div class="date selectable selected">
 								<span class="num">11</span>
-								<span class="price">12만원</span>
+								<span class="price">20석</span>
 							</div>
-							<div class="date">
+							<div class="date blue selectable">
 								<span class="num">12</span>
-								<span class="price">12만원</span>
+								<span class="price">20석</span>
 							</div>
-							<div class="date">
+						</div>
+						<div class="week_date">
+							<div class="date red selectable">
 								<span class="num">13</span>
-								<span class="price">12만원</span>
+								<span class="price">20석</span>
 							</div>
-							<div class="date">
+							<div class="date soldout">
 								<span class="num">14</span>
-								<span class="price">12만원</span>
+								<span class="price">매진</span>
 							</div>
-							<div class="date">
+							<div class="date soldout">
 								<span class="num">15</span>
-								<span class="price">12만원</span>
+								<span class="price">매진</span>
 							</div>
-							<div class="date selected">
+							<div class="date soldout">
 								<span class="num">16</span>
-								<span class="price">12만원</span>
+								<span class="price">매진</span>
 							</div>
-							<div class="date blue">
+							<div class="date soldout">
 								<span class="num">17</span>
-								<span class="price">12만원</span>
+								<span class="price">매진</span>
 							</div>
-						</div>
-						<div class="week_date">
-							<div class="date red">
+							<div class="date selectable">
 								<span class="num">18</span>
-								<span class="price">12만원</span>
+								<span class="price">20석</span>
 							</div>
-							<div class="date">
+							<div class="date blue selectable">
 								<span class="num">19</span>
-								<span class="price">12만원</span>
-							</div>
-							<div class="date">
-								<span class="num">20</span>
-								<span class="price">12만원</span>
-							</div>
-							<div class="date">
-								<span class="num">21</span>
-								<span class="price">12만원</span>
-							</div>
-							<div class="date">
-								<span class="num">22</span>
-								<span class="price">12만원</span>
-							</div>
-							<div class="date">
-								<span class="num">23</span>
-								<span class="price">12만원</span>
-							</div>
-							<div class="date blue">
-								<span class="num">24</span>
-								<span class="price">12만원</span>
+								<span class="price">20석</span>
 							</div>
 						</div>
 						<div class="week_date">
-							<div class="date red">
+							<div class="date red selectable">
+								<span class="num">20</span>
+								<span class="price">20석</span>
+							</div>
+							<div class="date soldout">
+								<span class="num">21</span>
+								<span class="price">매진</span>
+							</div>
+							<div class="date soldout">
+								<span class="num">22</span>
+								<span class="price">매진</span>
+							</div>
+							<div class="date soldout">
+								<span class="num">23</span>
+								<span class="price">매진</span>
+							</div>
+							<div class="date selectable">
+								<span class="num">24</span>
+								<span class="price">20석</span>
+							</div>
+							<div class="date selectable">
 								<span class="num">25</span>
-								<span class="price">12만원</span>
+								<span class="price">20석</span>
 							</div>
-							<div class="date">
+							<div class="date blue selectable">
 								<span class="num">26</span>
-								<span class="price">12만원</span>
+								<span class="price">20석</span>
 							</div>
-							<div class="date">
+						</div>
+						<div class="week_date">
+							<div class="date red selectable">
 								<span class="num">27</span>
-								<span class="price">12만원</span>
+								<span class="price">20석</span>
 							</div>
-							<div class="date">
+							<div class="date soldout">
 								<span class="num">28</span>
-								<span class="price">12만원</span>
+								<span class="price">매진</span>
 							</div>
-							<div class="date">
+							<div class="date soldout">
 								<span class="num">29</span>
-								<span class="price">12만원</span>
+								<span class="price">매진</span>
 							</div>
-							<div class="date">
+							<div class="date soldout">
 								<span class="num">30</span>
-								<span class="price">12만원</span>
+								<span class="price">매진</span>
 							</div>
-							<div class="date blue">
+							<div class="date selectable">
 								<span class="num">31</span>
-								<span class="price">12만원</span>
+								<span class="price">20석</span>
 							</div>
+							<div class="date hide">
+								<span class="num">1</span>
+								<span class="price">20석</span>
+							</div>
+							<div class="date blue hide">
+								<span class="num">2</span>
+								<span class="price">20석</span>
+							</div>
+						</div>
+					</div>
+					<div class="cal_labels">
+						<div class="check_box">
+							<input type="checkbox" name="2weeks" id="2weeks" class="input_check">
+							<label for="2weeks" class="label_check">2주단위</label>
+						</div>
+						<div class="item">
+							<span class="dot dot1"></span>
+							<span class="txt">오늘</span>
+						</div>
+						<div class="item">
+							<span class="dot dot2"></span>
+							<span class="txt">예약가능</span>
+						</div>
+						<div class="item">
+							<span class="dot dot3"></span>
+							<span class="txt">선택완료</span>
+						</div>
+						<div class="item">
+							<span class="dot dot4"></span>
+							<span class="txt">마감/휴일</span>
+						</div>
+						<div class="item">
+							<span class="dot dot5"></span>
+							<span class="txt">매진</span>
 						</div>
 					</div>
 				</div>
@@ -209,10 +235,10 @@
 				<p class="label_text">상품 종류</p>
 				<div class="select_box">
 					<select class="select">
-						<option value="1인 탑승권(주중 성인)">1인 탑승권(주중 성인)</option>
-						<option value="1인 탑승권(주중 소인)">1인 탑승권(주중 소인)</option>
-						<option value="1인 탑승권(주말 성인)">1인 탑승권(주말 성인)</option>
-						<option value="1인 탑승권(주말 소인)">1인 탑승권(주말 소인)</option>
+						<option value="야경불꽃크루즈 탑승권">야경불꽃크루즈 탑승권</option>
+						<option value="야경불꽃크루즈 탑승권">야경불꽃크루즈 탑승권</option>
+						<option value="야경불꽃크루즈 탑승권">야경불꽃크루즈 탑승권</option>
+						<option value="야경불꽃크루즈 탑승권">야경불꽃크루즈 탑승권</option>
 					</select>
 				</div>
 			</div>
@@ -223,9 +249,9 @@
 					<div class="item">
 						<div class="txtbox">
 							<p class="tit">
-								성인<span class="small">(12세 이상)</span>
+								대인<span class="small">(12세 이상)</span>
 							</p>
-							<p class="price">180,000원</p>
+							<p class="price">38,000원</p>
 						</div>
 						<div class="control_box ver2">
 							<button type="button" class="input_control input_minus"></button>
@@ -235,8 +261,8 @@
 					</div>
 					<div class="item">
 						<div class="txtbox">
-							<p class="tit">아동</p>
-							<p class="price">120,000원</p>
+							<p class="tit">소인</p>
+							<p class="price">18,000원</p>
 						</div>
 						<div class="control_box ver2">
 							<button type="button" class="input_control input_minus"></button>
@@ -247,7 +273,7 @@
 				</div>
 			</div>
 			<div class="btn_box">
-				<p class="total">총 480,000원</p>
+				<p class="total">총 94,000원</p>
 				<a href="<?php echo $path ?>reservation/reservation.php" type="button"
 					class="button typeA reserve_btn">예약하기</a>
 			</div>

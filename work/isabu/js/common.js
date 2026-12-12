@@ -2,7 +2,7 @@
 /* common */
 // AOS
 AOS.init({
-	duration: 600,
+	duration: 800,
 	easing: "ease-out",
 	// disable: 'tablet',
 })
@@ -106,50 +106,6 @@ $(document).ready(function () {
   });
 });
 
-// scroll nav
-$(function () {
-	let didScroll;
-	let lastScrollTop = 0;
-	let delta = 5; 
-	let navbarHeight = $("#header").outerHeight();
-
-	$(window).scroll(function (event) {
-		didScroll = true;
-	});
-
-	hasScrolled();
-
-	setInterval(function () {
-		if (didScroll) {
-			hasScrolled();
-			didScroll = false;
-		}
-	}, 250); 
-
-	function hasScrolled() {
-		let st = $(this).scrollTop();
-		
-		if (Math.abs(lastScrollTop - st) <= delta)
-			return;
-
-		if (st > 0) {
-			$("body").addClass("down")
-		} else {
-			$("body").removeClass("down")
-		}
-
-		if (st > navbarHeight) {
-			$("#header").addClass("down")
-		}
-
-		if (st < navbarHeight) {
-			$("#header").removeClass("down")
-		}
-
-		lastScrollTop = st; 
-	}
-})
-
 // tab function
 $(document).ready(function () {
 
@@ -181,15 +137,28 @@ $(document).ready(function () {
 
 // tab swiper
 $(document).ready(function () {
-	const index = parseInt($('.swiper.tab_swiper').attr('data-index'), 10) || 0;
+	$('.tab_swiper').each(function () {
 
-	const tab_default_swiper = new Swiper('.tab_swiper:not(.tab_round_swiper)', {
-		observer: true,
-		observeParents: true,
-		slidesPerView: 'auto',
-		speed: 500,
-		initialSlide: index,
-	})
+		const $this = $(this);
+		const index = parseInt($this.attr('data-index'), 10) || 0;
+		const gapPc = parseInt($this.data('gappc'), 10) || 0;
+		const gapMob = parseInt($this.data('gapmob'), 10) || 0;
+
+		new Swiper(this, {
+			observer: true,
+			observeParents: true,
+			slidesPerView: 'auto',
+			spaceBetween: gapMob,
+			speed: 500,
+			initialSlide: index,
+			breakpoints: {
+				1080: {
+					spaceBetween: gapPc,
+				},
+			},
+		});
+
+	});
 });
 
 // datepicker
@@ -447,112 +416,164 @@ function refund_popup() {
 	$("#refund_popup").addClass('show');
 }
 
+// a tel function
+$(document).on('click', 'a[href^="tel:"]', function (e) {
+	if (!/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+		e.preventDefault();
+
+		const tel = $(this).attr('href').replace('tel:', '');
+
+		navigator.clipboard.writeText(tel).then(function () {
+			alert('전화번호가 복사되었습니다.');
+		}).catch(function () {
+			alert('전화번호 복사에 실패했습니다.');
+		});
+	}
+});
 
 
 /* 01 메인 */
-// main navigation
-document.querySelectorAll('.main_nav a').forEach(anchor => {
-  anchor.addEventListener('click', function (e) {
-    e.preventDefault(); // 해시 이동 차단
+// main popup
+const main_popup_swiper = new Swiper('.main_popup_swiper', {
+	observer: true,
+	observeParents: true,
+	loop: true,
+	speed:500,
+	autoplay: {
+		delay: 5000,
+		disableOnInteraction: false,
+	},
+	pagination: {
+		el: '.main_popup_swiper .paging',
+		clickable: true,
+	},
+	autoplay: {
+		delay: 5000,
+		disableOnInteraction: false,
+	},
+})
 
-    const targetId = this.dataset.target;
-    const target = document.getElementById(targetId);
-    if (!target) return;
+// main section1 swiper
+const ms1_swiper = new Swiper('.ms1_swiper', {
+	observer: true,
+	observeParents: true,
+	speed: 500,		
+	effect : 'fade',	
+	fadeEffect: {
+		crossFade: true,
+	},
+	loop:true,
+	spaceBetween: 40,
+    navigation: {
+      nextEl: ".ms1_controls .next_btn",
+      prevEl: ".ms1_controls .prev_btn",
+    },
+	autoplay: {
+		delay: 5000,
+		disableOnInteraction: false,
+	},
+});
 
-    const targetY =
-      target.getBoundingClientRect().top + window.scrollY;
-
-    window.scrollTo({
-      top: targetY,
-      behavior: 'smooth'
-    });
-  });
+// main section2 swiper
+const ms2_swiper = new Swiper('.ms2_swiper', {
+	observer: true,
+	observeParents: true,
+	speed: 500,	
+	slidesPerView: 'auto',
+	spaceBetween: 16,
+	pagination: {
+		el: '.ms2_controls .paging',
+        type: 'custom',
+        clickable: true,
+		renderCustom: function (swiper, current, total) {
+			return '<span class="current">' + ('0' + current).slice(-2) + '</span><span class="bar"></span>' + '<span class="total">' + ('0' + total).slice(-2) + '</span>';
+		}
+	},
+    navigation: {
+      nextEl: ".ms2_controls .next_btn",
+      prevEl: ".ms2_controls .prev_btn",
+    },
+	breakpoints: {
+		1080: {
+			spaceBetween: 32,
+		},
+	},
 });
 
 // main section3 swiper
-function cloneSlides(selector, multiply = 3) {
-	const container = document.querySelector(selector);
-	if (!container) return;
-
-	const wrapper = container.querySelector('.swiper-wrapper');
-	const slides = Array.from(wrapper.children)
-		.filter(slide => !slide.hasAttribute('data-clone'));
-
-	const originalCount = slides.length;
-	const cloneCount = originalCount * (multiply - 1);
-
-	for (let i = 0; i < cloneCount; i++) {
-		const clone = slides[i % originalCount].cloneNode(true);
-		clone.setAttribute('data-clone', 'true');
-		wrapper.appendChild(clone);
-	}
-
-	return originalCount; // 원본 개수 반환
-}
-const originalMS3 = cloneSlides('.ms3_swiper', 3);
 const ms3_swiper = new Swiper('.ms3_swiper', {
 	observer: true,
 	observeParents: true,
 	speed: 500,
 	loop: true,
 	slidesPerView: 'auto',
-	spaceBetween: 20,
-	allowTouchMove: true,
-	initialSlide: 0,
+	spaceBetween: 24,
+	pagination: {
+		el: '.ms3_controls .paging',
+        type: 'custom',
+        clickable: true,
+		renderCustom: function (swiper, current, total) {
+			return '<span class="current">' + ('0' + current).slice(-2) + '</span><span class="bar"></span>' + '<span class="total">' + ('0' + total).slice(-2) + '</span>';
+		}
+	},
+	scrollbar: {
+		el: '.ms3_controls .scrollbar',
+		draggable: true,
+	},
 	breakpoints: {
 		1080: {
-			spaceBetween: 40,
-			allowTouchMove: false,
-			initialSlide: 6,
+			spaceBetween: 80,
 		},
 	},
-	on: {
-		init() {
-			const activeItem = $('.ms3 .swiper-slide-active');
-			activeItem.addClass('effect hover');
-		},
-		slideChangeTransitionEnd() {
-			const activeItem = $('.ms3 .swiper-slide-active');	
-			setTimeout(() => {
-				activeItem.addClass('effect hover');
-			}, 500);
+});
+
+// main section6
+const items = $('.ms6 .contbox .rightbox .item');
+let ms6_itemIndex = 0;
+items.eq(ms6_itemIndex).addClass('active');
+setInterval(() => {
+	items.removeClass('active');
+	ms6_itemIndex = (ms6_itemIndex + 1) % items.length;
+	items.eq(ms6_itemIndex).addClass('active');
+}, 1500);
+
+// main section7 swiper
+const ms7_swiper = new Swiper('.ms7_swiper', {
+	observer: true,
+	observeParents: true,
+	speed: 500,
+	loop: true,
+	slidesPerView: 'auto',
+	pagination: {
+		el: '.ms7_controls .paging',
+        type: 'custom',
+        clickable: true,
+		renderCustom: function (swiper, current, total) {
+			return '<span class="current">' + ('0' + current).slice(-2) + '</span><span class="bar"></span>' + '<span class="total">' + ('0' + total).slice(-2) + '</span>';
 		}
-	}
+	},
+    navigation: {
+      nextEl: ".ms7_controls .next_btn",
+      prevEl: ".ms7_controls .prev_btn",
+    },
+	autoplay: {
+		delay: 5000,
+		disableOnInteraction: false,
+	},
 });
-$('.ms3_swiper .prev_btn').on('click', function () {
-	handleManualSlide('prev');
-});
-$('.ms3_swiper .next_btn').on('click', function () {
-	handleManualSlide('next');
-});
-function handleManualSlide(direction) {
-	const swiper = ms3_swiper;
-	const activeItem = $('.ms3 .swiper-slide-active');
-	activeItem.removeClass('hover');
-	setTimeout(function () {
-		activeItem.removeClass('effect');
-		setTimeout(function () {
-			if (direction === 'next') {
-				swiper.slideNext();
-			} else {
-				swiper.slidePrev();
-			}
-		}, 200);
-	}, 400);
-}
 
 
 
-/* 02 회사소개*/
+/* 02 이사부소개*/
 const com_swiper1 = new Swiper('.com_swiper1', {
 	observer: true,
 	observeParents: true,
 	speed: 500,
 	slidesPerView: 'auto',
-	spaceBetween: 20,
+	spaceBetween: 16,
 	breakpoints: {
 		1080: {
-			spaceBetween: 40,
+			spaceBetween: 24,
 		},
 	},
 });
@@ -562,48 +583,74 @@ const com_swiper2 = new Swiper('.com_swiper2', {
 	observeParents: true,
 	speed: 500,
 	slidesPerView: 'auto',
-	spaceBetween: 20,
+	spaceBetween: 16,
 	autoHeight: true,
 	breakpoints: {
 		1080: {
-			spaceBetween: 40,
+			spaceBetween: 24,
 		},
 	},
 });
 
+// certificate popup
+function certificate_popup() {
+	$("body").addClass('hidden');
+	$("#certificate_popup").addClass('show');
+}
 
 
-/* 03 열기구체험*/
-const flight_thumbox = new Swiper('.flight_thumbox', {
-	observer: true,
-	observeParents: true,
-	speed: 500,
-	loop:true,
-	slidesPerView: 'auto',
-	spaceBetween: 8,
-	breakpoints: {
-		1080: {
-			spaceBetween: 10,
-		},
-	},
-});
-const flight_swiper = new Swiper('.flight_swiper', {
-	observer: true,
-	observeParents: true,
-	loop:true,
-	speed: 500,
-	thumbs: {
-		swiper: flight_thumbox
-	},
-    navigation: {
-      nextEl: ".flight_swiper .next_btn",
-      prevEl: ".flight_swiper .prev_btn",
-    },	
+
+/* 03 상품안내 */
+// calender select
+$(function () {
+  $('.cru_sec4 .calender').on('click', '.date:not(.hide):not(.soldout)', function () {
+    $('.calender .date').removeClass('selected');
+    $(this).addClass('selected');
+  });
 });
 
 
 
-/* 04 예약하기 - 예약상품 */
+/* 06 커뮤니티 */
+// write file 
+$(function () {
+  $('.input_box_file').each(function () {
+    const box = $(this);
+    const input = box.find('.input_file');
+    const label = box.find('.input_name');
+    const text = label.find('.txt');
+    const btn = box.find('.input_btn');
+    const del = label.find('.delete');
+
+    btn.on('click', function (e) {
+      e.preventDefault();
+      input.trigger('click');
+    });
+
+    label.on('click', function (e) {
+      if ($(e.target).hasClass('delete')) return;
+      e.preventDefault();
+      input.trigger('click');
+    });
+
+    input.on('change', function () {
+      const name = this.files.length ? this.files[0].name : '파일을 첨부해주세요';
+      text.text(name);
+      box.toggleClass('attached', this.files.length > 0);
+    });
+
+    del.on('click', function (e) {
+      e.preventDefault();
+      input.val('');
+      text.text('파일을 첨부해주세요');
+      box.removeClass('attached');
+    });
+  });
+});
+
+
+
+/* 07 예약하기 - 예약상품 */
 // product filter
 $(document).ready(function () {
     $(".select_box.filter_ver").each(function () {
@@ -665,10 +712,10 @@ $(document).ready(function () {
 	});
 });
 
-// 비행일정 선택 popup
-function flightDate_popup() {
+// 탑승일정 선택 popup
+function boardingDate_popup() {
 	$("body").addClass('hidden');
-	$("#flightDate_popup").addClass('show');
+	$("#boardingDate_popup").addClass('show');
 }
 
 // 인원수 popup
@@ -714,7 +761,28 @@ $(document).mouseup(function (e) {
 
 
 
-/* 04 예약하기 - 예약상세 */
+/* 07 예약하기 - 예약상세 */
+// view_gallery swiper
+const view_gallery = new Swiper('.view_gallery.tablet', {
+	observer: true,
+	observeParents: true,
+	// freeMode: true, 
+	speed: 500,
+	slidesPerView: 'auto',
+	spaceBetween: 0,
+    navigation: {
+      nextEl: ".view_gallery .next_btn",
+      prevEl: ".view_gallery .prev_btn",
+    },
+	breakpoints: {
+		1080: {
+			freeMode: false,	
+			spaceBetween: 10,
+			slidesPerView: 2,
+		},
+	},
+});
+
 // product gallery popup
 function gallery_popup() {
 	$("body").addClass('hidden');
@@ -785,7 +853,7 @@ const week_swiper = new Swiper('.week_swiper', {
 
 // calender select
 $(function () {
-  $('.pr_sec.view .calender').on('click', '.date:not(.hide)', function () {
+  $('.pr_sec.view .calender').on('click', '.date:not(.hide):not(.soldout)', function () {
     $('.calender .date').removeClass('selected');
     $(this).addClass('selected');
   });
@@ -988,7 +1056,7 @@ $(function () {
 
 
 
-/* 04 예약하기 - 예약결제 */
+/* 07 예약하기 - 예약결제 */
 // detail info more button
 $(document).ready(function() {
     $(".re_sec .re_sec_detail .more_btn").on("click", function() {
@@ -1037,46 +1105,7 @@ $(document).mouseup(function (e) {
 
 
 
-/* 05 커뮤니티 */
-// write file 
-$(function () {
-  $('.input_box_file').each(function () {
-    const box = $(this);
-    const input = box.find('.input_file');
-    const label = box.find('.input_name');
-    const text = label.find('.txt');
-    const btn = box.find('.input_btn');
-    const del = label.find('.delete');
-
-    btn.on('click', function (e) {
-      e.preventDefault();
-      input.trigger('click');
-    });
-
-    label.on('click', function (e) {
-      if ($(e.target).hasClass('delete')) return;
-      e.preventDefault();
-      input.trigger('click');
-    });
-
-    input.on('change', function () {
-      const name = this.files.length ? this.files[0].name : '파일을 첨부해주세요';
-      text.text(name);
-      box.toggleClass('attached', this.files.length > 0);
-    });
-
-    del.on('click', function (e) {
-      e.preventDefault();
-      input.val('');
-      text.text('파일을 첨부해주세요');
-      box.removeClass('attached');
-    });
-  });
-});
-
-
-
-/* 06계정 */
+/* 08 계정 */
 // login input text show
 $(document).ready(function () {
   $(".input_box_view").each(function () {
@@ -1100,7 +1129,7 @@ $(document).ready(function () {
 
 
 
-/* 07 마이페이지 */
+/* 09 마이페이지 */
 // check button
 $(document).ready(function () {
   $("#tbl_allChk").on("click", function () {
@@ -1115,39 +1144,4 @@ $(document).ready(function () {
 
     $('#tbl_allChk').prop('checked', allChecked);
   });
-});
-
-
-
-// 메인 모바일 비주얼
-const ms1_swiper = new Swiper('.ms1_swiper', {
-	observer: true,
-	observeParents: true,
-	speed: 500,	
-	loop:true,
-	effect : 'fade',
-	pagination: {
-		el: '.ms1_controls .paging',
-		clickable: true,
-	},
-    navigation: {
-      nextEl: ".ms1_controls .next_btn",
-      prevEl: ".ms1_controls .prev_btn",
-    },
-	autoplay: {
-		delay: 5000,
-		disableOnInteraction: false,
-	},
-});
-
-let isPlaying = true;
-$('.ms1_controls .play_btn').on('click', function () {
-	if (isPlaying) {
-		ms1_swiper.autoplay.stop();
-		$(this).addClass('on');
-	} else {
-		ms1_swiper.autoplay.start();
-		$(this).removeClass('on');
-	}
-	isPlaying = !isPlaying;
 });

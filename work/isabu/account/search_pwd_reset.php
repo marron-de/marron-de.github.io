@@ -6,7 +6,6 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>벌룬어드벤처코리아</title>
 
     <?php include "../script.php" ?>
 
@@ -55,7 +54,7 @@
 									<input type="text" class="input_text" placeholder="본인 생년월일을 입력해 주세요. ex)19950131">
 								</div>
 							</div>
-							<div class="button_box">
+							<div class="button_box center">
 								<button type="button" class="button typeA">확인</button>
 							</div>	
 						</div>

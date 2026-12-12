@@ -6,7 +6,6 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>벌룬어드벤처코리아</title>
 
     <?php include "../script.php" ?>
 
@@ -15,7 +14,7 @@
 <body>
 
 
-    <div class="wrap reservation_wrap">     
+    <div class="wrap reservation_wrap view">     
 
 
     	<?php include $path."common/header.php" ?>
@@ -29,7 +28,7 @@
 		<div class="container">
 			
 			<section class="sub_section pr_sec view">
-				<div class="inner view_gallery">
+				<div class="inner view_gallery pc">
 					<div class="gallbox box1">
 						<div class="gallitem">
 							<img src="<?php echo $path?>img/prd_view_pic1.jpg" alt="" class="img">
@@ -55,14 +54,52 @@
 						</div>
 					</div>
 				</div>
+				<div class="inner view_gallery swiper tablet">
+					<div class="swiper-wrapper">
+						<div class="swiper-slide gallbox box1">
+							<div class="gallitem">
+								<img src="<?php echo $path?>img/prd_view_pic1.jpg" alt="" class="img">
+							</div>
+						</div>
+						<div class="swiper-slide gallbox box1">
+							<div class="gallitem">
+								<img src="<?php echo $path?>img/prd_view_pic2.jpg" alt="" class="img">
+							</div>
+						</div>
+						<div class="swiper-slide gallbox box1">
+							<div class="gallitem">
+								<img src="<?php echo $path?>img/prd_view_pic3.jpg" alt="" class="img">
+							</div>
+						</div>
+						<div class="swiper-slide gallbox box1">
+							<div class="gallitem">
+								<img src="<?php echo $path?>img/prd_view_pic4.jpg" alt="" class="img">
+							</div>
+						</div>
+						<div class="swiper-slide gallbox box1">
+							<div class="gallitem">
+								<img src="<?php echo $path?>img/prd_view_pic5.jpg" alt="" class="img">
+							</div>
+						</div>
+					</div>
+					<button type="button" class="gallview_btn" onclick="gallery_popup()">
+						<img src="<?php echo $path ?>img/ic_pic_w.png" alt="" class="icon">
+						<span class="txt">전체보기</span>
+						<span class="count">1/24</span>
+					</button>
+					<div class="controls">
+						<div class="swiper-button-prev prev_btn"></div>      
+						<div class="swiper-button-next next_btn"></div>
+					</div>
+				</div>	
 
 				<div class="inner2 layout">
 					<div class="cont_area">
 						<div class="view_top">		
 							<div class="titbox">
-								<p class="tit">부여 열기구 자유여행 탑승권</p>
+								<p class="tit">야경불꽃크루즈</p>
 								<p class="desc">
-									베테랑 파일럿과 함께하는 안전하고 즐거운 비행! 기념사진 촬영도 하고 각종 이벤트 진행도 가능합니다!
+									여수 밤바다의 아름다운 야경과 화려한 선상 불꽃쇼를 함께 즐겨보세요
 								</p>
 								<div class="badgebox">
 									<span class="badge typeB">NEW</span>
@@ -92,27 +129,27 @@
 							<div class="infobox">
 								<div class="infoitem">
 									<p class="tit">상품종류</p>
-									<p class="desc">자유비행</p>
+									<p class="desc">불꽃투어</p>
 								</div>
 								<div class="infoitem">
 									<p class="tit">주의사항</p>
-									<p class="desc">예약후 현장으로 전화 필수!</p>
+									<p class="desc">신분증 원본 필수 지참</p>
 								</div>
 								<div class="infoitem">
-									<p class="tit">교환 장소</p>
-									<p class="desc">부여군 부여읍 구교리 금강 둔치 일원</p>
+									<p class="tit">승선장소</p>
+									<p class="desc">전라남도 여수시 돌산읍 돌산로 3617-18</p>
 								</div>
 								<div class="infoitem">
-									<p class="tit">사용기간</p>
-									<p class="desc">지정한 날짜에 사용가능</p>
+									<p class="tit">이용일</p>
+									<p class="desc">예약한 날짜 및 회차에 이용 가능</p>
 								</div>
 								<div class="infoitem">
 									<p class="tit">소요시간</p>
-									<p class="desc">1시간</p>
+									<p class="desc">약 70분</p>
 								</div>
 								<div class="infoitem">
 									<p class="tit">판매가</p>
-									<p class="desc">120,000원 부터</p>
+									<p class="desc">18,000원부터</p>
 								</div>
 							</div>
 							<div class="keybox">
@@ -121,9 +158,9 @@
 									<img src="<?php echo $path ?>img/ic_twinkle.png" alt="" class="icon">
 								</p>
 								<p class="desc">
-									온라인으로 상품을 구매하시면 카카오 알림톡을 통해 바코드가 발송됩니다. <br>
-									현장에 도착하신 후 바코드를 제시해주시면 체험이 진행됩니다. <br>
-									전체 체험 소요시간은 약 2~3시간이며, 실제 열기구 비행 시간은 약 30분에서 1시간 정도입니다.
+									예약 완료 후 문자로 예약정보가 발송됩니다 <br>
+									출항 30분 전까지 신분증 원본을 지참하여 매표소에 도착해 주세요 <br>
+									기상 및 현장 상황에 따라 운항 일정이 변경될 수 있습니다
 								</p>
 							</div>
 						</div>
@@ -139,7 +176,7 @@
 									<a href="#Policy" class="link">취소/환불</a>
 								</div>
 								<div class="tab_nav">
-									<a href="#Map" class="link">위치</a>
+									<a href="#Map" class="link">승선장소</a>
 								</div>
 								<div class="tab_nav">
 									<a href="#Review" class="link">리뷰</a>
@@ -150,8 +187,8 @@
 									<div class="vc_box vc_box1">
 										<div class="weather_box">
 											<div class="datebox">
-												<p class="desc">2026.01</p>
-												<p class="tit">16일(금)</p>
+												<p class="desc">2026.12</p>
+												<p class="tit">04일(금)</p>
 											</div>
 											<div class="swiper week_swiper weekbox">
 												<div class="swiper-wrapper">
@@ -236,7 +273,7 @@
 											</div>
 										</div>
 										<div class="calender_wrap">
-											<div class="calender ver2">
+											<div class="calender ver3">
 												<div class="cal_head">
 													<button type="button" class="cal_btn prev"></button>
 													<div class="cal_date">
@@ -254,7 +291,7 @@
 															<option value="2030">2030년</option>
 														</select>
 														<select class="date_select">
-															<option value="1" selected>01월</option>
+															<option value="1">01월</option>
 															<option value="2">02월</option>
 															<option value="3">03월</option>
 															<option value="4">04월</option>
@@ -265,7 +302,7 @@
 															<option value="9">09월</option>
 															<option value="10">10월</option>
 															<option value="11">11월</option>
-															<option value="12">12월</option>
+															<option value="12" selected>12월</option>
 														</select>
 													</div>
 													<button type="button" class="cal_btn next"></button>
@@ -282,153 +319,179 @@
 													</div>
 													<div class="week_date">
 														<div class="date red hide">
-															<span class="num">28</span>
-															<span class="price">12만원</span>
-														</div>
-														<div class="date hide">
 															<span class="num">29</span>
-															<span class="price">12만원</span>
+															<span class="price">20석</span>
 														</div>
 														<div class="date hide">
 															<span class="num">30</span>
-															<span class="price">12만원</span>
+															<span class="price">20석</span>
 														</div>
 														<div class="date hide">
-															<span class="num">31</span>
-															<span class="price">12만원</span>
-														</div>
-														<div class="date">
 															<span class="num">1</span>
-															<span class="price">12만원</span>
+															<span class="price">20석</span>
 														</div>
-														<div class="date">
+														<div class="date hide">
 															<span class="num">2</span>
-															<span class="price">12만원</span>
+															<span class="price">20석</span>
 														</div>
-														<div class="date blue">
+														<div class="date today soldout">
 															<span class="num">3</span>
-															<span class="price">12만원</span>
+															<span class="price">매진</span>
 														</div>
-													</div>
-													<div class="week_date">
-														<div class="date red">
+														<div class="date selectable">
 															<span class="num">4</span>
-															<span class="price">12만원</span>
+															<span class="price">20석</span>
 														</div>
-														<div class="date">
+														<div class="date blue selectable">
 															<span class="num">5</span>
-															<span class="price">12만원</span>
+															<span class="price">20석</span>
 														</div>
-														<div class="date">
+													</div>
+													<div class="week_date">
+														<div class="date red selectable">
 															<span class="num">6</span>
-															<span class="price">12만원</span>
+															<span class="price">20석</span>
 														</div>
-														<div class="date">
+														<div class="date soldout">
 															<span class="num">7</span>
-															<span class="price">12만원</span>
+															<span class="price">매진</span>
 														</div>
-														<div class="date">
+														<div class="date soldout">
 															<span class="num">8</span>
-															<span class="price">12만원</span>
+															<span class="price">매진</span>
 														</div>
-														<div class="date">
+														<div class="date soldout">
 															<span class="num">9</span>
-															<span class="price">12만원</span>
+															<span class="price">매진</span>
 														</div>
-														<div class="date blue">
+														<div class="date soldout">
 															<span class="num">10</span>
-															<span class="price">12만원</span>
+															<span class="price">매진</span>
 														</div>
-													</div>
-													<div class="week_date">
-														<div class="date red">
+														<div class="date selectable selected">
 															<span class="num">11</span>
-															<span class="price">12만원</span>
+															<span class="price">20석</span>
 														</div>
-														<div class="date">
+														<div class="date blue selectable">
 															<span class="num">12</span>
-															<span class="price">12만원</span>
+															<span class="price">20석</span>
 														</div>
-														<div class="date">
+													</div>
+													<div class="week_date">
+														<div class="date red selectable">
 															<span class="num">13</span>
-															<span class="price">12만원</span>
+															<span class="price">20석</span>
 														</div>
-														<div class="date">
+														<div class="date soldout">
 															<span class="num">14</span>
-															<span class="price">12만원</span>
+															<span class="price">매진</span>
 														</div>
-														<div class="date">
+														<div class="date soldout">
 															<span class="num">15</span>
-															<span class="price">12만원</span>
+															<span class="price">매진</span>
 														</div>
-														<div class="date selected">
+														<div class="date soldout">
 															<span class="num">16</span>
-															<span class="price">12만원</span>
+															<span class="price">매진</span>
 														</div>
-														<div class="date blue">
+														<div class="date soldout">
 															<span class="num">17</span>
-															<span class="price">12만원</span>
+															<span class="price">매진</span>
 														</div>
-													</div>
-													<div class="week_date">
-														<div class="date red">
+														<div class="date selectable">
 															<span class="num">18</span>
-															<span class="price">12만원</span>
+															<span class="price">20석</span>
 														</div>
-														<div class="date">
+														<div class="date blue selectable">
 															<span class="num">19</span>
-															<span class="price">12만원</span>
-														</div>
-														<div class="date">
-															<span class="num">20</span>
-															<span class="price">12만원</span>
-														</div>
-														<div class="date">
-															<span class="num">21</span>
-															<span class="price">12만원</span>
-														</div>
-														<div class="date">
-															<span class="num">22</span>
-															<span class="price">12만원</span>
-														</div>
-														<div class="date">
-															<span class="num">23</span>
-															<span class="price">12만원</span>
-														</div>
-														<div class="date blue">
-															<span class="num">24</span>
-															<span class="price">12만원</span>
+															<span class="price">20석</span>
 														</div>
 													</div>
 													<div class="week_date">
-														<div class="date red">
+														<div class="date red selectable">
+															<span class="num">20</span>
+															<span class="price">20석</span>
+														</div>
+														<div class="date soldout">
+															<span class="num">21</span>
+															<span class="price">매진</span>
+														</div>
+														<div class="date soldout">
+															<span class="num">22</span>
+															<span class="price">매진</span>
+														</div>
+														<div class="date soldout">
+															<span class="num">23</span>
+															<span class="price">매진</span>
+														</div>
+														<div class="date selectable">
+															<span class="num">24</span>
+															<span class="price">20석</span>
+														</div>
+														<div class="date selectable">
 															<span class="num">25</span>
-															<span class="price">12만원</span>
+															<span class="price">20석</span>
 														</div>
-														<div class="date">
+														<div class="date blue selectable">
 															<span class="num">26</span>
-															<span class="price">12만원</span>
+															<span class="price">20석</span>
 														</div>
-														<div class="date">
+													</div>
+													<div class="week_date">
+														<div class="date red selectable">
 															<span class="num">27</span>
-															<span class="price">12만원</span>
+															<span class="price">20석</span>
 														</div>
-														<div class="date">
+														<div class="date soldout">
 															<span class="num">28</span>
-															<span class="price">12만원</span>
+															<span class="price">매진</span>
 														</div>
-														<div class="date">
+														<div class="date soldout">
 															<span class="num">29</span>
-															<span class="price">12만원</span>
+															<span class="price">매진</span>
 														</div>
-														<div class="date">
+														<div class="date soldout">
 															<span class="num">30</span>
-															<span class="price">12만원</span>
+															<span class="price">매진</span>
 														</div>
-														<div class="date blue">
+														<div class="date selectable">
 															<span class="num">31</span>
-															<span class="price">12만원</span>
+															<span class="price">20석</span>
 														</div>
+														<div class="date hide">
+															<span class="num">1</span>
+															<span class="price">20석</span>
+														</div>
+														<div class="date blue hide">
+															<span class="num">2</span>
+															<span class="price">20석</span>
+														</div>
+													</div>
+												</div>
+												<div class="cal_labels">
+													<div class="check_box">
+														<input type="checkbox" name="2weeks" id="2weeks" class="input_check">
+														<label for="2weeks" class="label_check">2주단위</label>
+													</div>
+													<div class="item">
+														<span class="dot dot1"></span>
+														<span class="txt">오늘</span>
+													</div>
+													<div class="item">
+														<span class="dot dot2"></span>
+														<span class="txt">예약가능</span>
+													</div>
+													<div class="item">
+														<span class="dot dot3"></span>
+														<span class="txt">선택완료</span>
+													</div>
+													<div class="item">
+														<span class="dot dot4"></span>
+														<span class="txt">마감/휴일</span>
+													</div>
+													<div class="item">
+														<span class="dot dot5"></span>
+														<span class="txt">매진</span>
 													</div>
 												</div>
 											</div>
@@ -436,19 +499,38 @@
 										<div class="radio_wrap">
 											<div class="radio_box">
 												<input type="radio" name="prd_opt" id="prd_opt1" class="input_radio prd_opt">
-												<label for="prd_opt1" class="label_radio">1인 탑승권(주중 성인)</label>
+												<label for="prd_opt1" class="label_radio">
+													<span class="time">12:00</span>
+													<span class="num">100매</span>
+												</label>
 											</div>
 											<div class="radio_box">
-												<input type="radio" name="prd_opt" id="prd_opt2" class="input_radio prd_opt">
-												<label for="prd_opt2" class="label_radio">1인 탑승권(주중 소인)</label>
+												<input type="radio" name="prd_opt" id="prd_opt2" class="input_radio prd_opt" checked>
+												<label for="prd_opt2" class="label_radio">
+													<span class="time">14:00</span>
+													<span class="num">100매</span>
+												</label>
 											</div>
 											<div class="radio_box">
 												<input type="radio" name="prd_opt" id="prd_opt3" class="input_radio prd_opt">
-												<label for="prd_opt3" class="label_radio">1인 탑승권(주말 성인)</label>
+												<label for="prd_opt3" class="label_radio">
+													<span class="time">16:00</span>
+													<span class="num">100매</span>
+												</label>
 											</div>
 											<div class="radio_box">
 												<input type="radio" name="prd_opt" id="prd_opt4" class="input_radio prd_opt">
-												<label for="prd_opt4" class="label_radio">1인 탑승권(주말 소인)</label>
+												<label for="prd_opt4" class="label_radio">
+													<span class="time">18:00</span>
+													<span class="num">100매</span>
+												</label>
+											</div>
+											<div class="radio_box">
+												<input type="radio" name="prd_opt" id="prd_opt5" class="input_radio prd_opt">
+												<label for="prd_opt5" class="label_radio">
+													<span class="time">20:00</span>
+													<span class="num">100매</span>
+												</label>
 											</div>
 										</div>
 									</div>
@@ -483,16 +565,16 @@
 													<div class="line"></div>
 												</div>
 												<div class="contbox">
-													<p class="title">일출 시간 이륙장 집결</p>
+													<p class="title">일정 타이틀</p>
 													<div class="info">
 														<p class="infotxt">
 															<img src="<?php echo $path ?>img/ic_min_map.png" alt="" class="icon">
-															<a href="" class="txt" target="_blank">금강 둔치 일원</a>
+															<a href="" class="txt" target="_blank">장소 타이틀</a>
 														</p>
 													</div>
 													<div class="descbox">
 														<p class="desc">
-															일출 시간에 맞춰 이륙장으로 모여 간단한 일정 안내와 안전 브리핑을 진행합니다.
+															일정에 대한 설명입니다. 일정에 대한 설명입니다.
 														</p>
 													</div>
 												</div>
@@ -506,7 +588,7 @@
 													<div class="line"></div>
 												</div>
 												<div class="contbox">
-													<p class="title">인플레이션 체험</p>
+													<p class="title">일정 타이틀</p>
 													<div class="info">
 														<p class="infotxt">
 															<img src="<?php echo $path ?>img/ic_min_time.png" alt="" class="icon">
@@ -515,7 +597,7 @@
 													</div>
 													<div class="descbox">
 														<p class="desc">
-															열기구에 뜨거운 공기를 주입하는 과정을 직접 보고 체험하며 비행 준비를 합니다.
+															일정에 대한 설명입니다. 일정에 대한 설명입니다.
 														</p>
 													</div>
 												</div>
@@ -529,7 +611,7 @@
 													<div class="line"></div>
 												</div>
 												<div class="contbox">
-													<p class="title">자유비행</p>
+													<p class="title">일정 타이틀</p>
 													<div class="info">
 														<p class="infotxt">
 															<img src="<?php echo $path ?>img/ic_min_time.png" alt="" class="icon">
@@ -538,12 +620,12 @@
 													</div>
 													<div class="descbox">
 														<p class="desc">
-															바람의 흐름을 따라 하늘을 나는 열기구 자유비행을 즐깁니다.
+															일정에 대한 설명입니다. 일정에 대한 설명입니다.
 														</p>
 													</div>
 												</div>
 												<div class="imgbox">
-													<img src="<?php echo $path ?>img/prd_view_pic1.jpg" alt="" class="img">
+													<img src="<?php echo $path ?>img/prd_view_pic3.jpg" alt="" class="img">
 												</div>
 											</div>
 											<div class="item">
@@ -552,21 +634,21 @@
 													<div class="line"></div>
 												</div>
 												<div class="contbox">
-													<p class="title">착륙</p>
+													<p class="title">일정 타이틀</p>
 													<div class="info">
 														<p class="infotxt">
 															<img src="<?php echo $path ?>img/ic_min_time.png" alt="" class="icon">
-															<span class="txt">60분 소요</span>
+															<span class="txt">30분 소요</span>
 														</p>
 													</div>
 													<div class="descbox">
 														<p class="desc">
-															바람의 흐름을 따라 하늘을 나는 열기구 자유비행을 즐깁니다.
+															일정에 대한 설명입니다. 일정에 대한 설명입니다.
 														</p>
 													</div>
 												</div>
 												<div class="imgbox">
-													<img src="<?php echo $path ?>img/prd_view_pic2.jpg" alt="" class="img">
+													<img src="<?php echo $path ?>img/prd_view_pic4.jpg" alt="" class="img">
 												</div>
 											</div>
 											<div class="item">
@@ -575,7 +657,7 @@
 													<div class="line"></div>
 												</div>
 												<div class="contbox">
-													<p class="title">인증서 발급 및 기념 촬영</p>
+													<p class="title">일정 타이틀</p>
 													<div class="info">
 														<p class="infotxt">
 															<img src="<?php echo $path ?>img/ic_min_time.png" alt="" class="icon">
@@ -584,12 +666,12 @@
 													</div>
 													<div class="descbox">
 														<p class="desc">
-															비행을 기념하는 인증서를 발급받고 기념사진 촬영으로 일정을 마무리합니다.
+															일정에 대한 설명입니다. 일정에 대한 설명입니다.
 														</p>
 													</div>
 												</div>
 												<div class="imgbox">
-													<img src="<?php echo $path ?>img/prd_view_pic1.jpg" alt="" class="img">
+													<img src="<?php echo $path ?>img/prd_view_pic5.jpg" alt="" class="img">
 												</div>
 											</div>
 										</div>	
@@ -607,19 +689,13 @@
 												</div>
 												<div class="descbox">
 													<p class="dot_txt">
-														전문 조종사 및 운영 스태프 동승
+														야경불꽃크루즈 탑승권
 													</p>
 													<p class="dot_txt">
-														비행 전 안전 브리핑 및 인플레이션 체험
+														여수 해상 야경투어
 													</p>
 													<p class="dot_txt">
-														비행인증서 발급
-													</p>
-													<p class="dot_txt">
-														기념촬영
-													</p>
-													<p class="dot_txt">
-														탑승자 보험 가입
+														선상 불꽃쇼 관람
 													</p>
 												</div>
 											</div>
@@ -630,16 +706,13 @@
 												</div>
 												<div class="descbox">
 													<p class="dot_txt">
-														개인 비용
+														선내 식음료 비용
 													</p>
 													<p class="dot_txt">
-														개인 간식 및 음료
+														개인 경비
 													</p>
 													<p class="dot_txt">
-														개인 촬영 장비 대여
-													</p>
-													<p class="dot_txt">
-														기상 악화로 인한 일정 변경 시 발생하는 개인 비용
+														승선장까지의 교통비
 													</p>
 												</div>
 											</div>
@@ -655,31 +728,32 @@
 										<div class="vc_contbox">
 											<p class="dot_txt">
 												개인적인 사정으로 티켓&투어 예약 취소 시 <br>
-												- 티켓 사용 <span class="bold">7일 전까지</span> 예약 취소 시 :<span class="bold"> 100% 환불</span> <br>
-												- 티켓 사용 <span class="bold">6일 ~1일 전</span> 취소 시 : <span class="bold">50% 환불</span> <br>
-												- <span class="bold">당일 취소 시 : 환불 불가!</span>
+												- 승선일 <span class="bold">1일 전 17시 이전 취소 : 100% 환불</span> <br>
+												- 승선일 <span class="bold">1일 전 17시 이후 및 당일 취소 : 50% 환불</span> <br>
 											</p>
 											<p class="dot_txt">
-												<span class="bold">기상악화로 인하여 체험이 불가능한 경우 100% 환불됩니다.</span>
+												<span class="bold">기상악화 및 선사 사정으로 운항이 취소되는 경우 전액 환불됩니다</span>
 											</p>
 											<p class="dot_txt">
-												<span class="bold">교통사고 및 교통 체증 등의 개인적 사유로 도착이 지연된 경우 환불이 불가능함을 양해바랍니다.</span>
+												<span class="bold">우천 시에도 정상 운항하며, 개인적인 취소 요청은 환불규정에 따라 처리됩니다</span>
 											</p>
 											<p class="dot_txt">
-												사용 일자 변경은 티켓 사용일 3일 전까지만 가능하며, 변경 원하시는 날짜에 진행이 가능한경우만 가능합니다. <br>
-												그 이후는 변경이 불가하므로 취소 및 환불 규정에 따른 취소로 처리되어 수수료가 발생됩니다.
+												예약 변경 시에도 동일한 환불규정이 적용됩니다
 											</p>
 											<p class="dot_txt">
-												예약하신 상품의 예약취소와 변경은 영업시간에 고객센터로 문의해주세요.
+												승선 당일 날짜, 시간 및 인원 변경은 불가합니다
 											</p>
 											<p class="dot_txt">
-												영업일 18시 이후, 주말/공휴일 취소건은 다음 정상영업일 취소로 산정됩니다.
+												유선 예약 취소 및 변경은 09:00~17:00까지 가능합니다
 											</p>
 											<p class="dot_txt">
-												운영시간 : 평일 : 13:00~22:00 / 토,일,공휴일 : 10:00~23:00
+												업무시간 이후 신청 건은 다음 날 처리됩니다
 											</p>
 											<p class="dot_txt">
-												단체예약 시 010-8413-3252로 문의 부탁드립니다. (운영시간 협의 가능)
+												이벤트 상품은 별도의 환불규정이 적용됩니다
+											</p>
+											<p class="dot_txt">
+												예약 및 취소 문의 : 1833-5880
 											</p>
 										</div>
 									</div>
@@ -690,37 +764,34 @@
 										</div>
 										<div class="vc_contbox">
 											<p class="dot_txt">
-												최소 체험 인원은 2명입니다.
+												예약자 정보와 연락처를 정확하게 입력해 주세요
 											</p>
 											<p class="dot_txt">
-												해당 티켓은 1인 이용권 입니다.
+												승선자 전원 신분증 원본을 반드시 지참해 주세요
 											</p>
 											<p class="dot_txt">
-												<span class="bold">체험 당일 현장 기상 악화 시 비행이 취소될 수 있습니다.</span>
+												아동 및 미성년자도 신분 확인 서류를 지참해야 합니다
 											</p>
 											<p class="dot_txt">
-												<span class="bold">현장 기상악화로 비행이 불가능한 경우 예약비 반환 또는 탑승 변경 신청이 가능합니다.</span>
+												출항 30분 전까지 매표소에 도착해 주세요
 											</p>
 											<p class="dot_txt">
-												자유롭고 간현한 복장(동절기 패딩등 방한복 권장)
+												신분증 미지참으로 승선하지 못한 경우 환불이 불가합니다
 											</p>
 											<p class="dot_txt">
-												샌들 및 하이필 금지, 운동화 권장
+												기상 및 선박 상황에 따라 운항시간과 코스가 변경될 수 있습니다
 											</p>
 											<p class="dot_txt">
-												탑승객 개인별 마실 물 지참
+												외부 음식물 반입은 불가합니다
 											</p>
 											<p class="dot_txt">
-												임산부, 노약자, 10세 이하 아동 보호자 없이 탑승금지
+												반려동물 동반 승선 시 이동가방 또는 케이지가 필요합니다
 											</p>
 											<p class="dot_txt">
-												현장 도착시 "열기구체험 비행동의서" 정독 후 작성
+												선내 별도의 지정 좌석은 없습니다
 											</p>
 											<p class="dot_txt">
-												삼각대, 30cm이상 셀카봉, 큰가방 등은 탑재 불가
-											</p>
-											<p class="dot_txt">
-												안전한 여행을 위해 운행수칙을 준수해 주시기 바랍니다.
+												안전한 항해를 위해 승무원의 안내에 따라 주세요
 											</p>
 										</div>
 									</div>	
@@ -729,20 +800,30 @@
 								<section id="Map" class="vc_sec vc_sec_map">	
 									<div class="vc_box">
 										<div class="vc_titbox">
-											<p class="vc_title">위치</p>
+											<p class="vc_title">승선장소</p>
 										</div>
 										<div class="vc_contbox">
 											<div class="mapbox">
-												<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3224.3923286288905!2d126.80273107624501!3d36.083923207747404!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x357068c9bcdfdfbb%3A0xa206072898477!2z7Lap7LKt64Ko64-EIOyEnOyynOq1sCDtlZzsgrDrqbQg7Lap7KCI66GcMTE3M-uyiOq4uCAxMQ!5e0!3m2!1sko!2skr!4v1769661144854!5m2!1sko!2skr" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+												<iframe src="https://www.google.com/maps/embed?pb=!1m5!3m3!1m2!1s0x356dd92662ade315%3A0x848853334e1f26eb!2z7Jes7IiY7J207IKs67aA7YGs66Oo7KaI!5e0!3m2!1sko!2skr!4v1796836992287!5m2!1sko!2skr" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
 											</div>
-											<div class="infobox">
-												<div class="item">
-													<img src="<?php echo $path ?>img/ic_map_icon1.png" alt="" class="icon">
-													<p class="txt">부여군 부여읍 구교리 금강 둔치 일원</p>
-												</div>
-												<div class="item">
-													<img src="<?php echo $path ?>img/ic_map_icon2.png" alt="" class="icon">
-													<p class="txt">010-5412-8200</p>
+											<div class="txtbox">
+												<p class="title">전라남도 여수시 돌산읍 돌산로 3617-18</p>
+												<div class="infobox">
+													<div class="item">
+														<img src="<?php echo $path ?>img/ic_map_icon1.png" alt="" class="icon">
+														<p class="tit">고객센터</p>
+														<p class="txt">1833-5880</p>
+													</div>
+													<div class="item">
+														<img src="<?php echo $path ?>img/ic_map_icon2.png" alt="" class="icon">
+														<p class="tit">현장전화</p>
+														<p class="txt">1588-0890</p>
+													</div>
+													<div class="item">
+														<img src="<?php echo $path ?>img/ic_map_icon2.png" alt="" class="icon">
+														<p class="tit">단체문의</p>
+														<p class="txt">061-644-2000</p>
+													</div>
 												</div>
 											</div>
 										</div>
@@ -940,7 +1021,7 @@
 																</div>
 																<div class="name">
 																	<p class="tit">홍길동</p>
-																	<p class="date">2025.05.26</p>
+																	<p class="date">2026.12.01</p>
 																</div>
 															</div>
 															<div class="content">
@@ -972,7 +1053,7 @@
 																</div>
 																<div class="name">
 																	<p class="tit">홍길동</p>
-																	<p class="date">2025.05.26</p>
+																	<p class="date">2026.12.01</p>
 																</div>
 															</div>
 															<div class="content">
@@ -1000,7 +1081,7 @@
 																</div>
 																<div class="name">
 																	<p class="tit">홍길동</p>
-																	<p class="date">2025.05.26</p>
+																	<p class="date">2026.12.01</p>
 																</div>
 															</div>
 															<div class="content">
@@ -1036,15 +1117,15 @@
 													<div class="swiper-wrapper">
 														<a href="<?php echo $path ?>reservation/view.php" class="swiper-slide item">
 															<div class="imgbox">
-																<img src="<?php echo $path ?>img/prd_pic.jpg" alt="" class="img">
+																<img src="<?php echo $path ?>img/prd_pic1.jpg" alt="" class="img">
 															</div>
 															<div class="txtbox">
 																<div class="titbox">
-																	<p class="tit">부여 열기구 자유여행 탑승권</p>
+																	<p class="tit">야경불꽃크루즈</p>
 																</div>
 																<div class="pricebox">
-																	<p class="price">1,018,500원</p>
-																	<p class="ori">1,358,000원</p>
+																	<p class="price">18,000원</p>
+																	<p class="ori">38,000원</p>
 																</div>
 																<div class="detailbox">
 																	<div class="de_item">
@@ -1067,15 +1148,15 @@
 														</a>
 														<a href="<?php echo $path ?>reservation/view.php" class="swiper-slide item">
 															<div class="imgbox">
-																<img src="<?php echo $path ?>img/prd_pic.jpg" alt="" class="img">
+																<img src="<?php echo $path ?>img/prd_pic2.jpg" alt="" class="img">
 															</div>
 															<div class="txtbox">
 																<div class="titbox">
-																	<p class="tit">부여 열기구 자유여행 탑승권</p>
+																	<p class="tit">낭만밤바다크루즈</p>
 																</div>
 																<div class="pricebox">
-																	<p class="price">120,000원</p>
-																	<p class="ori">160,000원</p>
+																	<p class="price">21,000원</p>
+																	<p class="ori">28,500원</p>
 																</div>
 																<div class="detailbox">
 																	<div class="de_item">
@@ -1098,15 +1179,15 @@
 														</a>
 														<a href="<?php echo $path ?>reservation/view.php" class="swiper-slide item">
 															<div class="imgbox">
-																<img src="<?php echo $path ?>img/prd_pic.jpg" alt="" class="img">
+																<img src="<?php echo $path ?>img/prd_pic3.jpg" alt="" class="img">
 															</div>
 															<div class="txtbox">
 																<div class="titbox">
-																	<p class="tit">부여 열기구 자유여행 탑승권</p>
+																	<p class="tit">해상관광크루즈</p>
 																</div>
 																<div class="pricebox">
-																	<p class="price">120,000원</p>
-																	<p class="ori">160,000원</p>
+																	<p class="price">21,000원</p>
+																	<p class="ori">23,500원</p>
 																</div>
 																<div class="detailbox">
 																	<div class="de_item">
@@ -1130,15 +1211,15 @@
 
 														<a href="<?php echo $path ?>reservation/view.php" class="swiper-slide item">
 															<div class="imgbox">
-																<img src="<?php echo $path ?>img/prd_pic.jpg" alt="" class="img">
+																<img src="<?php echo $path ?>img/prd_pic1.jpg" alt="" class="img">
 															</div>
 															<div class="txtbox">
 																<div class="titbox">
-																	<p class="tit">부여 열기구 자유여행 탑승권</p>
+																	<p class="tit">야경불꽃크루즈</p>
 																</div>
 																<div class="pricebox">
-																	<p class="price">1,018,500원</p>
-																	<p class="ori">1,358,000원</p>
+																	<p class="price">18,000원</p>
+																	<p class="ori">38,000원</p>
 																</div>
 																<div class="detailbox">
 																	<div class="de_item">
@@ -1161,15 +1242,15 @@
 														</a>
 														<a href="<?php echo $path ?>reservation/view.php" class="swiper-slide item">
 															<div class="imgbox">
-																<img src="<?php echo $path ?>img/prd_pic.jpg" alt="" class="img">
+																<img src="<?php echo $path ?>img/prd_pic2.jpg" alt="" class="img">
 															</div>
 															<div class="txtbox">
 																<div class="titbox">
-																	<p class="tit">부여 열기구 자유여행 탑승권</p>
+																	<p class="tit">낭만밤바다크루즈</p>
 																</div>
 																<div class="pricebox">
-																	<p class="price">120,000원</p>
-																	<p class="ori">160,000원</p>
+																	<p class="price">21,000원</p>
+																	<p class="ori">28,500원</p>
 																</div>
 																<div class="detailbox">
 																	<div class="de_item">
@@ -1192,15 +1273,15 @@
 														</a>
 														<a href="<?php echo $path ?>reservation/view.php" class="swiper-slide item">
 															<div class="imgbox">
-																<img src="<?php echo $path ?>img/prd_pic.jpg" alt="" class="img">
+																<img src="<?php echo $path ?>img/prd_pic3.jpg" alt="" class="img">
 															</div>
 															<div class="txtbox">
 																<div class="titbox">
-																	<p class="tit">부여 열기구 자유여행 탑승권</p>
+																	<p class="tit">해상관광크루즈</p>
 																</div>
 																<div class="pricebox">
-																	<p class="price">120,000원</p>
-																	<p class="ori">160,000원</p>
+																	<p class="price">21,000원</p>
+																	<p class="ori">23,500원</p>
 																</div>
 																<div class="detailbox">
 																	<div class="de_item">
@@ -1237,7 +1318,7 @@
 							<div class="btnbox">
 								<a href="#Options" class="button typeA before select_btn">예약하기</a>
 								<button type="button" class="button typeB after opt_btn">옵션확인</button>
-								<a href="<?php echo $path ?>reservation/reservation.php" type="button" class="button typeA after reserve_btn">480,000원 예약하기</a>
+								<a href="<?php echo $path ?>reservation/reservation.php" type="button" class="button typeA after reserve_btn">94,000원 예약하기</a>
 							</div>				
 						</div>
 						<div class="side_box">
@@ -1249,9 +1330,9 @@
 								<div class="item">
 									<div class="txtbox">
 										<p class="tit">
-											성인<span class="small">(12세 이상)</span>
+											대인<span class="small">(12세 이상)</span>
 										</p>
-										<p class="price">180,000원</p>
+										<p class="price">38,000원</p>
 									</div>
 									<div class="control_box ver2">
 										<button type="button" class="input_control input_minus"></button>
@@ -1261,8 +1342,8 @@
 								</div>	
 								<div class="item">
 									<div class="txtbox">
-										<p class="tit">아동</p>
-										<p class="price">120,000원</p>
+										<p class="tit">소인</p>
+										<p class="price">18,000원</p>
 									</div>
 									<div class="control_box ver2">
 										<button type="button" class="input_control input_minus"></button>
@@ -1273,24 +1354,24 @@
 							</div>	
 							<div class="info_box">
 								<div class="item">
-									<p class="tit">날짜</p>
+									<p class="tit">탑승일 </p>
 									<p class="desc">2026년 01월 16일</p>
 								</div>
 								<div class="item">
-									<p class="tit">옵션</p>
-									<p class="desc">1인 탑승권(주중 성인) + 1인 탑승권(주중 소인)</p>
+									<p class="tit">탑승권</p>
+									<p class="desc">야경불꽃크루즈 탑승권</p>
 								</div>
 								<div class="item">
-									<p class="tit">인원</p>
-									<p class="desc">3인 (성인 2명/아동 1명)</p>
+									<p class="tit">탑승 인원</p>
+									<p class="desc">3명 (대인 2명/소인 1명)</p>
 								</div>		
 								<div class="total">
 									<p class="tit">총 금액</p>
-									<p class="price">480,000원</p>
+									<p class="price">94,000원</p>
 								</div>
 							</div>	
 							<div class="btnbox">
-								<a href="#Options" class="button typeB date_btn">날짜 선택</a>
+								<a href="#Options" class="button typeB date_btn">출항일정 선택</a>
 								<button type="button" class="button typeB opt_btn">옵션수정</button>
 								<a href="<?php echo $path ?>reservation/reservation.php" type="button" class="button typeA reserve_btn">예약하기</a>
 							</div>				

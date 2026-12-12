@@ -6,7 +6,6 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>벌룬어드벤처코리아</title>
 
     <?php include "../script.php" ?>
 
@@ -42,12 +41,26 @@
 							</button>
 							<div class="popup cate_popup">
 								<div class="linkbox">
-									<a href="<?php echo $path ?>company/about.php" class="link">회사소개</a>
-									<a href="<?php echo $path ?>certification/certification.php" class="link">인증현황</a>
-									<a href="<?php echo $path ?>flights/free.php" class="link">열기구체험</a>
-									<a href="<?php echo $path ?>reservation/list.php" class="link on">예약하기</a>
+									<a href="<?php echo $path ?>company/about.php" class="link">이사부소개</a>
+									<a href="<?php echo $path ?>cruise/cruise1.php" class="link">상품안내</a>
+									<a href="<?php echo $path ?>location/location.php" class="link">승선장소</a>
+									<a href="<?php echo $path ?>guide/information.php" class="link">이용안내</a>
 									<a href="<?php echo $path ?>community/notice.php" class="link">커뮤니티</a>
-									<a href="<?php echo $path ?>mypage/profile_edit.php" class="link">마이페이지</a>
+									<a href="<?php echo $path ?>reservation/list.php" class="link on">예약하기</a>
+									<a href="<?php echo $path ?>mypage/bookings.php" class="link">마이페이지</a>
+								</div>
+							</div>
+						</div>
+						<span class="bar"></span>
+						<div class="catebox">
+							<button type="button" class="catetit cate_btn">
+								<span class="txt">상품예약</span>
+								<span class="arrow"></span>
+							</button>
+							<div class="popup cate_popup">
+								<div class="linkbox">
+									<a href="<?php echo $path ?>reservation/list.php" class="link on">상품예약</a>
+									<a href="<?php echo $path ?>reservation/group.php" class="link">단쳬예약</a>
 								</div>
 							</div>
 						</div>
@@ -61,11 +74,11 @@
 						<div class="re_sec re_sec_detail">
 							<div class="re_box">
 								<div class="re_contbox">
-									<p class="prd_tit">부여 열기구 자유여행 탑승권</p>
+									<p class="prd_tit">야경불꽃크루즈</p>
 									<div class="prd_info">
 										<div class="titbox">
 											<p class="date">
-												2026.01.16 (금)
+												2026.12.04 (금)
 											</p>
 											<button type="button" class="more_btn">
 												<span class="txt">서비스 포함/불포함 확인</span>
@@ -76,49 +89,46 @@
 											<div class="contitem">
 												<p class="tit">서비스 포함</p>
 												<div class="descbox">
-													<p class="dot_txt">전문 조종사 및 운영 스태프 동승</p>
-													<p class="dot_txt">비행 전 안전 브리핑 및 인플레이션 체험</p>
-													<p class="dot_txt">비행인증서 발급</p>
-													<p class="dot_txt">기념촬영</p>
-													<p class="dot_txt">탑승자 보험 가입</p>
+													<p class="dot_txt">야경불꽃크루즈 탑승권</p>
+													<p class="dot_txt">여수 해상 야경투어</p>
+													<p class="dot_txt">선상 불꽃쇼 관람</p>
 												</div>
 											</div>
 											<div class="contitem">
 												<p class="tit">서비스 불포함</p>
 												<div class="descbox">
-													<p class="dot_txt">개인 비용</p>
-													<p class="dot_txt">개인 간식 및 음료</p>
-													<p class="dot_txt">개인 촬영 장비 대여</p>
-													<p class="dot_txt">기상 악화로 인한 일정 변경 시 발생하는 개인 비용</p>
+													<p class="dot_txt">선내 식음료 비용</p>
+													<p class="dot_txt">개인 경비</p>
+													<p class="dot_txt">승선장까지의 교통비</p>
 												</div>
 											</div>
 										</div>
 									</div>
 									<div class="prd_opt">
 										<div class="titbox">
-											<p class="tit">1인 탑승권(주중 성인) + 1인 탑승권(주중 소인)</p>
-											<p class="price">상품 금액  :  480,000원</p>
+											<p class="tit">야경불꽃크루즈 탑승권</p>
+											<p class="price">상품 금액 : 94,000원</p>
 										</div>
 										<div class="contbox">
 											<div class="contitem">
 												<div class="top">
-													<p class="txt">성인</p>
+													<p class="txt">대인</p>
 													<p class="count">2명</p>
 												</div>
 												<div class="bottom">
 													<p class="price">
-														<span class="num">380,000</span>원
+														<span class="num">76,000</span>원
 													</p>
 												</div>
 											</div>
 											<div class="contitem">
 												<div class="top">
-													<p class="txt">아동</p>
+													<p class="txt">소인</p>
 													<p class="count">1명</p>
 												</div>
 												<div class="bottom">
 													<p class="price">
-														<span class="num">120,000</span>원
+														<span class="num">18,000</span>원
 													</p>
 												</div>
 											</div>
@@ -220,8 +230,8 @@
 								<div class="re_titbox">
 									<p class="re_tit">
 										<span class="tit">
-										참가자 정보</span>
-										<span class="point">탑승객 전원의 정보를 입력해주세요</span>
+										탑승객 정보 </span>
+										<span class="point">탑승객 전원의 정보를 정확하게 입력해 주세요</span>
 									</p>
 									<div class="check_box">
 										<input type="checkbox" name="infoSame" id="infoSame" class="input_check">
@@ -233,38 +243,32 @@
 										<table class="tbl">
 											<colgroup>
 												<col style="width: 120px;">
-												<col style="width: 120px;">
-												<col style="width: 120px;">
 												<col style="width: 150px;">
-												<col style="width: 100px;">									
-												<col style="width: 160px;">
-												<col style="width: 80px;">
+												<col style="width: 120px;">
+												<col style="width: 190px;">
+												<col style="width: 150px;">									
+												<col style="width: 150px;">
 											</colgroup>
 											<thead>
 												<tr>
-													<th>구분</th>
 													<th>성명</th>
-													<th>성별</th>
 													<th>생년월일</th>
-													<th>몸무게</th>
-													<th>휴대폰</th>
-													<th>처리</th>
+													<th>성별</th>
+													<th>전화번호</th>
+													<th>거주국가</th>
+													<th>거주 지역</th>
 												</tr>
 											</thead>
 											<tbody>
 												<tr>
-													<td data-th="구분">
-														<div class="select_box">
-															<select class="select full">
-																<option value="">선택</option>
-																<option value="성인">성인</option>
-																<option value="아동">아동</option>
-															</select>
-														</div>
-													</td>
 													<td data-th="성명">
 														<div class="input_box">
 															<input type="text" class="input_text" placeholder="성명">
+														</div>
+													</td>
+													<td data-th="생년월일">
+														<div class="input_box">
+															<input type="text" class="input_text" placeholder="YYYY-MM-DD">
 														</div>
 													</td>
 													<td data-th="성별">
@@ -276,43 +280,60 @@
 															</select>
 														</div>
 													</td>
-													<td data-th="생년월일">
-														<div class="input_box">
-															<input type="text" class="input_text" placeholder="YYYY-MM-DD">
-														</div>
-													</td>
-													<td data-th="몸무게">
-														<div class="input_box">
-															<div class="input_flex">
-																<input type="text" class="input_text input_weight" value="0">
-																<span class="input_txt">kg</span>
-															</div>
-														</div>
-													</td>
-													<td data-th="휴대폰">
+													<td data-th="전화번호">
 														<div class="input_box">
 															<input type="text" class="input_text" placeholder="000-0000-0000">
 														</div>
 													</td>
-													<td data-th="처리">
-														<button type="button" class="icon_btn del_btn">
-															<img src="<?php echo $path ?>img/del_icon.png" alt="" class="icon">
-														</button>
+													<td data-th="거주국가">
+														<div class="select_box">
+															<select class="select full">
+																<option value="">선택</option>
+																<option value="대한민국">대한민국</option>
+																<option value="중국">중국</option>
+																<option value="일본">일본</option>
+																<option value="대만">대만</option>
+																<option value="홍콩">홍콩</option>
+																<option value="미국">미국</option>
+																<option value="기타">기타</option>
+															</select>
+														</div>
+													</td>
+													<td data-th="거주 지역">
+														<div class="select_box">
+															<select class="select full">
+																<option value="">선택</option>
+																<option value="서울">서울</option>
+																<option value="부산">부산</option>
+																<option value="대구">대구</option>
+																<option value="인천">인천</option>
+																<option value="광주">광주</option>
+																<option value="대전">대전</option>
+																<option value="울산">울산</option>
+																<option value="세종">세종</option>
+																<option value="경기">경기</option>
+																<option value="강원">강원</option>
+																<option value="충북">충북</option>
+																<option value="충남">충남</option>
+																<option value="전북">전북</option>
+																<option value="전남">전남</option>
+																<option value="경북">경북</option>
+																<option value="경남">경남</option>
+																<option value="제주">제주</option>
+																<option value="해외">해외</option>
+															</select>
+														</div>
 													</td>
 												</tr>
 												<tr>
-													<td data-th="구분">
-														<div class="select_box">
-															<select class="select full">
-																<option value="">선택</option>
-																<option value="성인">성인</option>
-																<option value="아동">아동</option>
-															</select>
-														</div>
-													</td>
 													<td data-th="성명">
 														<div class="input_box">
 															<input type="text" class="input_text" placeholder="성명">
+														</div>
+													</td>
+													<td data-th="생년월일">
+														<div class="input_box">
+															<input type="text" class="input_text" placeholder="YYYY-MM-DD">
 														</div>
 													</td>
 													<td data-th="성별">
@@ -324,28 +345,49 @@
 															</select>
 														</div>
 													</td>
-													<td data-th="생년월일">
-														<div class="input_box">
-															<input type="text" class="input_text" placeholder="YYYY-MM-DD">
-														</div>
-													</td>
-													<td data-th="몸무게">
-														<div class="input_box">
-															<div class="input_flex">
-																<input type="text" class="input_text input_weight" value="0">
-																<span class="input_txt">kg</span>
-															</div>
-														</div>
-													</td>
-													<td data-th="휴대폰">
+													<td data-th="전화번호">
 														<div class="input_box">
 															<input type="text" class="input_text" placeholder="000-0000-0000">
 														</div>
 													</td>
-													<td data-th="처리">
-														<button type="button" class="icon_btn del_btn">
-															<img src="<?php echo $path ?>img/plus_icon.png" alt="" class="icon">
-														</button>
+													<td data-th="거주국가">
+														<div class="select_box">
+															<select class="select full">
+																<option value="">선택</option>
+																<option value="대한민국">대한민국</option>
+																<option value="중국">중국</option>
+																<option value="일본">일본</option>
+																<option value="대만">대만</option>
+																<option value="홍콩">홍콩</option>
+																<option value="미국">미국</option>
+																<option value="기타">기타</option>
+															</select>
+														</div>
+													</td>
+													<td data-th="거주 지역">
+														<div class="select_box">
+															<select class="select full">
+																<option value="">선택</option>
+																<option value="서울">서울</option>
+																<option value="부산">부산</option>
+																<option value="대구">대구</option>
+																<option value="인천">인천</option>
+																<option value="광주">광주</option>
+																<option value="대전">대전</option>
+																<option value="울산">울산</option>
+																<option value="세종">세종</option>
+																<option value="경기">경기</option>
+																<option value="강원">강원</option>
+																<option value="충북">충북</option>
+																<option value="충남">충남</option>
+																<option value="전북">전북</option>
+																<option value="전남">전남</option>
+																<option value="경북">경북</option>
+																<option value="경남">경남</option>
+																<option value="제주">제주</option>
+																<option value="해외">해외</option>
+															</select>
+														</div>
 													</td>
 												</tr>
 											</tbody>
@@ -421,7 +463,7 @@
 					<div class="side_area">
 						<div class="mob_side_box">
 							<div class="btn_box">
-								<p class="total">총 480,000원</p>
+								<p class="total">총 94,000원</p>
 								<button type="button" class="button typeA reserve_btn">결제하기</button>
 							</div>
 						</div>
@@ -432,15 +474,15 @@
 							<div class="info_box">
 								<div class="item">
 									<p class="tit">총 상품금액</p>
-									<p class="desc">480,000원</p>
+									<p class="desc">94,000원</p>
 								</div>
 								<div class="item">
 									<p class="tit">할인 금액</p>
-									<p class="desc"><span class="point">-20,000</span>원</p>
+									<p class="desc"><span class="point">-10,000</span>원</p>
 								</div>
 								<div class="item total">
 									<p class="tit">최종 결제 금액</p>
-									<p class="desc">460,000원</p>
+									<p class="desc">84,000원</p>
 								</div>
 							</div>	
 							<div class="term_box">
@@ -471,7 +513,7 @@
 								</div>
 							</div>
 							<div class="btnbox">
-								<a href="<?php echo $path ?>reservation/complete.php" type="button" class="button typeA pay_btn">460,000원 결제하기</a>
+								<a href="<?php echo $path ?>reservation/complete.php" type="button" class="button typeA pay_btn">84,000원 결제하기</a>
 							</div>	
 						</div>			
 					</div>

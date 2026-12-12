@@ -2,104 +2,97 @@
 <footer id="footer" class="footer">
 	<div class="f_inner inner">
 		<div class="f_top">
-			<div class="balloon">
-				<img src="<?php echo $path ?>img/f_balloon.png" alt="" class="img">
-			</div>
-			<div class="logobox">
+			<div class="f_logobox">
 				<img src="<?php echo $path ?>img/logo_w.png" alt="" class="logo">
 			</div>
-		</div>	
-		<ul class="f_contbox accordion mob_acc">
-			<li class="f_contitem f_contitem1">
-				<p class="f_tit acc_tit">
-					<span class="tit">Info</span>
-					<span class="arrow"></span>
-				</p>
-				<ul class="acc_cont">
-					<li class="f_cont">
-						<div class="f_infobox">
-							<p class="f_txt">
-								<span class="tit">상호명.</span>
-								<span class="desc">벌룬어드벤처코리아</span>
-							</p>
-							<p class="f_txt">
-								<span class="tit">대표.</span>
-								<span class="desc">강서구</span>
-							</p>
-							<p class="f_txt">
-								<span class="tit">전화.</span>
-								<span class="desc">010-5412-8200</span>
-							</p>
-							<p class="f_txt">
-								<span class="tit">팩스.</span>
-								<span class="desc">00-0000-0000</span>
-							</p>
-							<p class="f_txt">
-								<span class="tit">주소.</span>
-								<span class="desc">충청남도 서천군 한산면 충절로1173번길 11</span>
-							</p>
-							<p class="f_txt">
-								<span class="tit">사업자등록번호.</span>
-								<span class="desc">756-79-00152</span>
-							</p>
-							<p class="f_txt">
-								<span class="tit">전자상거래허가.</span>
-								<span class="desc">2022-경기포천-0356</span>
-							</p>
-							<p class="f_txt">
-								<span class="tit">개인정보관리책임자.</span>
-								<span class="desc">강서구</span>
-							</p>
-							<p class="f_txt">
-								<span class="tit">이메일.</span>
-								<span class="desc">koreaballoon@gmail.com</span>
-							</p>
-						</div>
-					</li>
-				</ul>
-			</li>
-			<li class="f_contitem f_contitem2">
-				<p class="f_tit acc_tit">
-					<span class="tit">Guide</span>
-					<span class="arrow"></span>
-				</p>
-				<ul class="acc_cont">
-					<li class="f_cont">
-						<div class="f_navbox">
-							<div class="btn" onclick="terms_popup()">서비스이용약관</div>
-							<div class="btn" onclick="privacy_popup()">개인정보처리방침</div>
-							<div class="btn" onclick="refund_popup()">취소 및 환불 정책</div>
-						</div>
-					</li>
-				</ul>
-			</li>
-			<li class="f_contitem f_contitem3">
-				<p class="f_tit">Contact us</p>
-				<div class="f_cont">
+			<ul class="f_contbox accordion mob_acc">
+				<li class="f_contitem f_contitem1">
+					<p class="f_tit acc_tit">
+						<span class="tit">주식회사 여수크루즈</span>
+						<span class="arrow"></span>
+					</p>
+					<ul class="acc_cont">
+						<li class="f_cont">
+							<div class="f_infobox">
+								<p class="f_txt">
+									<span class="tit">대표</span>
+									<span class="desc">이철호</span>
+								</p>
+								<p class="f_txt">
+									<span class="tit">주소</span>
+									<span class="desc">전라남도 여수시 돌산읍 돌산로 3617-18</span>
+								</p>
+								<p class="f_txt full">
+									<span class="tit">사업자등록번호</span>
+									<span class="desc">708-81-03755</span>
+								</p>
+								<p class="f_txt full">
+									<span class="tit">통신판매신고</span>
+									<span class="desc">제2026-전남여수-0050호</span>
+								</p>
+							</div>
+						</li>
+					</ul>
+				</li>
+				<li class="f_contitem f_contitem2">
+					<p class="f_tit acc_tit">
+						<span class="tit">크루즈 승선위치</span>
+						<span class="arrow"></span>
+					</p>
+					<ul class="acc_cont">
+						<li class="f_cont">
+							<div class="txtbox">
+								<p class="f_desc">평일 오전 9:00 ~ 오후 6:00</p>
+								<p class="f_desc">점심 오후 12:00 ~ 오후 1:00</p>
+							</div>
+							<div class="btnbox">
+								<a href="tel:+1588-0890" class="btn f_desc">현장전화</a>
+								<a href="tel:+061-644-2000" class="btn f_desc">단체문의 </a>
+							</div>
+						</li>
+					</ul>
+				</li>
+				<li class="f_contitem f_contitem3 f_contactbox">
+					<p class="f_tit">상담 및 문의</p>
 					<div class="f_contact">
-						<div class="contact_tit">
-							<span class="number">010-5412-8200</span>
-							<a href="tel:+10-5412-8200" class="button typeC auto inq_btn">문의하기</a>
-						</div>
+						<a class="number" href="tel:+1833-5880">1833-5880</a>
 						<div class="txtbox">
-							<p class="txt">평일 오전 9:00 ~ 오후 6:00</p>
-							<p class="txt">점심 오후 12:00 ~ 오후 1:00</p>
+							<p class="f_desc">평일 오전 9:00 ~ 오후 6:00</p>
+							<p class="f_desc">점심 오후 12:00 ~ 오후 1:00</p>
 						</div>
 					</div>
-				</div>
-			</li>
-		</ul>
+				</li>
+			</ul>
+		</div>	
 		<div class="f_bottom">
-			<p class="copyright">
-				©BALLOON ADVENTURE KOREA. <br class="tablet">
-				ALL RIGHTS RESERVED.
-			</p>
-			<div class="sns_box">
-				<a href="https://www.youtube.com/@balloonadventurekorea" class="link" target="_balnk">Youtube</a>
-				<a href="https://www.instagram.com/balloonadventure_korea/" class="link" target="_balnk">Instagram</a>
-				<a href="https://blog.naver.com/balloon_tour" class="link" target="_balnk">Blog</a>
-				<a href="https://www.facebook.com/profile.php?id=100065093346920#" class="link" target="_balnk">Facebook</a>
-				<a href="" class="link" target="_balnk">Kakao</a>
+			<div class="leftbox">
+				<div class="f_navbox">
+					<div class="btn" onclick="privacy_popup()">개인정보처리방침</div>
+					<div class="btn" onclick="terms_popup()">서비스이용약관</div>
+					<div class="btn" onclick="refund_popup()">취소 및 환불 정책</div>
+				</div>
+				<p class="copyright">
+					©주식회사 여수크루즈. ALL RIGHTS RESERVED.
+				</p>
+			</div>
+			<div class="rightbox">
+				<div class="sns_box">
+					<a href="" class="link" target="_balnk">
+						<img src="<?php echo $path ?>img/ico_youtube.png" alt="" class="img">
+					</a>
+					<a href="" class="link" target="_balnk">
+						<img src="<?php echo $path ?>img/ico_instagram.png" alt="" class="img">
+					</a>
+					<a href="" class="link" target="_balnk">
+						<img src="<?php echo $path ?>img/ico_blog.png" alt="" class="img">
+					</a>
+					<a href="" class="link" target="_balnk">
+						<img src="<?php echo $path ?>img/ico_facebook.png" alt="" class="img">
+					</a>
+					<a href="" class="link" target="_balnk">
+						<img src="<?php echo $path ?>img/ico_kakao.png" alt="" class="img">
+					</a>
+				</div>
 			</div>
 		</div>
 	</div>

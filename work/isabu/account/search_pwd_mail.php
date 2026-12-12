@@ -6,7 +6,6 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>벌룬어드벤처코리아</title>
 
     <?php include "../script.php" ?>
 
@@ -54,7 +53,7 @@
 									</p>
 								</div>
 							</div>
-							<div class="button_box">
+							<div class="button_box center">
 								<a href="<?php echo $path ?>account/login.php" class="button typeB">로그인</a>
 								<a href="<?php echo $path ?>account/search_id.php" class="button typeA">아이디 찾기</a>
 							</div>	

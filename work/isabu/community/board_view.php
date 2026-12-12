@@ -6,7 +6,6 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>벌룬어드벤처코리아</title>
 
     <?php include "../script.php" ?>
 
@@ -42,12 +41,13 @@
 							</button>
 							<div class="popup cate_popup">
 								<div class="linkbox">
-									<a href="<?php echo $path ?>company/about.php" class="link">회사소개</a>
-									<a href="<?php echo $path ?>certification/certification.php" class="link">인증현황</a>
-									<a href="<?php echo $path ?>flights/free.php" class="link">열기구체험</a>
-									<a href="<?php echo $path ?>reservation/list.php" class="link">예약하기</a>
+									<a href="<?php echo $path ?>company/about.php" class="link">이사부소개</a>
+									<a href="<?php echo $path ?>cruise/cruise1.php" class="link">상품안내</a>
+									<a href="<?php echo $path ?>location/location.php" class="link">승선장소</a>
+									<a href="<?php echo $path ?>guide/information.php" class="link">이용안내</a>
 									<a href="<?php echo $path ?>community/notice.php" class="link on">커뮤니티</a>
-									<a href="<?php echo $path ?>mypage/profile_edit.php" class="link">마이페이지</a>
+									<a href="<?php echo $path ?>reservation/list.php" class="link">예약하기</a>
+									<a href="<?php echo $path ?>mypage/bookings.php" class="link">마이페이지</a>
 								</div>
 							</div>
 						</div>
@@ -58,12 +58,11 @@
 								<span class="arrow"></span>
 							</button>
 							<div class="popup cate_popup">
-								<div class="linkbox on">
+								<div class="linkbox">
 									<a href="<?php echo $path ?>community/notice.php" class="link on">공지사항</a>
 									<a href="<?php echo $path ?>community/gallery.php" class="link">갤러리</a>
 									<a href="<?php echo $path ?>community/contact.php" class="link">문의하기</a>
-									<a href="<?php echo $path ?>community/balloonTechLab.php" class="link">열기구 비행안전 기술연구소</a>
-									<a href="<?php echo $path ?>community/pilotCamp.php" class="link">조종사 체험 캠프</a>
+									<a href="<?php echo $path ?>community/faq.php" class="link">자주하는 질문</a>
 								</div>
 							</div>
 						</div>
@@ -73,9 +72,9 @@
 
 			<section class="sub_section cs_sec">
 				<div class="inner2">
-					<div class="board_titbox">
-						<p class="tit">공지사항</p>
-						<p class="desc">NOTICE</p>
+					<div class="sub_titbox">
+						<p class="s_txt1">NOTICE</p>
+						<p class="s_txt2">공지사항</p>
 					</div>
 					<div class="contbox cs_view">
 						<div class="titbox">
@@ -83,9 +82,9 @@
 								게시물 제목입니다. 게시물 제목입니다. 게시물 제목입니다. 게시물 제목입니다.
 							</p>
 							<div class="info">
-								<span class="txt writer">벌룬 어드벤처 코리아</span>
+								<span class="txt writer">주식회사 여수크루즈</span>
 								<span class="bar"></span>
-								<span class="txt date">2026.01.16</span>
+								<span class="txt date">2026.12.01</span>
 							</div>
 						</div>
 						<div class="contbox">

@@ -6,7 +6,6 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>벌룬어드벤처코리아</title>
 
     <?php include "../script.php" ?>
 
@@ -15,7 +14,7 @@
 <body>
 
 
-    <div class="wrap reservation_wrap">     
+    <div class="wrap reservation_wrap list">     
 
 
     	<?php include $path."common/header.php" ?>
@@ -42,12 +41,26 @@
 							</button>
 							<div class="popup cate_popup">
 								<div class="linkbox">
-									<a href="<?php echo $path ?>company/about.php" class="link">회사소개</a>
-									<a href="<?php echo $path ?>certification/certification.php" class="link">인증현황</a>
-									<a href="<?php echo $path ?>flights/free.php" class="link">열기구체험</a>
-									<a href="<?php echo $path ?>reservation/list.php" class="link on">예약하기</a>
+									<a href="<?php echo $path ?>company/about.php" class="link">이사부소개</a>
+									<a href="<?php echo $path ?>cruise/cruise1.php" class="link">상품안내</a>
+									<a href="<?php echo $path ?>location/location.php" class="link">승선장소</a>
+									<a href="<?php echo $path ?>guide/information.php" class="link">이용안내</a>
 									<a href="<?php echo $path ?>community/notice.php" class="link">커뮤니티</a>
-									<a href="<?php echo $path ?>mypage/profile_edit.php" class="link">마이페이지</a>
+									<a href="<?php echo $path ?>reservation/list.php" class="link on">예약하기</a>
+									<a href="<?php echo $path ?>mypage/bookings.php" class="link">마이페이지</a>
+								</div>
+							</div>
+						</div>
+						<span class="bar"></span>
+						<div class="catebox">
+							<button type="button" class="catetit cate_btn">
+								<span class="txt">상품예약</span>
+								<span class="arrow"></span>
+							</button>
+							<div class="popup cate_popup">
+								<div class="linkbox">
+									<a href="<?php echo $path ?>reservation/list.php" class="link on">상품예약</a>
+									<a href="<?php echo $path ?>reservation/group.php" class="link">단쳬예약</a>
 								</div>
 							</div>
 						</div>
@@ -151,36 +164,44 @@
 							</div>	
 							-->
 							<div class="item">
-								<p class="tit">테마</p>
+								<p class="tit">크루즈 유형</p>
 								<div class="check_wrap ver3">
 									<div class="check_box">
 										<input type="checkbox" name="selftTheme" id="selftTheme-1" class="input_check" checked>
-										<label for="selftTheme-1" class="label_check">자유비행</label>
+										<label for="selftTheme-1" class="label_check">불꽃투어</label>
 									</div>
 									<div class="check_box">
 										<input type="checkbox" name="selftTheme" id="selftTheme-2" class="input_check">
-										<label for="selftTheme-2" class="label_check">홍보비행</label>
+										<label for="selftTheme-2" class="label_check">야경투어</label>
 									</div>
 									<div class="check_box">
 										<input type="checkbox" name="selftTheme" id="selftTheme-3" class="input_check">
-										<label for="selftTheme-3" class="label_check">교육비행</label>
+										<label for="selftTheme-3" class="label_check">해상관광</label>
 									</div>
 									<div class="check_box">
 										<input type="checkbox" name="selftTheme" id="selftTheme-4" class="input_check">
-										<label for="selftTheme-4" class="label_check">이벤트비행</label>
+										<label for="selftTheme-4" class="label_check">패키지</label>
 									</div>
 									<div class="check_box">
 										<input type="checkbox" name="selftTheme" id="selftTheme-5" class="input_check">
-										<label for="selftTheme-5" class="label_check">무인모형열기구</label>
+										<label for="selftTheme-5" class="label_check">불꽃투어</label>
 									</div>
 									<div class="check_box">
 										<input type="checkbox" name="selftTheme" id="selftTheme-6" class="input_check">
-										<label for="selftTheme-6" class="label_check">열기구대회</label>
+										<label for="selftTheme-6" class="label_check">야경투어</label>
+									</div>
+									<div class="check_box">
+										<input type="checkbox" name="selftTheme" id="selftTheme-7" class="input_check">
+										<label for="selftTheme-7" class="label_check">해상관광</label>
+									</div>
+									<div class="check_box">
+										<input type="checkbox" name="selftTheme" id="selftTheme-8" class="input_check">
+										<label for="selftTheme-8" class="label_check">패키지</label>
 									</div>
 								</div>
 							</div>
 							<div class="item">
-								<p class="tit">1인당 가격</p>
+								<p class="tit">이용요금</p>
 								<div class="range_box" data-mode="price">
 									<div class="range_slider">
 										<input type="range" id="input_left" min="0" max="1000000" value="100000" step="10000"/>
@@ -216,18 +237,18 @@
 					</div>
 					<div class="cont_area">
 						<div class="pr_list_filter">
-							<div class="ft_item" onclick="flightDate_popup()">
-								<p class="tit">비행 일정</p>
+							<div class="ft_item" onclick="boardingDate_popup()">
+								<p class="tit">탑승일</p>
 								<p class="desc">
 									<!-- 날짜를 선택해주세요. -->
-									2026.01.16 (금) 
+									2026.12.01 (화) 
 								</p>
 							</div>
 							<div class="ft_item" onclick="personnel_popup()">
-								<p class="tit">인원 수</p>
+								<p class="tit">탑승 인원</p>
 								<p class="desc">
 									<!-- 객실 및 인원 수를 선택해주세요. -->
-									성인 2인, 아동 1인
+									대인 2인, 소인 1인
 								</p>
 							</div>
 							<button type="button" class="button typeA ft_btn">
@@ -278,7 +299,7 @@
 
     	<?php include $path."reservation/schedule_popup.php" ?>
 
-    	<?php include $path."reservation/flightDate_popup.php" ?>
+    	<?php include $path."reservation/boardingDate_popup.php" ?>
 
     	<?php include $path."reservation/personnel_popup.php" ?>
 

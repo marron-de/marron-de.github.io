@@ -6,7 +6,6 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>벌룬어드벤처코리아</title>
 
     <?php include "../script.php" ?>
 
@@ -152,7 +151,7 @@
 							</div>
 						</div>
 					</div>
-					<div class="button_box">
+					<div class="button_box center">
 						<a href="<?php echo $path ?>account/join_terms.php" class="button typeB">이전</a>
 						<a href="<?php echo $path ?>account/join_complete.php" class="button typeA">가입하기</a>
 					</div>	

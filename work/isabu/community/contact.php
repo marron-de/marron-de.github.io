@@ -6,7 +6,6 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>벌룬어드벤처코리아</title>
 
     <?php include "../script.php" ?>
 
@@ -42,12 +41,13 @@
 							</button>
 							<div class="popup cate_popup">
 								<div class="linkbox">
-									<a href="<?php echo $path ?>company/about.php" class="link">회사소개</a>
-									<a href="<?php echo $path ?>certification/certification.php" class="link">인증현황</a>
-									<a href="<?php echo $path ?>flights/free.php" class="link">열기구체험</a>
-									<a href="<?php echo $path ?>reservation/list.php" class="link">예약하기</a>
+									<a href="<?php echo $path ?>company/about.php" class="link">이사부소개</a>
+									<a href="<?php echo $path ?>cruise/cruise1.php" class="link">상품안내</a>
+									<a href="<?php echo $path ?>location/location.php" class="link">승선장소</a>
+									<a href="<?php echo $path ?>guide/information.php" class="link">이용안내</a>
 									<a href="<?php echo $path ?>community/notice.php" class="link on">커뮤니티</a>
-									<a href="<?php echo $path ?>mypage/profile_edit.php" class="link">마이페이지</a>
+									<a href="<?php echo $path ?>reservation/list.php" class="link">예약하기</a>
+									<a href="<?php echo $path ?>mypage/bookings.php" class="link">마이페이지</a>
 								</div>
 							</div>
 						</div>
@@ -62,8 +62,7 @@
 									<a href="<?php echo $path ?>community/notice.php" class="link">공지사항</a>
 									<a href="<?php echo $path ?>community/gallery.php" class="link">갤러리</a>
 									<a href="<?php echo $path ?>community/contact.php" class="link on">문의하기</a>
-									<a href="<?php echo $path ?>community/balloonTechLab.php" class="link">열기구 비행안전 기술연구소</a>
-									<a href="<?php echo $path ?>community/pilotCamp.php" class="link">조종사 체험 캠프</a>
+									<a href="<?php echo $path ?>community/faq.php" class="link">자주하는 질문</a>
 								</div>
 							</div>
 						</div>
@@ -75,83 +74,52 @@
 				<div class="inner2">
 					<div class="contbox">
 						<div class="leftbox">
-							<div class="board_titbox">
-								<p class="desc">CONTACT US</p>
-								<p class="tit">문의사항이 있으신가요?</p>
-								<p class="sub">문의사항을 남겨주시면 빠르게 회신드리겠습니다.</p>
+							<div class="sub_titbox">
+								<p class="s_txt1">CONTACT US</p>
+								<p class="s_txt2">문의사항이 있으신가요?</p>
+								<p class="s_txt3">문의사항을 남겨주시면 빠르게 회신드리겠습니다.</p>
 							</div>
 							<div class="infobox">
 								<div class="item">
-									<i class="ph-duotone ph-phone-call icon"></i>
-									<span class="txt">010-5412-8200</span>
+									<i class="ph-duotone ph-headset icon"></i>
+									<span class="tit">고객센터</span>
+									<span class="txt">1833-5880</span>
 								</div>
 								<div class="item">
-									<i class="ph-duotone ph-envelope icon"></i>
-									<span class="txt">koreaballoon@gmail.com</span>
+									<i class="ph-duotone ph-phone-call icon"></i>
+									<span class="tit">현장전화</span>
+									<span class="txt">1588-0890</span>
+								</div>
+								<div class="item">
+									<i class="ph-duotone ph-users-four icon"></i>
+									<span class="tit">단체문의</span>
+									<span class="txt">061-644-2000</span>
 								</div>
 							</div>
 						</div>
 						<div class="rightbox">
-							<div class="tab_wrap">
-								<div class="tab_navbox">
-									<div class="tab_nav on">
-										<span class="link">한국어</span>
-									</div>
-									<div class="tab_nav">
-										<span class="link">English</span>
-									</div>
+							<form class="form_box">
+								<div class="form_item input_box full">
+									<p class="label_text">성명</p>
+									<input type="text" class="input_text" placeholder="성명을 입력해 주세요">
 								</div>
-								<div class="tab_contbox">
-									<div class="tab_cont on">
-										<form class="form_box">
-											<div class="form_item input_box full">
-												<p class="label_text">성명</p>
-												<input type="text" class="input_text" placeholder="성명을 입력해 주세요">
-											</div>
-											<div class="form_item input_box full">
-												<p class="label_text">연락처</p>
-												<input type="text" class="input_text" placeholder="연락 가능한 번호를 입력해 주세요">
-											</div>
-											<div class="form_item input_box full">
-												<p class="label_text">이메일</p>
-												<input type="text" class="input_text" placeholder="이메일을 입력해 주세요">
-											</div>
-											<div class="form_item input_box full">
-												<p class="label_text">제목</p>
-												<input type="text" class="input_text" placeholder="제목을 입력해 주세요">
-											</div>
-											<div class="form_item input_box full">
-												<p class="label_text">내용</p>
-												<textarea class="input_text" placeholder="내용을 입력해 주세요"></textarea>
-											</div>
-										</form>
-									</div>
-									<div class="tab_cont">
-										<form class="form_box">
-											<div class="form_item input_box full">
-												<p class="label_text">Name</p>
-												<input type="text" class="input_text" placeholder="Please enter your name">
-											</div>
-											<div class="form_item input_box full">
-												<p class="label_text">Contact</p>
-												<input type="text" class="input_text" placeholder="Please enter your contact number">
-											</div>
-											<div class="form_item input_box full">
-												<p class="label_text">Email</p>
-												<input type="text" class="input_text" placeholder="Please enter your email address">
-											</div>
-											<div class="form_item input_box full">
-												<p class="label_text">Subject</p>
-												<input type="text" class="input_text" placeholder="Please enter a subject">
-											</div>
-											<div class="form_item input_box full">
-												<p class="label_text">Message</p>
-												<textarea class="input_text" placeholder="Please enter your message"></textarea>
-											</div>
-										</form>
-									</div>
+								<div class="form_item input_box full">
+									<p class="label_text">연락처</p>
+									<input type="text" class="input_text" placeholder="연락 가능한 번호를 입력해 주세요">
 								</div>
-							</div>
+								<div class="form_item input_box full">
+									<p class="label_text">이메일</p>
+									<input type="text" class="input_text" placeholder="이메일을 입력해 주세요">
+								</div>
+								<div class="form_item input_box full">
+									<p class="label_text">제목</p>
+									<input type="text" class="input_text" placeholder="제목을 입력해 주세요">
+								</div>
+								<div class="form_item input_box full">
+									<p class="label_text">내용</p>
+									<textarea class="input_text" placeholder="내용을 입력해 주세요"></textarea>
+								</div>
+							</form>
 							<div class="termwrap">
 								<ul class="accordion typeC termitem">
 									<li class="show">
@@ -164,7 +132,7 @@
 												<div class="term_area">
 													<div class="term_txtbox">
 														<p class="desc">
-															'벌룬어드벤처코리아'은 (이하 '회사'는) 고객님의 개인정보를 중요시하며, "정보통신망 이용촉진 및 정보보호"에 관한 법률을 준수하고 있습니다. 회사는 개인정보취급방침을 통하여 고객님께서 제공하시는 개인정보가 어떠한 용도와 방식으로 이용되고 있으며, 개인정보보호를 위해 어떠한 조치가 취해지고 있는지 알려드립니다.
+															'주식회사 여수크루즈'는 (이하 '회사'는) 고객님의 개인정보를 중요시하며, "정보통신망 이용촉진 및 정보보호"에 관한 법률을 준수하고 있습니다. 회사는 개인정보취급방침을 통하여 고객님께서 제공하시는 개인정보가 어떠한 용도와 방식으로 이용되고 있으며, 개인정보보호를 위해 어떠한 조치가 취해지고 있는지 알려드립니다.
 															<br><br>
 															회사는 개인정보취급방침을 개정하는 경우 웹사이트 공지사항(또는 개별공지)을 통하여 공지할 것입니다.
 														</p>

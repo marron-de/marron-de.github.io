@@ -7,9 +7,9 @@
 		</a>
 	</div>
 	<div class="nav_item search_open">
-		<a href="<?php echo $path ?>flights/free.php" class="link">
+		<a href="<?php echo $path ?>cruise/cruise1.php" class="link">
 			<img src="<?php echo $path ?>img/mob_nav_icon2.png" alt="" class="icon">
-			<span class="txt">열기구체험</span>
+			<span class="txt">상품안내</span>
 		</a>
 	</div>
 	<div class="nav_item">

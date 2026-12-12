@@ -75,7 +75,7 @@
 		--28_title_r: 400 2.8rem/1.358 'Pretendard', sans-serif;
 		--28_title_m: 500 2.8rem/1.358 'Pretendard', sans-serif;
 		--28_title_sb: 600 2.8rem/1.358 'Pretendard', sans-serif;
-		--28_title_b: 700 2.8rem.358 'Pretendard', sans-serif;
+		--28_title_b: 700 2.8rem/1.358 'Pretendard', sans-serif;
 
 		--24_title_r: 400 2.4rem/1.334 'Pretendard', sans-serif;
 		--24_title_m: 500 2.4rem/1.334 'Pretendard', sans-serif;
@@ -182,9 +182,10 @@
 	.header .h_inner {height: 100%; padding: 0 2rem; }
 	.header .h_left .logobox { width: 11rem;}
 	.header .h_nav {display: none;}    
-	.header .h_right { gap: 1.4rem;}
-	.header .h_right .side_btn { width: 2.4rem; font-size: 2.4rem;}
-	.header .h_right .side_btn:hover {color: var(--brand-primary);}
+	.header .h_right .rsv_btnbox {display: none;}
+	.header .h_right .side_btnbox {gap: 1.4rem;}
+	.header .h_right .side_btnbox .side_btn { width: 2.4rem; font-size: 2.4rem;}
+	.header .h_right .side_btnbox .side_btn:hover {color: var(--primary-primary950);}
 
 
   	/* navbox */
@@ -195,11 +196,12 @@
 	.navbox .nav_head .h_left .logobox > a .logo_w { opacity: 0;}
 	.navbox .nav_head .h_left .logobox > a .logo { opacity: 1;}
 	.navbox .nav_head .h_nav {display: none;}    
-	.navbox .nav_head .h_right { gap: 1.4rem;}
-	.navbox .nav_head .h_right .side_btn { width: 2.4rem; font-size: 2.4rem; color: var(--brand-primary);}
-	.navbox .nav_head .h_right .side_btn:hover {color: var(--brand-primary);}
+	.navbox .nav_head .h_right .rsv_btnbox {display: none;}
+	.navbox .nav_head .h_right .side_btnbox { gap: 1.4rem;}
+	.navbox .nav_head .h_right .side_btnbox .side_btn { width: 2.4rem; font-size: 2.4rem; color: var(--primary-primary950);}
+	.navbox .nav_head .h_right .side_btnbox .side_btn:hover {color: var(--primary-primary950);}
 	.navbox .nav_menupop {display: none;}
-	.navbox .nav_menubox {flex: 1; padding: 0 2rem; display: flex; flex-direction: column; background: var(--basic-white); transition: var(--transition); overflow: hidden;}
+	.navbox .nav_menubox {flex: 1; padding: 2rem 2rem 0; display: flex; flex-direction: column; background: var(--basic-white); transition: var(--transition); overflow: hidden;}
 	.navbox .nav_menubox .headbox { display: flex; flex-direction: column; gap: 2rem; border-radius: 1rem; padding: 1.6rem; background: var(--basic-bg2);}
 	.navbox .nav_menubox .headbox.login {display: none;}
 	body.logged .navbox .nav_menubox .headbox.login {display: flex;}
@@ -210,7 +212,7 @@
 	.navbox .nav_menubox .headbox .profile_box .profile .thum .img {width: 100%; height: 100%; object-fit: cover;}
 	.navbox .nav_menubox .headbox .profile_box .profile .txt { display: flex; align-items: center; gap: 1rem;}
 	.navbox .nav_menubox .headbox .profile_box .profile .txt .name {font:var(--20_heading_sb);letter-spacing: -0.01em;color: var(--basic-black);}
-	.navbox .nav_menubox .headbox .profile_box .profile .txt .profile_btn {  font: var(--12_caption_m); letter-spacing: 0.03em;  color: var(--brand-primary); border: 1px solid var(--brand-primary); border-radius: 10rem; padding: 0.3rem 1rem; background: var(--basic-pointbg); }
+	.navbox .nav_menubox .headbox .profile_box .profile .txt .profile_btn {  font: var(--12_caption_m); letter-spacing: 0.03em;  color: var(--brand-primary); border: 1px solid var(--brand-primary); border-radius: 10rem; padding: 0.3rem 1rem; background: var(--primary-primary50); }
 	.navbox .nav_menubox .headbox .btnbox {display: flex; align-items: center; gap: 1.4rem;}
 	.navbox .nav_menubox .headbox .btnbox .button {flex: 1; padding: 0.7rem 0; width: auto; height: auto; font: var(--14_label_normal_m); border-radius: 0.6rem;}
 	.navbox .nav_menubox .headbox .title { font: var(--16_body_normal_sb); letter-spacing: 0.01em;  color: var(--basic-black); height: 5rem; display: flex; align-items: flex-end; }
@@ -230,7 +232,7 @@
 	.navbox .nav_menubox .bodyitem::-webkit-scrollbar {display: none;}
 	.navbox .nav_menubox .bodyitem > li { width: 100%;}
 	.navbox .nav_menubox .bodyitem > li.bar {display: block; width: 100%; min-height: 1px; height: 1px;background: var(--basic-border); margin: 1rem 0;}
-	.navbox .nav_menubox .bodyitem > li > .title { padding: 1.4rem 0;  display: flex;  align-items: center; line-height: 150%; font: var(--16_body_normal_sb);  letter-spacing: 0.01em;  color: var(--basic-darkgray);}
+	.navbox .nav_menubox .bodyitem > li > .title { padding: 1.4rem 0;  display: flex;  align-items: center;font: var(--16_body_normal_sb);  letter-spacing: 0.01em;  color: var(--basic-darkgray);}
 	.navbox .nav_menubox .bodyitem > li > .title .tit { flex: 1;}
 	.navbox .nav_menubox .bodyitem > li > .title .icon {  background: url(../img/acc_arrow2.png) no-repeat center / contain; width: 1.6rem; aspect-ratio: 1 / 1;  transition: var(--transition);}
 	.navbox .nav_menubox .bodyitem > li.show > .title .icon {transform: rotate(180deg);}
@@ -255,29 +257,39 @@
 	/* footer */
 	.footer { padding: 4rem 0 8rem; }
 	.footer .f_inner { gap: 2rem;}
-	.footer .f_top .logobox { width: 11rem;}
-	.footer .f_top .balloon {display: none;}
+	.footer .f_tit { font: var(--16_body_normal_sb); margin-bottom: 1rem;}
+	.footer .f_desc { font: var(--13_label_r);}
+	.footer .f_top { align-items: unset;  gap: 6.25rem;  flex-direction: column; gap: 2rem;}
+	.footer .f_logobox { width: 11rem;}
+
 	.footer .f_contbox { gap: 2rem; flex-direction: column;}
 	.footer .f_contbox .f_contitem { width: 100%; order: 2; display: flex; flex-direction: column; gap: 1rem;}
 	.footer .f_contbox .f_contitem1 { padding: 2rem 0; border-top: 1px solid rgba(255,255,255,0.2);  border-bottom: 1px solid rgba(255,255,255,0.2);}
 	.footer .f_contbox .f_contitem3 { order: 1;}
-	.footer .f_contbox .f_contitem .f_tit { margin-bottom: 0rem; font: var(--16_body_normal_sb);}
+
+	.footer .f_contbox .f_contitem .f_tit { margin-bottom: 0rem; font: var(--var(--15_body_normal_sb));}
 	.footer .f_contbox .f_contitem .acc_tit {display: flex; align-items: center; justify-content: space-between; gap: 1rem;}
 	.footer .f_contbox .f_contitem .acc_tit .tit {flex: 1;}
 	.footer .f_contbox .f_contitem .acc_tit .arrow {background: url(../img/acc_arrow2.png) no-repeat center/contain; width: 1.6rem; aspect-ratio: 1/1; filter: invert(10); transition: var(--transition);}
 	.footer .f_contbox .f_contitem.show .acc_tit .arrow {transform: rotate(180deg);}
 	.footer .f_contbox .f_contitem .acc_cont {display: none;}
-	.footer .f_contbox .f_contitem .f_infobox { gap: 0.4rem 1.6rem; max-width: unset; padding-bottom: 2rem; }
-	.footer .f_contbox .f_contitem .f_infobox .f_txt { font: var(--13_label_r); font-weight: 300; gap: 0.6rem;}
-	.footer .f_contbox .f_contitem .f_navbox { gap: 0.6rem;}
-	.footer .f_contbox .f_contitem .f_navbox .btn { font: var(--13_label_r);}
-	.footer .f_contbox .f_contitem .f_contact .contact_tit {  margin-bottom: 0.2rem;}
-	.footer .f_contbox .f_contitem .f_contact .contact_tit .number { font: var(--22_heading_m);}
-	.footer .f_contbox .f_contitem .f_contact .contact_tit .inq_btn { font: var(--12_caption_r); padding: 0.4rem 0.8rem;  border-radius: 0.6rem;}
-	.footer .f_contbox .f_contitem .f_contact .txtbox { font: var(--13_label_r);  gap: 0.2rem;}
-	.footer .f_bottom { padding-top: 2rem; font: var(--12_caption_r); line-height: 150%; flex-direction: column; align-items: unset; gap: 0.6rem;}
-	.footer .f_bottom .sns_box { gap: 1.2rem;}
-		
+	.footer .f_contbox .f_contitem1 .f_infobox { padding-bottom: 0; flex-direction: column; gap: 0.6rem; }
+	.footer .f_contbox .f_contitem1 .f_infobox .f_txt { font: var(--13_label_r); gap: 0.6rem;}
+	.footer .f_contbox .f_contitem2 .txtbox {grid-area: 0.5rem;}
+	.footer .f_contbox .f_contitem2 .btnbox { margin-top: 1.6rem; gap: 1.2rem;}
+	.footer .f_contbox .f_contitem2 .btnbox .btn { border-radius: 10rem; padding: 0.4em 1.2rem;}
+
+	.footer .f_contactbox .f_contact { gap: 0.4rem;}
+	.footer .f_contactbox .f_contact .txtbox { gap: 0.2rem;}
+	.footer .f_contactbox .f_contact .number { font: var(--22_heading_m); }
+
+	.footer .f_bottom { padding-top: 2rem; flex-direction: column; align-items: unset;  gap: 2.4rem; }
+	.footer .f_bottom .leftbox { gap: 1.2rem;}
+	.footer .f_bottom .f_navbox { gap: 1.2rem;}
+	.footer .f_bottom .f_navbox .btn { font: var(--12_caption_r);}
+	.footer .f_bottom .copyright { font: var(--12_caption_r);}
+	.footer .f_bottom .sns_box { gap: 1.2rem;}		
+	.footer .f_bottom .sns_box .link { width: 2rem;}
 
 
 	/* mobile nav */
@@ -338,7 +350,7 @@
 	.input_box textarea.input_text {padding: 0.8rem 1.2rem; height: 10rem;}
 	.input_box textarea.input_text.h100 { height: 10rem;}
 	.input_box .input_status {font: var(--13_label_r); word-break: unset;}
-	.input_box .input_btn { border-radius: 0.8rem; height: 4rem; padding: 0.4rem 1.6rem; font: var(--14_label_normal_sb);}
+	.input_box .input_btn, .input_box .sample_btn { border-radius: 0.8rem; height: 4rem; padding: 0.4rem 1.6rem; font: var(--14_label_normal_sb);}
 	.input_box .input_item { gap: 0.8rem;}
 	.input_box .input_flex { gap: 0.8rem;}
 	.input_box .input_flex .sns_select { width: 10rem;}
@@ -415,7 +427,7 @@
 
 
 	/* button */
-	.button { border-radius: 1rem; height: 4.8rem;  width: 16rem; padding: 0 2.4rem;  font: var(--16_body_normal_sb);}
+	.button { border-radius: 1rem; height: 4.8rem;  width: 16rem; padding: 0 2.4rem;  font: var(--16_body_normal_sb); line-height: 100%;}
 	.button.icon_ver { width: 4.8rem;}
 	.button.icon_ver .icon {width: 2rem;}
 	.view_more {  max-width: 24rem;  font: var(--16_body_normal_sb);  padding: 1.2rem 0;
@@ -444,6 +456,14 @@
 	.tbl.medium tbody tr td .notice_badge { font: var(--11_caption_m); padding: 0.3rem 0.6rem; border-radius: 10rem;}
 	.tbl.small thead tr th { font: var(--11_caption_sb); padding: 0.8rem;}
 	.tbl.small tbody tr td { font: var(--11_caption_r); height: 3.2rem;  padding: 0 0.8rem;}
+
+	.tbl_wrap { flex-direction: column; align-items: unset; gap: 1.2rem;}
+	.tbl_cont { border-radius: 1.2rem 1.2rem 0 0;}
+	.tbl.ver2 thead tr th { height: unset; padding: 1rem 1.2rem;}
+	.tbl.ver2 thead tr th .smpoint { font: var(--12_caption_sb);}
+	.tbl.ver2 thead tr.head th { font: var(--14_label_normal_sb); padding: 1rem 1.2rem;}
+	.tbl.ver2 tbody tr td {height: unset;padding: 0.8rem 1.2rem;}
+	.tbl.ver2 tbody tr td .small { font: var(--12_caption_sb);}
 
 	.mob_tbl .tbl{ display: flex; flex-direction: column; align-items: flex-start;  }
 	.mob_tbl .tbl thead { display: none;}
@@ -500,6 +520,14 @@
 	.popup.show{transform: translateY(0);}
 	.popup.open{transform: translateY(0);}
 	.popup::before {content: ""; position: absolute; left: 50%; top: 1.6rem; width: 5rem; height: 0.4rem; border-radius: 10rem; background: var(--basic-border); transform: translateX(-50%);}
+	
+
+	/* main popup */
+	.main_popup {border-radius: 0; max-height: unset; transform: none;}
+	.main_popup::before {display: none;}
+	.main_popup .popup_box {border-radius: 1.2rem;  box-shadow: 0 0.4rem 1rem 0 rgba(0, 0, 0, 0.1);  width: calc(100% - 2rem * 2); max-width: 100%;}
+	.main_popup .popup_box .pop_btnbox .pop_btn { font: var(--13_label_m);  height: 4.4rem;}
+	.main_popup .popup_box .main_popup_swiper .paging .swiper-pagination-bullet {  width: 0.6rem;}
 
 
 	/* swiper */
@@ -507,6 +535,8 @@
 	.swiper .paging .swiper-pagination-bullet {width: 0.6rem; height: 0.6rem;}
 	.swiper .paging .swiper-pagination-bullet.swiper-pagination-bullet-active { width: 3rem; }
 	.swiper .paging.fraction { font: var(--12_caption_sb); border-radius: 10rem;   padding: 0.3rem 1rem; gap: 0.3rem;}
+
+	.swiper .scrollbar { height: 0.4rem; border-radius: 10rem; margin-top: 2.4rem;}
 
 	.slidebox .prev_btn { left: -1rem;}
 	.slidebox .next_btn { right: -1rem;}
@@ -534,6 +564,33 @@
 	.calender.ver2 .cal_body .week_day .day {font-weight: 700;}
 	.calender.ver2 .cal_body .week_date .date {  gap: 0.2rem;  padding: 0.4rem 0;}
 	.calender.ver2 .cal_body .week_date .date.selected {  border-radius: 0.4rem;}
+	
+	.calender.ver3 { gap: 1.2rem;}
+	.calender.ver3 .cal_head {  justify-content: space-between;  padding: 0; }
+	.calender.ver3 .cal_head .cal_btn { width: 3rem;}
+	.calender.ver3 .cal_head .cal_date { gap: 1rem;}
+	.calender.ver3 .cal_head .cal_date .date_select { font: var(--16_body_normal_sb); padding-right: 2rem; background-size: 1.4rem;}
+	.calender.ver3 .cal_body { border-radius: 1rem; padding: 0.6rem; gap: 0.6rem;}
+	.calender.ver3 .cal_body .week_day { gap: 0.6rem; }
+	.calender.ver3 .cal_body .week_day .day { height: auto;}
+	.calender.ver3 .cal_body .week_date { gap: 0.6rem; ;}
+	.calender.ver3 .cal_body .week_date .date { height: auto; gap: 0.2rem;  padding: 0.6rem 0; aspect-ratio: unset;}
+	.calender.ver3 .cal_body .week_date .date .num { font: var(--13_label_sb);}
+	.calender.ver3 .cal_body .week_date .date .price { font: var(--10_caption_r);}
+	.calender.ver3 .cal_body .week_date .date.today .num::before { border: 1px solid var(--brand-primary); width: 1.8rem;}	
+	.calender.ver3 .cal_labels { flex-wrap: wrap; gap: 0.4rem 1.2rem;}
+	.calender.ver3 .cal_labels .check_box { gap: 0.8rem; width: calc((100% - 1.2rem * 2) / 3);}
+	.calender.ver3 .cal_labels .item { width: calc((100% - 1.2rem * 2) / 3);  font: var(--14_label_normal_r); gap: 0.8rem;}
+	.calender.ver3 .cal_labels .item .dot { width: 1.2rem; margin: 0 0.3rem;}
+
+
+	/* FAQ */
+	.faq_wrap .tab_navbox { gap: 2.4rem;}
+	.faq_wrap .faq > li .acc_tit { position: relative;  gap: 1rem;  padding: 1.2rem;    flex-direction: column; align-items: flex-start;}
+	.faq_wrap .faq > li .acc_tit .cate { font: var(--12_caption_sb); border-radius: 10rem; padding: 0.4rem 1rem;}
+	.faq_wrap .faq > li .acc_tit .tit { flex: unset; font: var(--16_body_normal_sb);}
+	.faq_wrap .faq > li .acc_tit .plus { position: absolute; width: 1.4rem; right: 1.2rem; top: 1.6rem;}
+	.faq_wrap .faq > li .acc_cont > li .acc_desc {  padding: 2rem 1.2rem; font: var(--14_label_normal_r);}
 
 
 	/* no post */
@@ -551,10 +608,10 @@
 	.modal.photo_modal .modal_box { width: calc(100% - 2rem * 2);  height: unset;  min-width: unset; border-radius: 1.2rem; margin-top: 2.5rem;}
 	.modal.photo_modal.show .modal_box {margin-top: 0;}
 	.modal.photo_modal .modal_box .modal_body { border: 0;  display: flex;  flex-direction: column; border-radius: 0; padding: 0;}
-	.photo_modal .photo_list .item .img { border-radius: 0;}
+	.photo_modal .photo_list .item .img { border-radius: 0; min-height: 20rem;}
 	.photo_modal .photo_thum {  padding: 1.6rem;}
 	.photo_modal .photo_thum .item { width: 5.6rem; border-radius: 0.6rem;}
-	.photo_modal .photo_thum .item::after { border-radius: 0.6rem;  border: 2px solid var(--brand-secondary);}
+	.photo_modal .photo_thum .item::after { border-radius: 0.6rem;  border: 3px solid var(--brand-primary);}
 	.photo_modal .photo_list .prev_btn, .photo_modal .photo_list .next_btn { display: none;}
 
 
@@ -563,6 +620,21 @@
 	.term_area .term_txtbox .title { font: var(--14_label_normal_sb);}
 	.term_area .term_txtbox .sub { font: var(--13_label_sb);}
 	.term_area .term_txtbox .desc { font: var(--12_caption_r);}
+
+	.term_wrap { gap: 4rem;}
+	.term_cont { gap: 1.2rem;}
+	.term_titbox {  gap: 0.8rem;}
+	.term_tit { font-size: 1.8rem;}
+	.term_item .tit .small { font-size: 1.2rem;}
+	.term_desc { font-size: 1.4rem;}
+	.term_point {border-radius: 1.2rem;  padding: 2rem;  gap: 1.2rem;}
+	.term_point .title { font: var(--14_label_normal_sb);}
+	.term_box {  border-radius: 1.2rem;  padding: 2rem;  gap: 1.2rem;  min-height: 24rem;}
+	.term_item { gap: 0.4rem;}
+	.term_item .tit { font-size: 1.5rem;}
+	.term_item .desc { font-size: 1.3rem;}
+	.term_item .txt { font: var(--14_label_normal_r);}
+	.term_item .descbox { gap: 0.4rem;}
 
 
 	/* term popup */
@@ -589,13 +661,115 @@
 
 
 	/* 01 메인 */
-	.main_section { border-radius: 5rem 5rem 0 0; }
-	.main_nav {display: none;}
-	.m_txt1 { font-size: 4rem; margin-bottom: 0.8rem;}
-	.m_txt2 { padding-left: 0; font: var(--20_heading_sb);  word-break: keep-all;}
-	.m_txt3 { padding-left: 0; font: var(--14_label_normal_r); word-break: keep-all;}
-	.m_more { font: var(--14_label_normal_sb); font-family: var(--second-family);  gap: 1.4rem;}
-	.m_more .arrow { width: 2.4rem;}
+	.main_section {	 padding: 4rem 0; }
+	.m_titwrap { flex-direction: column; align-items: unset; gap: 1.2rem;  margin-bottom: 3rem;}
+    .m_txt1 { font-size: 1.3rem; margin-bottom: 0.6rem; }
+	.m_txt2 { font: var(--22_heading_sb); word-break: keep-all; margin-bottom: 1.2rem; }
+	.m_txt3 { font: var(--14_label_normal_r); word-break: keep-all;}
+	.m_more { font: var(--14_label_normal_sb); font-family: var(--second-family);  gap: 1.4rem; padding: 0.8rem 1.6rem;}
+	.m_more .arrow { width: 2rem;}
+	.m_controls { gap: 2rem;}
+	.m_controls .paging { gap: 0.8rem; font: var(--16_body_normal_sb);}
+	.m_controls .paging .bar { height: 1.2rem;}
+	.m_controls .bntbox { gap: 0.8rem;}
+	.m_controls .bntbox .prev_btn, 
+	.m_controls .bntbox .next_btn { width: 3.2rem;}
+
+	.ms1 { padding: 2.4rem 0 0}
+	.ms1 .ms1_swiper { overflow: hidden; padding-bottom: 4rem;}
+	.ms1 .ms1_swiper .item { align-items: unset; flex-direction: column; gap: 3rem;}
+	.ms1 .ms1_swiper .item .leftbox { width: 100%;}
+	.ms1 .ms1_swiper .item .leftbox .m_txt1 {  margin-bottom: 1rem;}
+	.ms1 .ms1_swiper .item .leftbox .m_txt2 { font-size: 4rem; margin-bottom: 2.4rem;}
+	.ms1 .ms1_swiper .item .leftbox .m_morebox { margin-top: 3rem;}
+	.ms1 .ms1_swiper .item .rightbox { width: 100%; max-width: 100%;}
+	.ms1 .ms1_swiper .item .rightbox .imgbox { border-radius: 1.2rem;}
+	.ms1 .ms1_swiper .item .rightbox .bottom .titbox {gap: 0.8rem;}
+	.ms1 .ms1_swiper .item .rightbox .bottom .titbox .num { font-size: 1.6rem;}
+	.ms1 .ms1_swiper .item .rightbox .bottom .titbox .tit { font-size: 1.4rem;}
+	.ms1 .ms1_swiper .item .rightbox .bottom .ms1_controls { gap: 0.8rem;}
+	.ms1 .ms1_swiper .item .rightbox .bottom .ms1_controls .prev_btn, 
+	.ms1 .ms1_swiper .item .rightbox .bottom .ms1_controls .next_btn { width: 2rem;}
+
+	.ms2 .ms2_swiper { overflow: hidden; width: calc(100% + 2rem * 2);  margin: 0 -2rem;  padding: 0 2rem;}
+	.ms2 .ms2_swiper .item { width: 26rem;  border-radius: 1.2rem;}
+	.ms2 .ms2_swiper .item > .link { padding: 1.6rem; gap: 2rem;}
+	.ms2 .ms2_swiper .item .num { font: var(--24_title_sb);}
+	.ms2 .ms2_swiper .item .bottom { gap: 0.4rem;}
+	.ms2 .ms2_swiper .item .bottom .tit { font: var(--18_headline_sb);}
+	.ms2 .ms2_swiper .item .bottom .desc { font: var(--14_label_normal_r);}
+
+	.ms3 .ms3_swiper { overflow: hidden; width: calc(100% + 2rem * 2);  margin: 0 -2rem;  padding: 0 2rem;}
+	.ms3 .ms3_swiper .item {width: 26rem; border-radius: 1.2rem; box-shadow: 0.24rem 0.24rem 0.8rem 0 rgba(43, 100, 179, 0.2); flex-direction: column;}
+	.ms3 .ms3_swiper .item .imgbox { width: 100%;  max-width: 100%;  height: 16rem;}
+	.ms3 .ms3_swiper .item .txtbox { padding: 1.6rem 1rem 2.4rem;}
+	.ms3 .ms3_swiper .item .txtbox .tit { font: var(--20_heading_sb); margin-bottom: 1rem;}
+	.ms3 .ms3_swiper .item .txtbox .desc { font: var(--14_label_normal_r);}
+	.ms3 .ms3_swiper .item .txtbox .m_more { margin-top: 1.6rem;}
+	.ms3 .ms3_swiper .ms3_controls { margin-top: 2.4rem;}
+
+	.ms4 .contbox { flex-direction: column; gap: 3rem;}
+	.ms4 .contbox .txtbox { width: 100%; max-width: 100%;}
+	.ms4 .contbox .txtbox .txt1 { font: var(--16_body_normal_sb); margin: 2rem 0;}
+	.ms4 .contbox .imgbox { border-radius: 1.2rem;}
+
+	.ms5 .contbox { flex-direction: column; gap: 2rem; border-radius: 1.2rem;   padding: 1.6rem;}
+	.ms5 .contbox .leftbox { flex-direction: row; align-items: flex-end; justify-content: unset; gap: 2rem; width: 100%;}
+	.ms5 .contbox .leftbox .top .iconbox { width: 4rem; margin-bottom: 1rem;}
+	.ms5 .contbox .leftbox .top .tit { font: var(--16_body_normal_sb);}
+	.ms5 .contbox .leftbox .top .temper { font-size: 3.2rem;}
+	.ms5 .contbox .leftbox .bottom { flex: 1; text-align: right;}
+	.ms5 .contbox .leftbox .bottom .state { font: var(--16_body_normal_sb);  margin-bottom: 0.8rem;}
+	.ms5 .contbox .leftbox .bottom .location { font: var(--18_headline_b); margin-bottom: 0.4rem;}
+	.ms5 .contbox .leftbox .bottom .date { font: var(--14_label_normal_r);}
+	.ms5 .contbox .rightbox { gap: 2rem;}
+	.ms5 .contbox .rightbox .top {justify-content: space-between;}
+	.ms5 .contbox .rightbox .top .item { gap: 0.6rem; text-align: center; flex: unset;}
+	.ms5 .contbox .rightbox .top .item .tit { font: var(--14_label_normal_sb);}
+	.ms5 .contbox .rightbox .top .item .desc { gap: 0.2rem; font: var(--13_label_m); justify-content: center; }
+	.ms5 .contbox .rightbox .bottom .statebox .state { align-items: flex-end}
+	.ms5 .contbox .rightbox .bottom .statebox .state .title { font: var(--18_headline_sb);}
+	.ms5 .contbox .rightbox .bottom {  gap: 2rem;}
+	.ms5 .contbox .rightbox .bottom .recommbox .title { font: var(--16_body_normal_sb);}
+	.ms5 .contbox .rightbox .bottom .recommbox .box { border-radius: 1rem;  padding: 1.6rem; gap: 0.6rem;}
+	.ms5 .contbox .rightbox .bottom .recommbox .box .item .icon { font-size: 1.6rem;}
+	.ms5 .contbox .rightbox .bottom .recommbox .box .item .txt { font: var(--13_label_r); gap: 0.8rem;}
+
+	.ms6 .contbox { flex-direction: column; gap: 3rem;}
+	.ms6 .contbox .leftbox { width: 100%; max-width: 100%;}
+	.ms6 .contbox .rightbox { width: 100%; flex-direction: column;  gap: 2rem;}
+	.ms6 .contbox .rightbox .item { width: 100%; gap: 1.6rem;}
+	.ms6 .contbox .rightbox .item .bar { width: 0.4rem;}
+	.ms6 .contbox .rightbox .item .numbox { font: var(--24_title_sb);}
+	.ms6 .contbox .rightbox .item .txtbox { gap: 0.4rem;}
+	.ms6 .contbox .rightbox .item .txtbox .tit {font: var(--16_body_normal_sb);}
+	.ms6 .contbox .rightbox .item .txtbox .desc { font: var(--14_label_normal_r);}
+
+	.ms7 { padding-bottom: 0;}
+	.ms7 .m_titwrap { margin-bottom: 3rem;}
+	.ms7 .ms7_swiper { height: 16rem; overflow: hidden; width: calc(100% + 2rem * 2);  margin: 0 -2rem;  padding: 0 1rem;}
+	.ms7 .ms7_swiper .item { width: 26rem; height: 16rem; padding: 0 1rem;}
+	.ms7 .ms7_swiper .item.swiper-slide-next { width: 26rem; height: 16rem; padding: 0 1rem;}
+	.ms7 .ms7_swiper .item .img { border-radius: 1.2rem 1.2rem 0 0;}
+
+	.ms8 .contbox { flex-direction: column; gap: 3rem;}
+	.ms8 .contbox .leftbox { flex: unset; height: 24rem; border-radius: 1.2rem;}
+	.ms8 .contbox .rightbox { width: 100%;}
+	.ms8 .contbox .rightbox .icon { width: 2rem; margin-bottom: 1.2rem;}
+	.ms8 .contbox .rightbox .txtbox { gap: 0.4rem}
+	.ms8 .contbox .rightbox .txtbox .tit { font: var(--18_headline_sb);}
+	.ms8 .contbox .rightbox .txtbox .desc { font: var(--15_body_normal_r);}
+	.ms8 .contbox .rightbox .m_more { margin-top: 2.4rem;}
+
+	.ms9 .contbox { flex-direction: column; gap: 3rem;}
+	.ms9 .contbox .rightbox { width: 100%; max-width: 100%;  border-radius: 1.2rem;  padding: 2rem;  box-shadow: 0.24rem 0.24rem 0.8rem 0 rgba(43, 100, 179, 0.2);  gap: 1.6rem;}
+	.ms9 .contbox .rightbox .top { gap: 1.2rem;}
+	.ms9 .contbox .rightbox .top .link { font: var(--16_body_normal_m); gap: 0.6rem;}
+	.ms9 .contbox .rightbox .top .link .icon { width: 1.6rem; padding: 0.2rem;}
+	.ms9 .contbox .rightbox .bottom .deco { width: 4.4rem;}
+	.ms9 .contbox .rightbox .bottom .tit { font: var(--20_heading_sb); margin-bottom: 0.4rem;}
+	.ms9 .contbox .rightbox .bottom .desc { font: var(--14_label_normal_r);}
+	.ms9 .contbox .rightbox .bottom .m_more { margin-top: 2.4rem;}
 
 	
 	
@@ -603,101 +777,219 @@
 	.sub_section:last-child { margin-bottom: 10rem;}
 	.sub_section.ver2 {margin-top: 4rem;}
 
-	.sub_topbanner { padding: 2rem 0 4rem;}
+	.sub_topbanner { padding: 0 0 4rem;}
 	.sub_topbanner .banner { height: 16rem;  border-radius: 0; gap: 1rem;}
 	.sub_topbanner .banner .sub { font: var(--15_body_normal_sb);}
 	.sub_topbanner .banner .tit { font: var(--24_title_sb);}
 
-	.sub_titbox { gap: 0.6rem; margin-bottom: 2.4rem;}	
+	.sub_titbox { gap: 0.6rem; margin-bottom: 3.2rem;}	
 	.s_txt1 { font: var(--13_label_sb);}
 	.s_txt2 { font: var(--24_title_sb);}
-	.s_txt3 { font: var(--24_title_sb); font-family: var(--second-family);}
+	.s_txt3 { font: var(--14_label_normal_r);}
+	.s_txt2 + .s_txt3 {margin-top: 0.4rem;}
 
 	.s_tit { font: var(--22_heading_sb);}
 	.s_tit.flexible { gap: 1rem;}
 	.s_tit.flexible .icon { width: 2.4rem;}
 	.s_desc { font: var(--14_label_normal_r);}
 
-	.board_titbox { flex-direction: column-reverse;  align-items: unset; gap: 0.6rem; margin-bottom: 2.4rem; }
-	.board_titbox .tit {font: var(--22_heading_sb);}
-    .board_titbox .desc { font: var(--13_label_sb);  word-break: keep-all;     letter-spacing: 0.01em; }
-
 	.mob_inner .board_titbox {  flex-direction: column-reverse; align-items: unset; gap: 0.6rem;  margin-bottom: 2.4rem;}
 	.mob_inner .board_titbox .tit {font: var(--22_heading_sb);}
 	.mob_inner .board_titbox .desc { font: var(--13_label_sb);  word-break: keep-all;     letter-spacing: 0.01em; }
 
 
-	/* 02 회사소개 */
-	.com_sec1 { margin-bottom: 5rem;}	
-	.com_sec1 .contbox { flex-direction: column;}
-	.com_sec1 .contbox .leftbox { width: 100%; max-width: 100%;}
-	.com_sec1 .contbox .rightbox { gap: 2rem;}
-	.com_sec1 .contbox .rightbox .ceo_txt { font: var(--14_label_normal_r); word-break: keep-all;}
-	.com_sec1 .contbox .rightbox .ceo_name { font: var(--15_body_normal_sb); gap: 0.4rem;}
-	.com_sec1 .decotxt { position: relative; right: auto; bottom: auto; font-size: 4rem; padding: 0 2rem; margin-top: -2rem; }
-	.com_sec2 { margin-bottom: 8rem;}
-	.com_sec2 .sub_titbox { margin-bottom: 1rem;}
-	.com_sec2 .com_swiper1 { width: calc(100% + 4rem); margin: 0.75rem -2rem;  padding: 0.75rem 2rem;}
-	.com_sec2 .com_swiper1 .item { width: 28rem; padding-top: 2rem;}
-	.com_sec2 .com_swiper1 .item .box { min-height: 18rem; border-radius: 1.6rem;}
-	.com_sec2 .com_swiper1 .item .box .number { font-size: 6rem; right: 1.2rem;  top: -2.4rem;}
-	.com_sec2 .com_swiper1 .item .box .top .desc { font: var(--14_label_normal_r);  line-height: 1.5;}
-	.com_sec2 .com_swiper1 .item .box .bottom .tit { font: var(--18_headline_sb);}
-	.com_sec2 .com_swiper1 .item .box .bottom .sub { font: var(--12_caption_r);}
-	.com_sec3 { margin-bottom: 6rem; padding-top: 8rem; margin-top: -8rem;}
-	.com_sec3 .sub_titbox { margin-bottom: 2.4rem;}
+	/* 02 이사부소개 */
+
+	/* 이사부소개 */
+	.com_sec1 .contbox { flex-direction: column; gap: 4rem;}
+	.com_sec1 .contbox .leftbox { width: 100%;}
+	.com_sec1 .contbox .leftbox .sub_titbox { align-items: center; text-align: center;  margin-bottom: 3.2rem;}
+	.com_sec1 .contbox .leftbox .descbox { gap: 2rem; text-align: center;}
+	.com_sec1 .contbox .leftbox .descbox .point { font: var(--16_body_normal_sb);}
+	.com_sec1 .contbox .leftbox .descbox .desc { font: var(--14_label_normal_r);}
+	.com_sec1 .contbox .rightbox {  gap: 2rem; padding: 0; }
+	.com_sec1 .contbox .rightbox .decotxt { line-height: 100%; font-size: 3.2rem; padding: 0; text-align: center;}
+	.com_sec1 .contbox .rightbox .imgbox { border-radius: 1.2rem;}	
+	.com_sec2 .com_swiper1 { width: calc(100% + 4rem); margin: 0 -2rem;  padding: 0 2rem;}
+	.com_sec2 .com_swiper1 .item {width: 28rem; gap: 1.6rem; border-radius: 1.2rem;}
+	.com_sec2 .com_swiper1 .item .icon { width: 5rem;}
+	.com_sec2 .com_swiper1 .item .number { font: var(--15_body_read_b);}
+	.com_sec2 .com_swiper1 .item .bottom { gap: 0.4rem;}
+	.com_sec2 .com_swiper1 .item .bottom .tit { font: var(--12_caption_r);}
+	.com_sec2 .com_swiper1 .item .bottom .sub { font: var(--18_headline_sb);}	
 	.com_sec3 .com_swiper2 { width: calc(100% + 4rem); margin: 0 -2rem; padding: 0 2rem;}
 	.com_sec3 .com_swiper2 .item { width: 28rem; gap: 2rem;}
-	.com_sec3 .com_swiper2 .item .imgbox { border-radius: 1.6rem; }	
+	.com_sec3 .com_swiper2 .item .imgbox { border-radius: 1.2rem; }	
 	.com_sec3 .com_swiper2 .item .txtbox { gap: 1rem;}
-	.com_sec3 .com_swiper2 .item .txtbox .type { font: var(--13_label_m); padding: 0.4rem 1.2rem;}
-	.com_sec3 .com_swiper2 .item .txtbox .tit .name { font: var(--24_title_sb);}
-	.com_sec3 .com_swiper2 .item .txtbox .tit .eng { font: var(--15_body_normal_r);  font-family: var(--second-family);}
-	.com_sec3 .com_swiper2 .item .txtbox .desc { font: var(--12_caption_r);  line-height: 160%; letter-spacing: 0; word-break: keep-all;}
-	.com_sec4  { margin-bottom: 6rem;}
-	.com_sec4 .contbox {  flex-direction: column;  gap: 1.4rem;}
-	.com_sec4 .contbox .leftbox { width: 100%; max-width: 100%; gap: 4rem; padding: 0;}
-	.com_sec4 .contbox .leftbox .top { flex-direction: column-reverse;  align-items: unset;  gap: 2rem; padding: 0;}
-	.com_sec4 .contbox .leftbox .top .certificate {  border-radius: 1rem;  width: 12rem; }
-	.com_sec4 .contbox .leftbox .top .sub_titbox {  align-items: unset;  text-align: unset; margin: 0;}
-	.com_sec4 .contbox .leftbox .top .sub_titbox .s_txt2 { font-size: 2.4rem;}
-
+	.com_sec3 .com_swiper2 .item .txtbox .top { gap: 0.8rem;}
+	.com_sec3 .com_swiper2 .item .txtbox .top .floor { font: var(--13_label_m); padding: 0.4rem 1.2rem;}
+	.com_sec3 .com_swiper2 .item .txtbox .top .tit { font: var(--18_headline_sb);}
+	.com_sec3 .com_swiper2 .item .txtbox .desc { font: var(--13_label_r);  word-break: keep-all; line-height: 1.5; }	
+	.com_sec4 .contbox {  flex-direction: column;  gap: 2rem;}
+	.com_sec4 .contbox .leftbox {   width: 100%;  max-width: unset;  border-radius: 1.2rem;  }
 	.com_sec4 .contbox .leftbox .bottom { height: 14rem;  border-radius: 1.2rem;}
-	.com_sec4 .contbox .rightbox { gap: 1.4rem;}
-	.com_sec4 .contbox .rightbox .item { gap: 1.4rem;}
+	.com_sec4 .contbox .rightbox { width: 100%; padding: 0;  gap: 1.6rem; }
+	.com_sec4 .contbox .rightbox .item { width: 100%; gap: 1.2rem;  padding: 0; text-align: center; }
 	.com_sec4 .contbox .rightbox .item .imgbox { border-radius: 1rem;}	
-	.com_sec5 {padding-top: 8rem; margin-top: -8rem;}
-	.com_sec5 .map_box .txtbox .add { font: var(--16_body_normal_sb);}
-	.com_sec5 .map_box .txtbox .infobox { gap: 0.4rem; flex-direction: column; align-items: unset;}
-	.com_sec5 .map_box .txtbox .infobox .bar {display: none;}
-	.com_sec5 .map_box .txtbox .infobox .item .icon { font-size: 1.6rem;}
-	.com_sec5 .map_box .txtbox .infobox .item .txt { font: var(--14_label_normal_r);}
-	.com_sec5 .map_box .map { height: 30rem; }
+	.com_sec4 .contbox .rightbox .item .tit { font: var(--18_headline_sb);}
+	.com_sec4 .contbox .rightbox .item .desc {font: var(--14_label_read_r);}
+	.com_sec5 { padding: 6rem 0;}
+	.com_sec5 .contbox { flex-direction: column; gap: 3.2rem;}
+	.com_sec5 .contbox .leftbox {width: 100%;}
+	.com_sec5 .contbox .leftbox .sub_titbox { margin-bottom: 0;}
+	.com_sec5 .contbox .rightbox { gap: 1.4rem;}
+	.com_sec5 .contbox .rightbox .tit { font: var(--16_body_normal_sb);}
+	.com_sec5 .contbox .rightbox .desc { font: var(--14_label_read_r);}
+
+
+	/* 이벤트 */
+	.even_sec .contbox { gap: 2.4rem;}
+	.even_sec .contbox .banner { border-radius: 1.6rem;}
+
+
+	/* 인증현황  */
+	.cert_sec .contbox { gap: 2.4rem 1.6rem;}
+	.cert_sec .contbox .item { width: calc((100% - 1.6rem) / 2); border-radius: 1rem;}
+	.cert_sec .contbox .item .txtbox .date { font: var(--13_label_r);}
+	.cert_sec .contbox .item .txtbox .tit { font: var(--15_body_normal_sb);  word-break: keep-all;}
+	.cs_sec .cs_write .input_box .input_btn { height: 4rem; white-space: nowrap;}
 
 
 
-	/* 03 열기구체험 */	
-	.fli_sec .txtbox { margin-bottom: 4rem; flex-direction: column;  gap: 0;}
-	.fli_sec .txtbox .leftbox { width: 100%;}
-	.fli_sec .txtbox .rightbox { width: 100%; max-width: unset;}
-	.fli_sec .txtbox .rightbox .fli_tit { font: var(--18_headline_sb); margin-bottom: 1rem;}
-	.fli_sec .txtbox .rightbox .fli_desc { font: var(--13_label_r);  line-height: 160%;  word-break: keep-all;}
-	.fli_sec .txtbox .rightbox .bottom { gap: 0.6rem; margin-top: 1.4rem;}
-	.fli_sec .txtbox .rightbox .bottom .fli_sub { font: var(--15_body_normal_sb);}
-	.fli_sec .txtbox .rightbox .bottom .stepbox { flex-wrap: wrap; gap: 0.6rem 1rem;}
-	.fli_sec .txtbox .rightbox .bottom .stepbox .txt {  font: var(--13_label_m);}
-	.fli_sec .txtbox .rightbox .bottom .stepbox .arrow { width: 1.4rem;}
-	.fli_sec .slidebox { gap: 8px;}
-	.fli_sec .slidebox .flight_swiper {  border-radius: 0.6rem;}
-	.fli_sec .slidebox .flight_thumbox { border-radius: 0.4rem;}
-	.fli_sec .slidebox .flight_thumbox .item { width: calc((100% - 8px * 2) / 3);    border-radius: 0.4rem;}
-	.fli_sec .slidebox .flight_swiper .prev_btn { left: 1.2rem;}
-	.fli_sec .slidebox .flight_swiper .next_btn { right: 1.2rem;}
+	/* 03 상품안내 */	
+	.cre_tabwrap { margin-bottom: 4rem;}
+	.cre_tabwrap .tab_swiper { width: calc(100% + 2rem * 2); margin: 0 -2rem;   padding: 0 2rem;}
+	.cre_tabwrap .tab_swiper .swiper-slide { width: auto;}
+	.cre_tabwrap .tab_swiper .swiper-slide .link { font: var(--15_body_normal_sb);  padding: 0.8rem 1.2rem; border-radius: 0.8rem;}
+	.cru_sec1 .contbox { gap: 2.4rem;}
+	.cru_sec1 .contbox .ban_cont .imgbox { border-radius: 1.2rem;}
+	.cru_sec1 .contbox .info_cont { flex-direction: column; gap: 2rem;}
+	.cru_sec1 .contbox .info_cont .vidbox { width: 100%; max-width: 100%;  border-radius: 1.2rem;}
+	.cru_sec1 .contbox .info_cont .txtbox { border-radius: 1.2rem; padding:2rem; width: 100%;}
+	.cru_sec1 .contbox .info_cont .txtbox .top .tit { font: var(--20_heading_b);}
+	.cru_sec1 .contbox .info_cont .txtbox .top .desc { font: var(--14_label_normal_r);}
+	.cru_sec1 .contbox .info_cont .txtbox .line { margin: 1.6rem 0;}
+	.cru_sec1 .contbox .info_cont .txtbox .bottom .txt { font: var(--13_label_m);  margin-bottom: 0.2rem;}
+	.cru_sec1 .contbox .info_cont .txtbox .bottom .tit { font: var(--30_title_sb);}
+	.cru_sec1 .contbox .info_cont .txtbox .bottom .desc { font: var(--14_label_normal_r); margin-top: 0.6rem;}
+	.cru_sec1 .contbox .info_cont .txtbox .m_more { margin-top: 2.4rem;}
+	.cru_sec1 .contbox .note_cont {  border-radius: 0 1.2rem 1.2rem 0;padding: 1.6rem;  gap: 1rem;}
+	.cru_sec1 .contbox .note_cont .tit { font: var(--16_body_normal_sb);}
+	.cru_sec1 .contbox .note_cont .desc { font: var(--13_label_r);}
+	.cru_sec2 .contbox {  gap: 2rem;}
+	.cru_sec2 .contbox .imgbox { gap: 1.2rem;  flex-direction: column;}
+	.cru_sec2 .contbox .imgbox .img { border-radius: 1.2rem;}
+	.cru_sec2 .contbox .imgbox.ver2 .img { width: 100%;}
+	.cru_sec2 .contbox .txtbox { gap: 1rem;}
+	.cru_sec2 .contbox .txtbox .tit {  font: var(--16_body_normal_sb);  padding: 0.8rem 1.6rem;}
+	.cru_sec2 .contbox .txtbox .desc { font: var(--14_label_normal_m);}
+	.cru_sec3 .contbox .tbl_wrap { gap: 2rem; }
+	.cru_sec3 .contbox .tbl_cont { overflow: auto; }
+	.cru_sec3 .contbox .tbl_cont .tbl { white-space: nowrap; }
+	.cru_sec4 .contbox { flex-direction: column; align-items: unset; gap: 4rem;}
+	.cru_sec4 .contbox .calender { width: 100%; position: unset; top: unset;}
+	.cru_sec4 .contbox .notebox { gap: 2rem;}
+	.cru_sec4 .contbox .notebox .note_item {gap: 1.2rem;}
+	.cru_sec4 .contbox .notebox .note_item .title { font: var(--16_body_normal_sb); min-height: unset; justify-content: center;}
+	.cru_sec4 .contbox .notebox .note_item .term_item { padding: 2rem;  border-radius: 1.2rem; gap: 0.2rem;}
+	.cru_sec4 .m_morebox { margin-top: 4rem;}
 
 
-	/* 04 예약하기 */	
+
+
+	/* 04 승선장소  */
+	.loc_sec .map_box {gap: 2.4rem;}
+	.loc_sec .map_box .txtbox {gap: 2rem;}
+	.loc_sec .map_box .txtbox .add { font: var(--16_body_normal_sb);}
+	.loc_sec .map_box .txtbox .infobox { gap: 0.6rem; flex-direction: column; align-items: unset;}
+	.loc_sec .map_box .txtbox .infobox .bar {display: none;}
+	.loc_sec .map_box .txtbox .infobox .item {justify-content: center; gap: 0.6rem; font: var(--14_label_normal_r);}
+	.loc_sec .map_box .txtbox .infobox .item .icon { font-size: 1.6rem;}
+	.loc_sec .map_box .map { height: 30rem; }
+
+
+
+	/* 05 이용안내  */
+
+
+	
+	/* 06 커뮤니티  */
+	.cs_wrap .sub_topbanner { padding-bottom: 4rem;}
+
+	.cs_sec .cs_list .tbl_cont .tbl_top { margin-bottom: 1.6rem;  min-height: unset;  flex-direction: column;  align-items: unset;  gap: 1rem; }
+	.cs_sec .cs_list .tbl_cont .tbl_top .total { font: var(--13_label_r);}
+	.cs_sec .cs_list .tbl_cont .tbl_top .tbl_search { gap: 1rem;  width: 100%;}
+	.cs_sec .cs_list .tbl_cont .tbl_top .tbl_search .input_flex {flex-wrap: wrap;}
+	.cs_sec .cs_list .tbl_cont .tbl_top .tbl_search .select_box {flex: 1;}
+	.cs_sec .cs_list .tbl_cont .tbl_top .tbl_search .select_box .select {  font: var(--13_label_r);background-size: 1.6rem;}
+	.cs_sec .cs_list .tbl_cont .tbl_top .tbl_search .input_box {width: 100%;}
+	.cs_sec .cs_list .tbl_cont .tbl_top .tbl_search .input_box .input_text {font: var(--13_label_r); width: 100%;}
+	.cs_sec .cs_list .tbl_cont .tbl_top .tbl_search .input_btn { width: 4rem;  padding: 1rem; }
+	.cs_sec .cs_list .tbl colgroup col[data-th="작성자"],
+	.cs_sec .cs_list .tbl thead tr th[data-th="작성자"],
+	.cs_sec .cs_list .tbl tbody tr td[data-th="작성자"] {display: none;}
+	.cs_sec .cs_list .tbl colgroup col[data-th="문의 종류"],
+	.cs_sec .cs_list .tbl thead tr th[data-th="문의 종류"],
+	.cs_sec .cs_list .tbl tbody tr td[data-th="문의 종류"] {display: none;}
+	.cs_sec .cs_list .tbl colgroup col[data-th="번호"] {width: 50px !important;}
+	.cs_sec .cs_list .tbl colgroup col[data-th="제목"] { width: calc(100% - 50px - 80px) !important; }
+	.cs_sec .cs_list .tbl colgroup col[data-th="등록일"] {width:80px !important}
+	.cs_sec .cs_list .tbl_cont .tbl_box .tbl thead tr th { padding: 1rem 0.8rem;  font: var(--12_caption_sb);}
+	.cs_sec .cs_list .tbl_cont .tbl_box .tbl tbody tr td { font: var(--12_caption_r);  height: 3.6rem; padding: 0 0.8rem;}
+	.cs_sec .cs_list .tbl.medium tbody tr td {padding: 0 0.4rem }
+	.cs_sec .cs_list .tbl tbody tr td .no_post { padding: 8rem 0;}
+	.cs_sec .cs_list .gall_box { gap: 2rem 1.2rem; padding-bottom: 0;}
+	.cs_sec .cs_list .gall_box > .item { width: calc((100% - 1.2rem * 1) / 2);}
+	.cs_sec .cs_list .gall_box > .item .imgbox { height: 10rem;  border-radius: 0.8rem;}
+	.cs_sec .cs_list .gall_box > .item .txtbox { gap: 0.2rem;}
+	.cs_sec .cs_list .gall_box > .item .txtbox .tit { font: var(--14_label_normal_sb);}
+	.cs_sec .cs_list .gall_box > .item .txtbox .desc { font: var(--13_label_r);}
+	.cs_sec .cs_list .gall_box.ver2 > .item { width: 100%;}
+	.cs_sec .cs_list .gall_box.ver2 > .item .imgbox .event_end .txt { font: var(--15_body_normal_sb);}
+	.cs_sec .cs_list .tbl_cont .tbl_bottom { margin-top: 3.6rem; flex-direction: column;  gap: 2.4rem;}
+	.cs_sec .cs_list .tbl_cont .tbl_bottom .btnbox .button { height: unset;  padding: 0.4rem 1.6rem; border-radius: 0.6rem;  font: var(--15_body_normal_r);}
+
+	.cs_sec.contact .contbox { flex-direction: column; gap: 4rem;}
+	.cs_sec.contact .contbox .leftbox { position: relative; width: 100%; top: unset;  gap: 4rem;}
+	.cs_sec.contact .contbox .leftbox .board_titbox .desc { margin-bottom: 1.4rem;}
+	.cs_sec.contact .contbox .leftbox .board_titbox .tit { font: var(--22_heading_sb);   margin-bottom: 0.6rem;}
+	.cs_sec.contact .contbox .leftbox .board_titbox .sub { font: var(--14_label_normal_r);}
+	.cs_sec.contact .contbox .leftbox .infobox {  gap: 0.6rem;}
+	.cs_sec.contact .contbox .leftbox .infobox .item { gap: 0.6rem; font: var(--14_label_normal_r); }
+	.cs_sec.contact .contbox .leftbox .infobox .item .icon { font-size: 1.6rem;}
+	.cs_sec.contact .contbox .rightbox .tab_wrap {gap: 2rem;}
+	.cs_sec.contact .contbox .rightbox .form_box { border-radius: 1rem;  padding: 2rem;  gap: 1.6rem;}
+	.cs_sec.contact .contbox .rightbox .form_box .form_item .input_text { height: 4rem;  flex: unset;}
+	.cs_sec.contact .contbox .rightbox .termwrap .termitem.accordion > li .acc_tit {  font: var(--14_label_normal_sb); gap: 1rem;}
+	.cs_sec.contact .contbox .rightbox .termwrap .termitem.accordion > li .acc_tit .arrow {  width: 1.6rem;}
+	.cs_sec.contact .contbox .rightbox .termwrap .termitem .all_chekbox { flex-direction: column; align-items: unset; gap: 1rem;}
+	.cs_sec.contact .contbox .rightbox .termwrap .termitem .all_chekbox .txt { font: var(--13_label_r);}
+	.cs_sec.contact .contbox .rightbox .termwrap .termitem .all_chekbox .label_check { font: var(--13_label_r);}
+
+	.cs_sec.faq .contbox .faq_wrap {gap: 4rem;}
+
+	.cs_sec .cs_view .titbox { margin-bottom: 2rem;}
+	.cs_sec .cs_view .titbox .tit { font: var(--16_body_normal_sb);}
+	.cs_sec .cs_view .titbox .info { font: var(--14_label_normal_r);  gap: 0.8rem;}
+	.cs_sec .cs_view .titbox .info .badge { font: var(--13_label_m);  padding: 0.2rem 0.8rem; margin-right: 0.2rem;}
+	.cs_sec .cs_view .titbox .info .bar { height: 1.2rem;}
+	.cs_sec .cs_view .contbox { font: var(--14_label_normal_r); min-height: 30rem;}
+	.cs_sec .cs_write .form_box { gap: 1.6rem; padding-top: 2.4rem; padding-bottom: 2.4rem;}
+	.cs_sec .cs_write .form_item { padding: 0;  flex-direction: column;  align-items: unset; border-bottom: 0;}
+	.cs_sec .cs_write .form_item.align_center { align-items: unset;}
+	.cs_sec .cs_write .input_box .label_text { width: 100%;}
+	.cs_sec .cs_write .input_box .input_text { height: 4rem; flex: unset;}
+	.cs_sec .cs_write .input_box .select_box { width: 100%;}
+	.cs_sec .cs_write .input_box .select_box .select {height: 4rem;}
+	.cs_sec .cs_write .input_box .input_flex { flex: unset; flex-wrap: wrap; }
+	.cs_sec .cs_write .input_box .input_flex .input_text {flex: unset;}
+
+
+
+	/* 07 예약하기 */	
 	.reservation_wrap .sub_topbanner { padding-bottom: 2.4rem;}
 	.reservation_wrap.ver2 .sub_topbanner { padding-bottom: 2.4rem;}
+	.reservation_wrap.ver3 .sub_topbanner { padding-bottom: 4rem;}
 
 	.pr_sec.list { margin-top: 0; }
 	.pr_sec.list .pr_filter { position: fixed; left: 0;  top: auto;  bottom: 0;  border-radius: 2rem 2rem 0 0;  padding: 4.4rem 2rem 2rem;  width: 100%; max-height: 88vh; transform: translateY(2.5rem); opacity: 0; pointer-events: none; z-index: 100; transition: var(--transition); display: flex; flex-direction: column; overflow: hidden; }
@@ -764,12 +1056,12 @@
 
 
 	/* 비행일정 선택 popup */
-	#flightDate_popup .modal_box { width: calc(100% - 2rem * 2);  height: unset;  min-width: unset; border-radius: 1.2rem; margin-top: 2.5rem;}
-	#flightDate_popup.show .modal_box {margin-top: 0;}
-	#flightDate_popup .modal_box .modal_body { padding: 2rem 1.2rem; }
-	#flightDate_popup .modal_box .input_box { gap: 1.6rem;}
-	#flightDate_popup .calender.ver2:nth-child(1) .cal_head .cal_btn.next {opacity: 1; pointer-events: auto;}
-	#flightDate_popup .calender_wrap .calender.ver2:nth-child(2) {display: none;}
+	#boardingDate_popup .modal_box { width: calc(100% - 2rem * 2);  height: unset;  min-width: unset; border-radius: 1.2rem; margin-top: 2.5rem;}
+	#boardingDate_popup.show .modal_box {margin-top: 0;}
+	#boardingDate_popup .modal_box .modal_body { padding: 2rem 1.2rem; }
+	#boardingDate_popup .modal_box .input_box { gap: 1.6rem;}
+	#boardingDate_popup .calender.ver2:nth-child(1) .cal_head .cal_btn.next {opacity: 1; pointer-events: auto;}
+	#boardingDate_popup .calender_wrap .calender.ver2:nth-child(2) {display: none;}
 
 
 	/* 할인호텔 객실및인원수 popup */
@@ -780,8 +1072,11 @@
 
 
 	/* 제품 상세 */
-	.product_wrap.view .fixed_nav {display: none;}
-	.pr_sec.view {margin-top: 2.4rem;}
+	.reservation_wrap.view { padding-top: 0;}
+	.reservation_wrap.view .header { position: relative; left: auto; top: auto;}
+	.reservation_wrap.view .fixed_nav {display: none;}	
+    .reservation_wrap.view .container { padding-top: 0;}
+	.pr_sec.view {margin-top: 0;}
 	.pr_sec.view .cont_area { width: 100%;}
 	.pr_sec.view .view_gallery { margin-bottom: 2.4rem;}
 	.pr_sec.view .view_gallery .gallbox { width: 100%;}
@@ -789,6 +1084,17 @@
 	.pr_sec.view .view_gallery .gallitem { border-radius: 1rem;}
 	.pr_sec.view .view_gallery .gallview_btn {  left: 1rem;  bottom: 1rem;  padding: 0.8rem 1rem;  border-radius: 0.6rem;  font: var(--12_caption_m);  letter-spacing: 0.03em; gap: 0.4rem;}
 	.pr_sec.view .view_gallery .gallview_btn .icon { width: 1.6rem;  margin-right: 0.4rem;}
+
+	.pr_sec.view .swiper.view_gallery { padding: 0;  border-radius: 0;}
+	.pr_sec.view .swiper.view_gallery .gallitem { border-radius: 0; height: 25rem;}
+	.pr_sec.view .swiper.view_gallery .gallbox.box1 .gallitem {height: 25rem;}
+	.pr_sec.view .swiper.view_gallery .gallbox.box2 .gallitem {height: 25rem;}
+	.pr_sec.view .swiper.view_gallery .gallview_btn { left: 2rem; }
+	.pr_sec.view .swiper.view_gallery .prev_btn,
+	.pr_sec.view .swiper.view_gallery .next_btn {width: 3.2rem;}
+	.pr_sec.view .swiper.view_gallery .prev_btn {left: 2rem;}
+	.pr_sec.view .swiper.view_gallery .next_btn {right: 2rem;}
+
 	.pr_sec.view .view_top { gap: 2rem;  margin-bottom: 4rem;}	
 	.pr_sec.view .view_top .titbox .tit {  font: var(--20_heading_sb);  letter-spacing: -0.01em; margin-bottom: 0.8rem;}
 	.pr_sec.view .view_top .titbox .desc { font: var(--13_label_r); letter-spacing: 0.02em; word-break: keep-all;}
@@ -812,37 +1118,32 @@
 	.pr_sec.view .view_top .keybox .tit .icon { width: 2rem;}
 	.pr_sec.view .view_top .keybox .desc { font: var(--13_label_r); letter-spacing: 0.02em;}
 	.pr_sec.view .view_content { gap: 3rem;}
-	.pr_sec.view .tab_navbox { top: 5.4rem; width: calc(100% + 2rem * 2); margin: 0 -2rem;  padding: 0 2rem;}
-	.pr_sec.view .tab_navbox .tab_nav { flex: 1; }
+	.pr_sec.view .tab_navbox { top: 5.4rem; width: calc(100% + 2rem * 2); margin: 0 -2rem;  top: 0; padding: 0;}
+	.pr_sec.view .tab_navbox .tab_nav {flex: 1; white-space: nowrap; }
 	.pr_sec.view .tab_navbox .tab_nav .link {padding: 1.2rem 0;}
 	.pr_sec.view .view_contbox { gap: 4rem;}
 	.pr_sec.view .vc_sec { padding-top: 12rem; margin-top: -12rem;}
 	.pr_sec.view .vc_sec_option .vc_box1 { gap: 2.4rem;}
 
-	.pr_sec.view .vc_sec_option .weather_box {flex-direction: column; align-items: unset;  gap: 1.6rem;  padding: 2rem 0;}
+	.pr_sec.view .vc_sec_option .weather_box { flex-direction: column;  align-items: unset; gap: 1.6rem; padding: 2rem 0; border-radius: 0; width: calc(100% + 2rem * 2);  margin: 0 -2rem;}
 	.pr_sec.view .vc_sec_option .weather_box .datebox { width: 100%; padding: 0 2rem;flex-direction: row; align-items: center; gap: 1rem;}
 	.pr_sec.view .vc_sec_option .weather_box .datebox .tit { font: var(--18_headline_sb);}
 	.pr_sec.view .vc_sec_option .weather_box .weekbox { width: 100%; padding: 0 2rem;}
 	.pr_sec.view .vc_sec_option .weather_box .weekbox .item { width: 6.4rem; gap: 0.2rem;  padding: 1rem 0;  border-radius: 0.8rem;}
 	.pr_sec.view .vc_sec_option .weather_box .weekbox .item .icon { width: 3.6rem;}
-		.pr_sec.view .vc_sec_option .calender.ver2 .cal_head { padding: 1.2rem;}
-	.pr_sec.view .vc_sec_option .calender.ver2 .cal_head .cal_btn { width: 2.4rem; background-size: 1.4rem;}
-	.pr_sec.view .vc_sec_option .calender.ver2 .cal_head .cal_date { gap: 1rem;}
-	.pr_sec.view .vc_sec_option .calender.ver2 .cal_head .cal_date .date_select { font: var(--16_body_normal_sb); padding-right: 2rem; background-size: 1.4rem;}
-	.pr_sec.view .vc_sec_option .calender.ver2 .cal_body .week_day { gap: 0;}
-	.pr_sec.view .vc_sec_option .calender.ver2 .cal_body .week_day .day { height: auto;}
-	.pr_sec.view .vc_sec_option .calender.ver2 .cal_body .week_date { gap: 0;}
-	.pr_sec.view .vc_sec_option .calender.ver2 .cal_body .week_date .date { height: auto;}
-		.pr_sec.view .vc_sec_option .radio_wrap { padding-top: 2.4rem; gap: 1rem;}
-	.pr_sec.view .vc_sec_option .radio_wrap .radio_box { width: 100%;}
+	
+	.pr_sec.view .vc_sec_option .radio_wrap { padding-top: 2.4rem; gap: 1rem;}
+	.pr_sec.view .vc_sec_option .radio_wrap .radio_box { width: calc((100% - 1rem * 2) / 3); }
 	.pr_sec.view .vc_sec_option .radio_wrap .radio_box .input_radio { left: 1.6rem;  width: 1.6rem;  height: 1.6rem;}
-	.pr_sec.view .vc_sec_option .radio_wrap .radio_box .label_radio {  font: var(--14_label_normal_r); padding: 1.6rem 1.6rem 1.6rem 4rem; border-radius: 0.8rem;}
+	.pr_sec.view .vc_sec_option .radio_wrap .radio_box .label_radio {  font: var(--14_label_normal_r); padding: 1.2rem 1.2rem 1.2rem 4rem; border-radius: 0.8rem;}
 	.pr_sec.view .vc_titbox { margin-bottom: 1.6rem;}
 	.pr_sec.view .vc_titbox .vc_title { font: var(--18_headline_sb); letter-spacing: 0em;}
-	.pr_sec.view .vc_sec_detail .vc_box1 .vc_contbox {  gap: 4rem;}
-	.pr_sec.view .vc_sec_detail .vc_box1 .vc_contbox .imgbox {  border-radius: 1.2rem 1.2rem 0 0;  height: 28rem;}
 	.pr_sec.view .vc_sec_detail { gap: 4rem;}
+	.pr_sec.view .vc_sec_detail .vc_box1 .vc_contbox {  gap: 4rem;}
+	.pr_sec.view .vc_sec_detail .vc_box1 .vc_contbox .imgbox {  border-radius: 0;  height: 28rem; width: calc(100% + 2rem * 2);  margin: 0 -2rem; }
+	.pr_sec.view .vc_sec_detail .vc_box1 .vc_contbox.show .imgbox { border-radius: 0; }
 	.pr_sec.view .vc_sec_detail .vc_box1 .vc_contbox .imgbox::after {  height: 13.4rem;}
+
 	.pr_sec.view .vc_sec_detail .vc_box1 .vc_contbox .view_morebox .view_more {     width: 100%;  max-width: 100%; }
 	.pr_sec.view .vc_sec_detail .vc_box2 .vc_contbox { gap: 1.2rem;}
 	.pr_sec.view .vc_sec_detail .vc_box2 .vc_contbox .item { gap: 1rem;}
@@ -868,11 +1169,13 @@
 	.pr_sec.view .vc_sec_detail .vc_box3 .vc_contbox .item .descbox { border-radius: 1.2rem; padding: 1.6rem; gap: 0.4rem;}
 	.pr_sec.view .vc_sec_policy { gap: 4rem;}
 	.pr_sec.view .vc_sec_policy .vc_contbox { gap: 0.4rem;}
+	.pr_sec.view .vc_sec_map .vc_contbox {gap: 1.4rem;}
 	.pr_sec.view .vc_sec_map .vc_contbox .mapbox { aspect-ratio: 1 / 0.6; border-radius: 1.2rem;}
-	.pr_sec.view .vc_sec_map .vc_contbox .infobox { gap: 0.8rem;}
-	.pr_sec.view .vc_sec_map .vc_contbox .infobox .item { gap: 0.8rem;}
-	.pr_sec.view .vc_sec_map .vc_contbox .infobox .item .icon { width: 1.6rem;}
-	.pr_sec.view .vc_sec_map .vc_contbox .infobox .item .txt { font: var(--14_label_normal_r); word-break: keep-all;}
+	.pr_sec.view .vc_sec_map .vc_contbox .txtbox  {gap: 1.6rem;}
+	.pr_sec.view .vc_sec_map .vc_contbox .txtbox .title {font: var(--16_body_normal_sb);}
+	.pr_sec.view .vc_sec_map .vc_contbox .txtbox .infobox { gap: 0.8rem;}
+	.pr_sec.view .vc_sec_map .vc_contbox .txtbox .infobox .item { gap: 0.8rem; font: var(--14_label_read_r);}
+	.pr_sec.view .vc_sec_map .vc_contbox .infobox .item .icon { width:2rem;}
 	.pr_sec.view .vc_sec_review .vc_box1 .vc_titbox .rv_write_btn { padding: 0.6rem 2rem; border-radius: 0.6rem;}
 	.pr_sec.view .vc_sec_review .vc_box1 .vc_contbox { gap: 2.4rem;}
 	.pr_sec.view .vc_sec_review .vc_box1 .rv_top { padding: 3.2rem 2rem; gap: 2rem; border-radius: 1.6rem;}
@@ -1064,85 +1367,22 @@
 	.re_sec.complete .infobox .descbox { gap: 1rem;}
 	.re_sec.complete .infobox .descitem {  font: var(--14_label_normal_r);}
 	.re_sec.complete .infobox .descitem .tit { width: 8rem;}
-	
-	
-	/* 05 커뮤니티  */
-	.cs_wrap .sub_topbanner { padding-bottom: 4rem;}
-
-	.cs_sec .cs_list .tbl_cont .tbl_top { margin-bottom: 1.6rem;  min-height: unset;  flex-direction: column;  align-items: unset;  gap: 1rem; }
-	.cs_sec .cs_list .tbl_cont .tbl_top .total { font: var(--13_label_r);}
-	.cs_sec .cs_list .tbl_cont .tbl_top .tbl_search { gap: 1rem;  width: 100%;}
-	.cs_sec .cs_list .tbl_cont .tbl_top .tbl_search .input_flex {flex-wrap: wrap;}
-	.cs_sec .cs_list .tbl_cont .tbl_top .tbl_search .select_box {flex: 1;}
-	.cs_sec .cs_list .tbl_cont .tbl_top .tbl_search .select_box .select {  font: var(--13_label_r);background-size: 1.6rem;}
-	.cs_sec .cs_list .tbl_cont .tbl_top .tbl_search .input_box {width: 100%;}
-	.cs_sec .cs_list .tbl_cont .tbl_top .tbl_search .input_box .input_text {font: var(--13_label_r); width: 100%;}
-	.cs_sec .cs_list .tbl_cont .tbl_top .tbl_search .input_btn { width: 4rem;  padding: 1rem; }
-	.cs_sec .cs_list .tbl colgroup col[data-th="작성자"],
-	.cs_sec .cs_list .tbl thead tr th[data-th="작성자"],
-	.cs_sec .cs_list .tbl tbody tr td[data-th="작성자"] {display: none;}
-	.cs_sec .cs_list .tbl colgroup col[data-th="문의 종류"],
-	.cs_sec .cs_list .tbl thead tr th[data-th="문의 종류"],
-	.cs_sec .cs_list .tbl tbody tr td[data-th="문의 종류"] {display: none;}
-	.cs_sec .cs_list .tbl colgroup col[data-th="번호"] {width: 50px !important;}
-	.cs_sec .cs_list .tbl colgroup col[data-th="제목"] { width: calc(100% - 50px - 80px) !important; }
-	.cs_sec .cs_list .tbl colgroup col[data-th="등록일"] {width:80px !important}
-	.cs_sec .cs_list .tbl_cont .tbl_box .tbl thead tr th { padding: 1rem 0.8rem;  font: var(--12_caption_sb);}
-	.cs_sec .cs_list .tbl_cont .tbl_box .tbl tbody tr td { font: var(--12_caption_r);  height: 3.6rem; padding: 0 0.8rem;}
-	.cs_sec .cs_list .tbl.medium tbody tr td {padding: 0 0.4rem }
-	.cs_sec .cs_list .tbl tbody tr td .no_post { padding: 8rem 0;}
-	.cs_sec .cs_list .gall_box { gap: 2rem 1.2rem; padding-bottom: 0;}
-	.cs_sec .cs_list .gall_box > .item { width: calc((100% - 1.2rem * 1) / 2);}
-	.cs_sec .cs_list .gall_box > .item .imgbox { height: 10rem;  border-radius: 0.8rem;}
-	.cs_sec .cs_list .gall_box > .item .txtbox { gap: 0.2rem;}
-	.cs_sec .cs_list .gall_box > .item .txtbox .tit { font: var(--14_label_normal_sb);}
-	.cs_sec .cs_list .gall_box > .item .txtbox .desc { font: var(--13_label_r);}
-	.cs_sec .cs_list .gall_box.ver2 > .item { width: 100%;}
-	.cs_sec .cs_list .gall_box.ver2 > .item .imgbox .event_end .txt { font: var(--15_body_normal_sb);}
-	.cs_sec .cs_list .tbl_cont .tbl_bottom { margin-top: 3.6rem; flex-direction: column;  gap: 2.4rem;}
-	.cs_sec .cs_list .tbl_cont .tbl_bottom .btnbox .button { height: unset;  padding: 0.4rem 1.6rem; border-radius: 0.6rem;  font: var(--15_body_normal_r);}
-
-	.cs_sec.contact .contbox { flex-direction: column; gap: 6rem;}
-	.cs_sec.contact .contbox .leftbox { position: relative; width: 100%; top: unset;  gap: 4rem;}
-	.cs_sec.contact .contbox .leftbox .board_titbox .desc { margin-bottom: 1.4rem;}
-	.cs_sec.contact .contbox .leftbox .board_titbox .tit { font: var(--22_heading_sb);   margin-bottom: 0.6rem;}
-	.cs_sec.contact .contbox .leftbox .board_titbox .sub { font: var(--14_label_normal_r);}
-	.cs_sec.contact .contbox .leftbox .infobox {  gap: 0.4rem;}
-	.cs_sec.contact .contbox .leftbox .infobox .item { gap: 0.625rem;}
-	.cs_sec.contact .contbox .leftbox .infobox .item .icon { font-size: 1.6rem;}
-	.cs_sec.contact .contbox .leftbox .infobox .item .txt { font: var(--14_label_normal_r);}
-	.cs_sec.contact .contbox .rightbox .tab_wrap {gap: 2rem;}
-	.cs_sec.contact .contbox .rightbox .form_box { border-radius: 1rem;  padding: 2rem;  gap: 1.6rem;}
-	.cs_sec.contact .contbox .rightbox .form_box .form_item .input_text { height: 4rem;  flex: unset;}
-	.cs_sec.contact .contbox .rightbox .termwrap .termitem.accordion > li .acc_tit {  font: var(--14_label_normal_sb); gap: 1rem;}
-	.cs_sec.contact .contbox .rightbox .termwrap .termitem.accordion > li .acc_tit .arrow {  width: 1.6rem;}
-	.cs_sec.contact .contbox .rightbox .termwrap .termitem .all_chekbox { flex-direction: column; align-items: unset; gap: 1rem;}
-	.cs_sec.contact .contbox .rightbox .termwrap .termitem .all_chekbox .txt { font: var(--13_label_r);}
-	.cs_sec.contact .contbox .rightbox .termwrap .termitem .all_chekbox .label_check { font: var(--13_label_r);}
-
-	.cs_sec .board_toplogo {width: 8rem; margin-bottom: 0;}
-	.cs_sec .cs_banner {height: 15rem; margin-bottom: 3.2rem;}
-
-	.cs_sec .cs_view .titbox { margin-bottom: 2rem;}
-	.cs_sec .cs_view .titbox .tit { font: var(--16_body_normal_sb);}
-	.cs_sec .cs_view .titbox .info { font: var(--14_label_normal_r);  gap: 0.8rem;}
-	.cs_sec .cs_view .titbox .info .badge { font: var(--13_label_m);  padding: 0.2rem 0.8rem; margin-right: 0.2rem;}
-	.cs_sec .cs_view .titbox .info .bar { height: 1.2rem;}
-	.cs_sec .cs_view .contbox { font: var(--14_label_normal_r); min-height: 30rem;}
-	.cs_sec .cs_write .form_box { gap: 1.6rem; padding-top: 2.4rem; padding-bottom: 2.4rem;}
-	.cs_sec .cs_write .form_item { padding: 0;  flex-direction: column;  align-items: unset; border-bottom: 0;}
-	.cs_sec .cs_write .form_item.align_center { align-items: unset;}
-	.cs_sec .cs_write .input_box .label_text { width: 100%;}
-	.cs_sec .cs_write .input_box .input_text { height: 4rem; flex: unset;}
-	.cs_sec .cs_write .input_box .select_box { width: 100%;}
-	.cs_sec .cs_write .input_box .select_box .select {height: 4rem;}
-	.cs_sec .cs_write .input_box .input_flex { flex: unset; flex-wrap: wrap; }
-	.cs_sec .cs_write .input_box .input_flex .input_text {flex: unset;}
-	.cs_sec .cs_write .input_box_file .input_name { border-radius: 0.8rem;  height: 4rem;  font: var(--14_label_normal_r);  padding: 0 1.2rem;}
-	.cs_sec .cs_write .input_box .input_btn { height: 4rem;}
 
 
-	/* 06 계정 */
+	/* 단체예약 */
+	.gr_sec .contitem {  padding: 2.4rem 0; flex-direction: column;  gap: 2rem;}
+	.gr_sec .contitem .cont_tit {  width: 100%; font: var(--16_body_normal_sb);  gap: 0.8rem;}
+	.gr_sec .contitem .cont_tit::before {  width: 0.5rem;  height: 1.8rem;  border-radius: 10rem;}
+	.gr_sec .contitem .form_box { gap: 1.6rem; width: 100%;}
+	.gr_sec .contitem .form_box .input_box .input_text,
+	.gr_sec .contitem .form_box .select_box .select,
+	.gr_sec .contitem .form_box .input_box .input_btn, 
+	.gr_sec .contitem .form_box .input_box .sample_btn {height: 4rem;}
+	.gr_sec .button_box { margin-top: 3.6rem;}
+		
+
+
+	/* 08 계정 */
 	.ac_sec .sub_titbox .s_tit { font: var(--22_heading_sb);}
 
 	.ac_sec.login .login_box { gap: 5rem;}
@@ -1194,9 +1434,11 @@
 	
 	
 
-	/* 07 마이페이지 */
+	/* 09 마이페이지 */
 	.mypage_wrap .sub_topbanner { padding-bottom: 4rem;}
 	.my_sec .mob_inner { padding: 0 2rem;}
+	.my_sec .mob_inner .sub_titbox  {gap: 0.6rem;margin-bottom: 2.4rem;}
+	.my_sec .mob_inner .sub_titbox .s_txt2 { font: var(--24_title_sb)}
 	
 	.my_sec .my_form .infoitem { gap: 1.2rem;}
 	.my_sec .my_form .infoitem .title { font: var(--16_body_normal_sb);}
@@ -1239,13 +1481,6 @@
 	.my_sec .my_reserve .contbox .item .btnbox .button { flex: unset; width: calc((100% - 0.8rem) / 2);height: 3.2rem; font: var(--14_label_normal_m); border-radius: 0.6rem;}
 	.my_sec .my_reserve .contbox .no_item .no_post {padding: 8rem 0;}
 	.my_sec .pagination {justify-content: center;}
-
-
-	/* 08 인증현황  */
-	.cert_sec .contbox { gap: 2.4rem 1.6rem;}
-	.cert_sec .contbox .item { width: 100%; border-radius: 1rem;}
-	.cert_sec .contbox .item .txtbox .date { font: var(--13_label_r);}
-	.cert_sec .contbox .item .txtbox .tit { font: var(--15_body_normal_sb);  word-break: keep-all;}
 
 
 }

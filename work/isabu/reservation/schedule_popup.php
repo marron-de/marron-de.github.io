@@ -1,8 +1,8 @@
-<!-- 출발일정 popup -->
+<!-- 출항일정 popup -->
 <div id="schedule_popup" class="modal ver2">
 	<div class="modal_box">
 		<div class="modal_head">
-			<p class="tit">출발일정</p>
+			<p class="tit">출항일정</p>
 			<button type="button" class="modal_close"></button>
 		</div>
 		<div class="modal_body">
@@ -10,7 +10,7 @@
 				<div class="prd_calender">
 					<div class="calender">
 						<div class="cal_head">
-							<p class="date">2025년 05월</p>
+							<p class="date">2026년 12월</p>
 							<div class="control">
 								<button type="button" class="cal_btn prev"></button>
 								<button type="button" class="cal_btn next"></button>
@@ -27,48 +27,53 @@
 								<div class="day blue">S</div>
 							</div>
 							<div class="week_date">
-								<div class="date red hide">27</div>
-								<div class="date hide">28</div>
-								<div class="date hide">29</div>
-								<div class="date hide">30</div>
-								<div class="date hide">1</div>
-								<div class="date hide">2</div>
-								<div class="date blue">
+								<div class="date red hide">
+									<span class="num">29</span>
+								</div>
+								<div class="date hide">
+									<span class="num">30</span>
+								</div>
+								<div class="date">
+									<span class="num">1</span>
+								</div>
+								<div class="date">
+									<span class="num">2</span>
+								</div>
+								<div class="date">
 									<span class="num">3</span>
+								</div>
+								<div class="date">
+									<span class="num">4</span>
+								</div>
+								<div class="date blue">
+									<span class="num">5</span>
 								</div>
 							</div>
 							<div class="week_date">
 								<div class="date red">
-									<span class="num">4</span>
-								</div>
-								<div class="date enabled">
-									<span class="num">5</span>
-								</div>
-								<div class="date enabled">
 									<span class="num">6</span>
 								</div>
 								<div class="date enabled">
 									<span class="num">7</span>
-									<span class="price"></span>
 								</div>
-								<div class="date">
+								<div class="date enabled">
 									<span class="num">8</span>
 								</div>
-								<div class="date">
+								<div class="date enabled">
 									<span class="num">9</span>
 								</div>
 								<div class="date">
 									<span class="num">10</span>
 								</div>
+								<div class="date">
+									<span class="num">11</span>
+								</div>
+								<div class="date">
+									<span class="num">12</span>
+								</div>
 							</div>
 							<div class="week_date">
 								<div class="date red">
-									<span class="num">11</span>
-								</div>
-								<div class="date disabled">
-									<span class="num">12</span>
-								</div>
-								<div class="date">
 									<span class="num">13</span>
 								</div>
 								<div class="date disabled">
@@ -77,24 +82,24 @@
 								<div class="date">
 									<span class="num">15</span>
 								</div>
-								<div class="date">
+								<div class="date disabled">
 									<span class="num">16</span>
 								</div>
 								<div class="date">
 									<span class="num">17</span>
 								</div>
+								<div class="date">
+									<span class="num">18</span>
+								</div>
+								<div class="date">
+									<span class="num">19</span>
+								</div>
 							</div>
 							<div class="week_date">
 								<div class="date red">
-									<span class="num">18</span>
-								</div>
-								<div class="date confirmed">
-									<span class="num">19</span>
-								</div>
-								<div class="date">
 									<span class="num">20</span>
 								</div>
-								<div class="date">
+								<div class="date confirmed">
 									<span class="num">21</span>
 								</div>
 								<div class="date">
@@ -106,18 +111,18 @@
 								<div class="date">
 									<span class="num">24</span>
 								</div>
+								<div class="date">
+									<span class="num">25</span>
+								</div>
+								<div class="date">
+									<span class="num">26</span>
+								</div>
 							</div>
 							<div class="week_date">
 								<div class="date red">
-									<span class="num">25</span>
-								</div>
-								<div class="date checking">
-									<span class="num">26</span>
-								</div>
-								<div class="date">
 									<span class="num">27</span>
 								</div>
-								<div class="date">
+								<div class="date checking">
 									<span class="num">28</span>
 								</div>
 								<div class="date">
@@ -128,6 +133,12 @@
 								</div>
 								<div class="date">
 									<span class="num">31</span>
+								</div>
+								<div class="date hide">
+									<span class="num">1</span>
+								</div>
+								<div class="date hide">
+									<span class="num">2</span>
 								</div>
 							</div>
 						</div>
@@ -166,7 +177,7 @@
 						<table class="tbl small">
 							<thead>
 								<tr>
-									<th>출발 날짜</th>
+									<th>출항일</th>
 									<th>가격</th>
 									<th>예약 상태</th>
 									<th>예약</th>
@@ -175,7 +186,7 @@
 							<tbody>
 								<tr>
 									<td>12.01</td>
-									<td>1,018,500원</td>
+									<td>63,000원</td>
 									<td>마감</td>
 									<td>
 										<button type="button" class="tbl_btn disabled">마감</button>
@@ -183,7 +194,7 @@
 								</tr>
 								<tr>
 									<td>12.01</td>
-									<td>1,018,500원</td>
+									<td>63,000원</td>
 									<td>예약가능</td>
 									<td>
 										<button type="button" class="tbl_btn">예약</button>
@@ -191,7 +202,7 @@
 								</tr>
 								<tr>
 									<td>12.01</td>
-									<td>1,018,500원</td>
+									<td>63,000원</td>
 									<td>예약가능</td>
 									<td>
 										<button type="button" class="tbl_btn">예약</button>
@@ -199,7 +210,7 @@
 								</tr>
 								<tr>
 									<td>12.01</td>
-									<td>1,018,500원</td>
+									<td>63,000원</td>
 									<td>마감</td>
 									<td>
 										<button type="button" class="tbl_btn disabled">마감</button>
@@ -207,7 +218,7 @@
 								</tr>
 								<tr>
 									<td>12.01</td>
-									<td>1,018,500원</td>
+									<td>63,000원</td>
 									<td>예약가능</td>
 									<td>
 										<button type="button" class="tbl_btn">예약</button>
