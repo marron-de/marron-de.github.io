@@ -222,7 +222,7 @@
 									</colgroup>
 									<thead>
 										<tr class="head">
-											<th colspan="4">[12월] [PKG] 야경불꽃투어 + 여수예술랜드 패키지/th>
+											<th colspan="4">[12월] [PKG] 야경불꽃투어 + 여수예술랜드 패키지</th>
 										</tr>
 										<tr>
 											<th>

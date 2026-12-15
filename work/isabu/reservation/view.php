@@ -501,35 +501,35 @@
 												<input type="radio" name="prd_opt" id="prd_opt1" class="input_radio prd_opt">
 												<label for="prd_opt1" class="label_radio">
 													<span class="time">12:00</span>
-													<span class="num">100매</span>
+													<span class="num"><span class="color">잔여 99매</span> / 100매</span>
 												</label>
 											</div>
 											<div class="radio_box">
 												<input type="radio" name="prd_opt" id="prd_opt2" class="input_radio prd_opt" checked>
 												<label for="prd_opt2" class="label_radio">
 													<span class="time">14:00</span>
-													<span class="num">100매</span>
+													<span class="num"><span class="color">잔여 99매</span> / 100매</span>
 												</label>
 											</div>
 											<div class="radio_box">
 												<input type="radio" name="prd_opt" id="prd_opt3" class="input_radio prd_opt">
 												<label for="prd_opt3" class="label_radio">
 													<span class="time">16:00</span>
-													<span class="num">100매</span>
+													<span class="num"><span class="color">잔여 99매</span> / 100매</span>
 												</label>
 											</div>
 											<div class="radio_box">
 												<input type="radio" name="prd_opt" id="prd_opt4" class="input_radio prd_opt">
 												<label for="prd_opt4" class="label_radio">
 													<span class="time">18:00</span>
-													<span class="num">100매</span>
+													<span class="num"><span class="color">잔여 99매</span> / 100매</span>
 												</label>
 											</div>
 											<div class="radio_box">
 												<input type="radio" name="prd_opt" id="prd_opt5" class="input_radio prd_opt">
 												<label for="prd_opt5" class="label_radio">
 													<span class="time">20:00</span>
-													<span class="num">100매</span>
+													<span class="num"><span class="color">잔여 99매</span> / 100매</span>
 												</label>
 											</div>
 										</div>

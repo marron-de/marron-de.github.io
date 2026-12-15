@@ -75,12 +75,19 @@
 						<p class="s_txt1">ACCOUNT INFORMATION</p>
 						<p class="s_txt2">회원 정보</p>
 					</div>
+					<div class="breadcrumb mb">
+						<a href="" class="button typeA">회원정보</a>
+						<a href="" class="button typeB">예약조회</a>
+						<a href="" class="button typeB">찜한상품</a>
+						<a href="" class="button typeB">승선신고서</a>
+					</div>
 					<div class="my_form ver2">
+						<p class="s_subtit">회원 정보 수정</p>
 						<div class="infobox">
 							<div class="infoitem">
 								<div class="titbox">
 									<p class="title">기본 정보</p>
-									<a href="<?php echo $path ?>mypage/profile_delete.php" class="link">회원 탈퇴하기</a>
+									<!-- <a href="<?php echo $path ?>mypage/profile_delete.php" class="link">회원 탈퇴하기</a> -->
 								</div>
 								<div class="listbox">
 									<div class="item align_center">
@@ -92,6 +99,14 @@
 										<div class="desc">test</div>
 									</div>
 									<div class="item align_center">
+										<div class="tit">이메일</div>
+										<div class="desc">test@testmail.com</div>
+									</div>
+									<div class="item align_center">
+										<div class="tit">휴대폰</div>
+										<div class="desc">010-1234-5678</div>
+									</div>
+									<!-- <div class="item align_center">
 										<div class="tit">휴대폰</div>
 										<div class="desc">
 											<div class="input_box">
@@ -117,13 +132,25 @@
 												</div>
 											</div>
 										</div>
-									</div>
+									</div> -->
 								</div>
 							</div>
 							<div class="infoitem">
 								<p class="title">추가 정보</p>
 								<div class="listbox">
-									<div class="item full align_center">
+									<div class="item align_center">
+										<div class="tit">성별</div>
+										<div class="desc">여성</div>
+									</div>
+									<div class="item align_center">
+										<div class="tit">국적</div>
+										<div class="desc">대한민국</div>
+									</div>
+									<div class="item align_center">
+										<div class="tit">언어</div>
+										<div class="desc">한국어</div>
+									</div>
+									<!-- <div class="item full align_center">
 										<div class="tit">성별</div>
 										<div class="desc">
 											<div class="radio_wrap">
@@ -155,9 +182,9 @@
 												</div>
 											</div>
 										</div>
-									</div>
+									</div> -->
 								</div>
-								<div class="check_wrap terms_check">
+								<!-- <div class="check_wrap terms_check">
 									<div class="check_box">
 										<input type="checkbox" name="terms" id="terms4" class="input_check">
 										<label for="terms4" class="label_check">
@@ -170,12 +197,12 @@
 											(선택) 이메일 수신 동의
 										</label>
 									</div>
-								</div>
+								</div> -->
 							</div>
 						</div>
 						<div class="button_box center">
-							<!-- <button type="button" class="button typeB medium">취소</ㅠ> -->
-							<button type="button" class="button typeA medium">확인</button>
+							<button type="button" class="button typeA medium">수정</button>
+							<button type="button" class="button typeB medium">탈퇴</button>
 						</div>
 					</div>
 				</div>

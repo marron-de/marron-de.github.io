@@ -58,8 +58,15 @@
 											<span class="tit">Your Journey Begins Here</span>
 										</div>
 										<div class="ms1_controls">
-											<div class="swiper-button-prev prev_btn"></div>      
-											<div class="swiper-button-next next_btn"></div>
+											<div class="swiper-button-prev prev_btn btn">
+												<i data-lucide="arrow-left" class="icon"></i>
+												<span class="txt">prev</span>
+											</div>      
+											<div class="bar"></div>
+											<div class="swiper-button-next next_btn btn">
+												<span class="txt">next</span>
+												<i data-lucide="arrow-right" class="icon"></i>
+											</div>
 										</div>
 									</div>
 								</div>
@@ -91,8 +98,15 @@
 											<span class="tit">A Voyage of Romance</span>
 										</div>
 										<div class="ms1_controls">
-											<div class="swiper-button-prev prev_btn"></div>      
-											<div class="swiper-button-next next_btn"></div>
+											<div class="swiper-button-prev prev_btn btn">
+												<i data-lucide="arrow-left" class="icon"></i>
+												<span class="txt">prev</span>
+											</div>      
+											<div class="bar"></div>
+											<div class="swiper-button-next next_btn btn">
+												<span class="txt">next</span>
+												<i data-lucide="arrow-right" class="icon"></i>
+											</div>
 										</div>
 									</div>
 								</div>
@@ -124,8 +138,15 @@
 											<span class="tit">Light Up the Night</span>
 										</div>
 										<div class="ms1_controls">
-											<div class="swiper-button-prev prev_btn"></div>      
-											<div class="swiper-button-next next_btn"></div>
+											<div class="swiper-button-prev prev_btn btn">
+												<i data-lucide="arrow-left" class="icon"></i>
+												<span class="txt">prev</span>
+											</div>      
+											<div class="bar"></div>
+											<div class="swiper-button-next next_btn btn">
+												<span class="txt">next</span>
+												<i data-lucide="arrow-right" class="icon"></i>
+											</div>
 										</div>
 									</div>
 								</div>
