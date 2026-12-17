@@ -31,6 +31,8 @@
 				<div class="banner">
 					<p class="sub">Book Now</p>
 					<p class="tit">예약하기</p>
+				</div>
+				<div class="breadcrumb_box inner2">
 					<div class="breadcrumb">
 						<a href="<?php echo $path ?>index.php" class="home"></a>
 						<span class="bar"></span>
@@ -230,8 +232,8 @@
 								<div class="re_titbox">
 									<p class="re_tit">
 										<span class="tit">
-										탑승객 정보 </span>
-										<span class="point">탑승객 전원의 정보를 정확하게 입력해 주세요</span>
+										대표자 정보 </span>
+										<span class="point">대표자 정보를 정확하게 입력해 주세요</span>
 									</p>
 									<div class="check_box">
 										<input type="checkbox" name="infoSame" id="infoSame" class="input_check">
@@ -260,71 +262,6 @@
 												</tr>
 											</thead>
 											<tbody>
-												<tr>
-													<td data-th="성명">
-														<div class="input_box">
-															<input type="text" class="input_text" placeholder="성명">
-														</div>
-													</td>
-													<td data-th="생년월일">
-														<div class="input_box">
-															<input type="text" class="input_text" placeholder="YYYY-MM-DD">
-														</div>
-													</td>
-													<td data-th="성별">
-														<div class="select_box">
-															<select class="select full">
-																<option value="">선택</option>
-																<option value="여성">여성</option>
-																<option value="남성">남성</option>
-															</select>
-														</div>
-													</td>
-													<td data-th="전화번호">
-														<div class="input_box">
-															<input type="text" class="input_text" placeholder="000-0000-0000">
-														</div>
-													</td>
-													<td data-th="거주국가">
-														<div class="select_box">
-															<select class="select full">
-																<option value="">선택</option>
-																<option value="대한민국">대한민국</option>
-																<option value="중국">중국</option>
-																<option value="일본">일본</option>
-																<option value="대만">대만</option>
-																<option value="홍콩">홍콩</option>
-																<option value="미국">미국</option>
-																<option value="기타">기타</option>
-															</select>
-														</div>
-													</td>
-													<td data-th="거주 지역">
-														<div class="select_box">
-															<select class="select full">
-																<option value="">선택</option>
-																<option value="서울">서울</option>
-																<option value="부산">부산</option>
-																<option value="대구">대구</option>
-																<option value="인천">인천</option>
-																<option value="광주">광주</option>
-																<option value="대전">대전</option>
-																<option value="울산">울산</option>
-																<option value="세종">세종</option>
-																<option value="경기">경기</option>
-																<option value="강원">강원</option>
-																<option value="충북">충북</option>
-																<option value="충남">충남</option>
-																<option value="전북">전북</option>
-																<option value="전남">전남</option>
-																<option value="경북">경북</option>
-																<option value="경남">경남</option>
-																<option value="제주">제주</option>
-																<option value="해외">해외</option>
-															</select>
-														</div>
-													</td>
-												</tr>
 												<tr>
 													<td data-th="성명">
 														<div class="input_box">

@@ -31,6 +31,8 @@
 				<div class="banner">
 					<p class="sub">Community</p>
 					<p class="tit">커뮤니티</p>
+				</div>
+				<div class="breadcrumb_box inner2">
 					<div class="breadcrumb">
 						<a href="<?php echo $path ?>index.php" class="home"></a>
 						<span class="bar"></span>
@@ -261,8 +263,42 @@
 									</div>
 								</div>
 							</div>
-							<div class="btnbox">
-								<button type="button" class="button typeA">제출하기</button>
+
+							<!-- Kcaptcha -->
+							<div class="captcha_box">
+								<!-- pc -->
+								<div class="pc">
+									<fieldset id="captcha" class="kcaptcha">
+										<legend><label for="captcha_key">자동등록방지</label></legend>
+										<img src="<?php echo $path ?>img/kcaptcha_img.png" alt="" class="captcha_img">
+										<input type="text" name="captcha_key" id="captcha_key" required="" class="captcha_key captcha_box required" size="6" maxlength="6" placeholder="숫자 6자리">
+										<button type="button" id="captcha_mp3" class="captcha_mp3"><span></span>숫자음성듣기</button>
+										<button type="button" id="captcha_reload" class="captcha_reload"><span></span>새로고침</button>
+										<span id="captcha_info" class="captcha_info">자동등록방지 숫자를 순서대로 입력하세요.</span>
+									</fieldset>
+								</div>
+								<!-- mobile -->
+								<div class="tablet">
+									<fieldset id="captcha" class="kcaptcha m_captcha">
+										<legend><label for="captcha_key">자동등록방지</label></legend>
+										<audio id="captcha_audio" class="captcha_audio" controls="" src="https://marronde.com/project/data/cache/kcaptcha-b2406b22399ab187020d5f6a732c1f5f_1797521122.mp3?t=1797521122343"></audio>
+										<img src="<?php echo $path ?>img/kcaptcha_img.png" alt="" class="captcha_img">
+										<input type="text" name="captcha_key" id="captcha_key" required="" class="captcha_key captcha_box required" size="6" maxlength="6" placeholder="숫자 6자리">
+										<button type="button" id="captcha_reload" class="captcha_reload"><span></span>새로고침</button>
+										<span id="captcha_info" class="captcha_info">자동등록방지 숫자를 순서대로 입력하세요.</span>
+									</fieldset>
+								</div>
+								<div class="btnbox">
+									<button type="button" class="button typeA">제출하기</button>
+								</div>
+							</div>
+
+							<!-- reCAPTCHA -->	
+							<div class="captcha_box">
+								<img src="<?php echo $path ?>img/reCAPTCHA_img.png" alt="" class="reCAPTCHA_img">
+								<div class="btnbox">
+									<button type="button" class="button typeA">제출하기</button>
+								</div>
 							</div>
 						</div>
 					</div>
@@ -281,6 +317,9 @@
 
     <!-- JS -->
     <script src="<?php echo $path ?>js/common.js"></script>
+	<script>	
+		$(".header .h_nav > li").eq(4).addClass("active")
+	</script>
 
 
 </body>

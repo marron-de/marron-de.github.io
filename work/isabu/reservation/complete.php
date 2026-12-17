@@ -31,6 +31,8 @@
 				<div class="banner">
 					<p class="sub">Book Now</p>
 					<p class="tit">예약하기</p>
+				</div>
+				<div class="breadcrumb_box inner2">
 					<div class="breadcrumb">
 						<a href="<?php echo $path ?>index.php" class="home"></a>
 						<span class="bar"></span>

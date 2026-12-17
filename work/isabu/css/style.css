@@ -24,6 +24,17 @@
 .m_controls .bntbox .prev_btn {background-image: url(../img/m_prev.png);}
 .m_controls .bntbox .next_btn {background-image: url(../img/m_next.png);}
 
+@media screen and (min-width: 1081px) {
+
+	/* .fullver  #fullpage > .section:not(.first):not(.last):not(.noscale) {will-change: transform; transform: scale(0.8); opacity: 0; transition: all 0.5s ease;}
+	.fullver  #fullpage > .section.active:not(.first):not(.last)  {opacity: 1; transform: scale(1);} */
+
+	.fullver .main_section {padding: 0;}
+	.fullver .main_section .inner {padding-top: 5rem;}
+	.fullver .main_section:not(.active) [data-aos] {transition-duration: 0s;}
+
+}
+
 .ms1 { padding: 3.75rem 0 5rem;}
 .ms1 .ms1_swiper {overflow: visible;}
 .ms1 .ms1_swiper .item { display: flex; align-items: center; gap: 2.5rem;}
@@ -138,13 +149,12 @@
 .ms6 .contbox .rightbox .item.active .bar {background: var(--brand-primary);}
 .ms6 .contbox .rightbox .item.active .numbox {color: var(--brand-primary)}
 
-.ms7 {padding-bottom: 0;}
-.ms7 .m_titwrap {margin-bottom: 0;}
-.ms7 .ms7_swiper {width: 100%; height: 35rem;}
+.ms7 .m_titwrap {margin-bottom: 1.5rem;}
+.ms7 .ms7_swiper {width: 100%; height: 35rem; overflow: visible;}
 .ms7 .ms7_swiper .swiper-wrapper {align-items: flex-end;}
-.ms7 .ms7_swiper .item { width: 28.75%; height: 25rem;   display: flex;  align-items: center; justify-content: center;  overflow: hidden; transition: var(--transition);}
-.ms7 .ms7_swiper .item.swiper-slide-next { width: 42.5%;  height: 35rem; padding: 0 1.5rem;}
-.ms7 .ms7_swiper .item .img {width: 100%; height: 100%; object-fit: cover; border-radius: 2.5rem 2.5rem 0 0;}
+.ms7 .ms7_swiper .item { width: 28.75%; height: 25rem;   display: flex;  align-items: center; justify-content: center;  overflow: hidden; padding: 0 0.75rem; transition: var(--transition);}
+.ms7 .ms7_swiper .item.swiper-slide-next { width: 42.5%;  height: 35rem;}
+.ms7 .ms7_swiper .item .img {width: 100%; height: 100%; object-fit: cover; border-radius: 2.5rem;}
 
 .ms8 {background: url(../img/ms8_bg.jpg) no-repeat center/cover;}
 .ms8 .m_txt2 {color: var(--basic-white);}
@@ -179,7 +189,7 @@ color: var(--basic-black); margin-bottom: 1rem;}
 .sub_section {position: relative; width: 100%;}
 .sub_section.ver2 { margin-top: 6.25rem;}
 .sub_section:last-child {margin-bottom: 10rem;}
-.sub_topbanner {padding: 2.5rem 2.5rem 7.5rem; display: flex; align-items: center; justify-content: center;}
+.sub_topbanner { padding: 2.5rem 2.5rem 6.25rem;  display: flex;  flex-direction: column; align-items: center;  gap: 1.5rem;}
 .sub_topbanner .banner {  position: relative;  width: 100%; max-width: 1600px;  height: 18.75rem;   background: no-repeat center / cover;  border-radius: 1.5rem; display: flex;   flex-direction: column;  align-items: center;  justify-content: center;  gap: 1.25rem;}
 .sub_topbanner .banner .sub {  font: var(--18_headline_sb);  color: var(--basic-white);}
 .sub_topbanner .banner .tit { font: var(--56_display_sb);  letter-spacing: -0.03em;  color: var(--basic-white);}
@@ -377,13 +387,13 @@ text-align: center;color: var(--basic-darkgray);}
 .cs_sec .cs_list .tbl_cont .tbl_bottom .btnbox .button {  height: 2.5rem;  padding: 0 1.25rem; font: var(--16_body_normal_r); border-radius: 0.5rem;}
 
 .cs_sec .cs_list .gall_box { display: flex; flex-wrap: wrap; gap: 1.5rem 1.25rem;}
-.cs_sec .cs_list .gall_box > .item{width: calc((100% - 1.25rem*3)/4);}
-.cs_sec .cs_list .gall_box > .item .link{display: flex; flex-direction: column; gap: 1rem; width: 100%;}
-.cs_sec .cs_list .gall_box > .item .imgbox{position: relative; width: 100%; aspect-ratio: 1 / 0.90789; overflow: hidden; border-radius: 0.75rem; display: flex;}
+.cs_sec .cs_list .gall_box > .item{width: calc((100% - 1.25rem*3)/4); display: flex; flex-direction: column; gap: 1rem;}
+.cs_sec .cs_list .gall_box > .item .imgbox{position: relative; width: 100%; aspect-ratio: 1 / 0.90789; overflow: hidden; border-radius: 0.75rem; display: flex; cursor: pointer;}
 .cs_sec .cs_list .gall_box > .item .imgbox .img{width: 100%; height: 100%; object-fit: cover; transition: var(--transition);}
 .cs_sec .cs_list .gall_box > .item:hover .imgbox .img {transform: scale(1.1);}
 .cs_sec .cs_list .gall_box > .item .txtbox{display: flex; flex-direction: column; gap: 0.25rem;}
-.cs_sec .cs_list .gall_box > .item .txtbox .tit{font: var(--16_body_normal_sb); letter-spacing: 0.01em;color: var(--basic-darkgray); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;}
+.cs_sec .cs_list .gall_box > .item .txtbox .tit{font: var(--16_body_normal_sb); letter-spacing: 0.01em;color: var(--basic-darkgray); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: var(--transition);}
+.cs_sec .cs_list .gall_box > .item .txtbox:hover .tit {text-decoration: underline;}
 .cs_sec .cs_list .gall_box > .item .txtbox .desc{font: var(--15_body_normal_r);letter-spacing: 0.01em; color: var(--basic-middlegray);}
 .cs_sec .cs_list .gall_box.ver2 > .item {width: calc((100% - 1.25rem)/2);}
 .cs_sec .cs_list .gall_box.ver2 > .item .imgbox { height: unset; aspect-ratio: 1/0.32184;}
@@ -435,14 +445,45 @@ text-align: center;color: var(--basic-darkgray);}
 
 
 /* 게시판 글 상세*/
-.cs_sec .cs_view .titbox { display: flex;  flex-direction: column;  gap: 0.625rem;   margin-bottom: 1.5rem;}
-.cs_sec .cs_view .titbox .tit { font: var(--20_heading_sb); letter-spacing: -0.01em;  color: var(--basic-black);}
-.cs_sec .cs_view .titbox .info{font: var(--16_body_normal_r); letter-spacing: 0.01em;
+.cs_sec .cs_view .titlebox { display: flex;  align-items: flex-end; gap: 1rem;  margin-bottom: 1.5rem;}
+.cs_sec .cs_view .titlebox .leftbox { flex: 1; display: flex;  flex-direction: column;  gap: 0.625rem; }
+.cs_sec .cs_view .titlebox .leftbox .tit { font: var(--20_heading_sb); letter-spacing: -0.01em;  color: var(--basic-black);}
+.cs_sec .cs_view .titlebox .leftbox .info{font: var(--16_body_normal_r); letter-spacing: 0.01em;
 color: var(--basic-darkgray); display: flex; align-items: center; gap: 0.625rem;}
-.cs_sec .cs_view .titbox .info .badge { font: var(--16_body_normal_m);  border-radius: 10rem; padding: 0.25rem 0.625rem; margin-right: 0.25rem;}
-.cs_sec .cs_view .titbox .info .bar{width: 1px; height: 0.875rem; background: var(--basic-border);}
-.cs_sec .cs_view .contbox {font: var(--16_body_normal_r); letter-spacing: 0.01em; color: var(--basic-darkgray); min-height: 37.5rem;padding: 1.875rem 0; border-bottom: 1px solid var(--basic-border); border-top : 1px solid var(--basic-border);}
+.cs_sec .cs_view .titlebox .leftbox .info .badge { font: var(--16_body_normal_m);  border-radius: 10rem; padding: 0.25rem 0.625rem; margin-right: 0.25rem;}
+.cs_sec .cs_view .titlebox .leftbox .info .bar{width: 1px; height: 0.875rem; background: var(--basic-border);}
+.cs_sec .cs_view .titlebox .rightbox {display: flex; align-items: center; gap: 1rem;}
+.cs_sec .cs_view .titlebox .rightbox .btn {width: 1.5rem; color: var(--basic-darkgray);}
+.cs_sec .cs_view .titlebox .rightbox .btn.on {color: var(--brand-primary);}
+.cs_sec .cs_view .contbox {font: var(--16_body_normal_r); letter-spacing: 0.01em; color: var(--basic-darkgray); min-height: 37.5rem;padding: 2.5rem 0; border-bottom: 1px solid var(--basic-border); border-top : 1px solid var(--basic-border);}
 .cs_sec .cs_view .button_box { margin-top: 3.75rem; justify-content: center;}
+.cs_sec .cs_view .cmtbox { display: flex;  flex-direction: column;  gap: 0.75rem; padding: 3.125rem 0;}
+.cs_sec .cs_view .cmtbox .titbox .tit {font:var(--18_headline_sb);color: var(--basic-black);}
+.cs_sec .cs_view .cmtbox .titbox .tit .num {color: var(--brand-primary);}
+.cs_sec .cs_view .cmtbox .listbox {border-top: 1px solid var(--basic-black);
+ display: flex; flex-direction: column;}
+.cs_sec .cs_view .cmtbox .listbox .item {padding: 1.25rem 1rem; display: flex; align-items: flex-start; gap: 1rem;border-bottom: 1px solid var(--basic-pale);}
+.cs_sec .cs_view .cmtbox .listbox .item .thumbox {width: 3.125rem; aspect-ratio: 1/1; overflow: hidden; border-radius: 50%; display: flex; align-items: center; justify-content: center;}
+.cs_sec .cs_view .cmtbox .listbox .item .txtbox {flex: 1; display: flex; flex-direction: column;gap: 0.5rem; font:var(--14_label_normal_r);letter-spacing: 0.01em;color: var(--basic-darkgray);}
+.cs_sec .cs_view .cmtbox .listbox .item .txtbox .info { display: flex; align-items: center; gap: 0.625rem;} 
+.cs_sec .cs_view .cmtbox .listbox .item .txtbox .info .bar {width: 1px; height: 0.75rem; background: var(--basic-border);}
+.cs_sec .cs_view .cmtbox .listbox .item .btnbox {display: flex; align-items: center; gap: 0.625rem;}
+.cs_sec .cs_view .cmtbox .listbox .item .btnbox .btn { font: var(--12_caption_m);  letter-spacing: 0.03em;  color: var(--basic-darkgray); border-color :var(--basic-border);  border-radius: 0.375rem;  padding: 0.25rem 0.5rem; width: auto;  height: auto;}
+.cs_sec .cs_view .cmtbox .writebox { padding: 0.25rem 0 0; border: none;  border-radius: 0;  gap: 0.625rem;  flex-direction: column;  flex-wrap: nowrap;}
+.cs_sec .cs_view .cmtbox .writebox .form_item.bottom {  display: flex;  align-items: center;   justify-content: space-between; gap: 1rem;}
+.cs_sec .cs_view .cmtbox .writebox .input_flex { gap: 0.625rem;}
+.cs_sec .cs_view .cmtbox .writebox .input_flex textarea.input_text {flex: unset; height: 7.5rem;}
+.cs_sec .cs_view .cmtbox .writebox .cmt_btn { width: 7.5rem;  height: 2.75rem;   padding: 0;  font: var(--16_body_normal_m);}
+.cs_sec .cs_view .bottombox {padding-top: 3.75rem; display: flex; align-items: center; gap: 1rem;}
+.cs_sec .cs_view .bottombox .leftbox,
+.cs_sec .cs_view .bottombox .rightbox {flex: 1; display: flex; gap: 0.625rem;}
+.cs_sec .cs_view .bottombox .rightbox { justify-content: flex-end;text-align: right;}
+.cs_sec .cs_view .bottombox .paging_btn {width: 15rem; display: flex; flex-direction: column; align-items: flex-start; gap: 0.625rem;}
+.cs_sec .cs_view .bottombox .rightbox .paging_btn {align-items: flex-end;}
+.cs_sec .cs_view .bottombox .paging_btn .btn {display: flex; align-items: center; gap: 0.25rem; font:var(--20_heading_sb);line-height: 100%;letter-spacing: -0.01em;color: var(--basic-darkgray); transition: var(--transition);}
+.cs_sec .cs_view .bottombox .paging_btn:hover .btn {color:var(--brand-primary)}
+.cs_sec .cs_view .bottombox .paging_btn .btn .icon {width: 1.25rem;}
+.cs_sec .cs_view .bottombox .paging_btn .title {width: 100%; font:var(--16_body_normal_r);letter-spacing: 0.01em;color: var(--basic-middlegray); white-space: nowrap;overflow: hidden;text-overflow: ellipsis;}
 
 
 /* 게시판 글 작성*/
@@ -465,7 +506,7 @@ color: var(--basic-darkgray); display: flex; align-items: center; gap: 0.625rem;
 
 /* 07 예약하기 */
 .reservation_wrap .sub_topbanner {padding-bottom: 2.5rem;}
-.reservation_wrap.ver2 .sub_topbanner {padding-bottom: 5rem;}
+.reservation_wrap.ver2 .sub_topbanner {padding-bottom: 3.125rem;}
 .reservation_wrap.ver3 .sub_topbanner {padding-bottom: 5rem;}
 .reservation_wrap .sub_topbanner .banner {background-image: url(../img/res_topbanner.jpg);}
 
@@ -485,6 +526,7 @@ padding-top: 1.5rem;  display: flex; align-items: center; gap: 0.75rem;}
 .pr_sec.list .pr_filter .ft_bottom .button {flex: 1; height: 3rem; padding: 0; font: var(--16_body_normal_sb);}
 .pr_sec.list .pr_filter .ft_bottom .button.icon_ver {flex: unset; width: 3rem;}
 .pr_sec.list .cont_area { width: calc(100% - 20rem - 2.5rem);  display: flex;  flex-direction: column;  gap: 0.625rem;}
+.pr_sec.list .cont_area .breadcrumb {margin-bottom: 1rem;}
 
 .pr_list_filter { border: 1px solid var(--basic-border);  border-radius: 0.75rem;  background: var(--basic-white); padding: 1rem; display: flex; gap: 1rem; margin-bottom: 1rem;}
 .pr_list_filter .ft_item {flex: 1;  padding: 0.75rem 1.25rem;  border-radius: 0.625rem;  background: var(--basic-bg2); cursor: pointer;}
@@ -1060,20 +1102,20 @@ color: var(--basic-lightgray);}
 
 
 /* 09 마이페이지 */
-.mypage_wrap .sub_topbanner {padding-bottom: 2.5rem;}
+/* .mypage_wrap .sub_topbanner {padding-bottom: 2.5rem;} */
 .mypage_wrap .sub_topbanner .banner {background-image: url(../img/my_topbanner.jpg);}
-.my_sec:last-child {margin: 0;}
-.my_sec .mob_inner {background: var(--basic-white); padding:1.25rem 1.25rem 7.5rem;}
-.my_sec .mob_inner .sub_titbox { gap: 0.625rem; margin-bottom: 2.5rem;}
-.my_sec .mob_inner .sub_titbox .s_txt2 { font: var(--32_title_b); letter-spacing: -0.03em;}
+/* .my_sec:last-child {margin: 0;} */
+/* .my_sec .mob_inner {background: var(--basic-white); padding:1.25rem 1.25rem 7.5rem;} */
 
-.my_sec .my_form .infobox {display: flex; flex-direction: column; gap: 1.5rem;}
+.my_sec .my_form .infobox .s_subtit {margin-bottom: 1.5rem;}
+.my_sec .my_form .infobox {display: flex; flex-direction: column; gap: 2.5rem;}
 .my_sec .my_form .infoitem {display: flex; flex-direction: column; gap: 1rem;}
 .my_sec .my_form .infoitem .titbox { display: flex;  align-items: flex-end;  justify-content: space-between;}
 .my_sec .my_form .infoitem .title {font: var(--18_headline_sb); color: var(--basic-darkgray);}
 .my_sec .my_form .infoitem .titbox .link {font:var(--13_label_r);letter-spacing: 0.02em;color: var(--basic-middlegray);}
 .my_sec .my_form .infoitem .listbox { display: flex; flex-wrap: wrap; border: 1px solid var(--basic-border); border-radius: 0.75rem; padding: 0.625rem 0; background: var(--basic-white); } 
-.my_sec .my_form .infoitem .listbox .item {width: 50%; border-bottom: 1px solid var(--basic-pale); padding: 0.875rem 1.25rem; font:var(--14_label_normal_r);letter-spacing: 0.01em;color: var(--basic-darkgray); display: flex; align-items: flex-start; gap: 0.625rem;}
+.my_sec .my_form .infoitem .listbox .item {width: 50%; border-bottom: 1px solid var(--basic-pale); padding: 0.875rem 1.25rem; font:var(--16_body_normal_r);letter-spacing: 0.01em;color: var(--basic-darkgray); display: flex; align-items: flex-start; gap: 0.625rem;}
+.my_sec .my_form .infoitem .listbox .item.last {border-bottom: 0;}
 .my_sec .my_form .infoitem .listbox .item:last-child {border-bottom: 0;}
 .my_sec .my_form .infoitem .listbox .item.full {width: 100%;}
 .my_sec .my_form .infoitem .listbox .item.align_center {align-items: center;}
@@ -1090,15 +1132,17 @@ color: var(--basic-lightgray);}
 .my_sec .my_form .terms_check { gap: 0.625rem 1.875rem;}
 .my_sec .my_form .terms_check .check_box .label_check { font:var(--14_label_normal_m); color: var(--basic-middlegray);}
 
-.my_sec .my_withdraw .withdraw_box {border-bottom: 1px solid var(--basic-border);
-border-top: 1px solid var(--basic-border); padding: 2.5rem 2.5rem 3.125rem;background: var(--basic-white); display: flex; flex-direction: column; gap: 1.5rem;}
-.my_sec .my_withdraw .withdraw_box .sub_titbox {gap: 0.75rem; align-items: unset; text-align: unset; margin-bottom: 0;}
-.my_sec .my_withdraw .withdraw_box .sub_titbox .s_tit {font: var(--24_title_sb);}
-.my_sec .my_withdraw .withdraw_box .sub_titbox .s_desc {  font: var(--16_body_normal_r); letter-spacing: 0.01em; color: var(--basic-darkgray);}
+.my_sec .my_withdraw {border-bottom: 1px solid var(--basic-border);  border-top: 1px solid var(--basic-border); padding: 3.75rem 0 5rem; }
+.my_sec .my_withdraw .withdraw_box { display: flex; flex-direction: column; gap: 2.5rem; max-width: 600px; margin: 0 auto;}
+.my_sec .my_withdraw .withdraw_box .sub_titbox {gap: 1.5rem; margin-bottom: 0;}
+/* .my_sec .my_withdraw .withdraw_box .sub_titbox .s_tit {font: var(--24_title_sb);} */
 .my_sec .my_withdraw .withdraw_box .form_box {flex-wrap: nowrap; flex-direction: column; gap: 1rem;}
 .my_sec .my_withdraw .withdraw_box .form_box .input_box {flex-direction: row; align-items: center;}
-.my_sec .my_withdraw .withdraw_box .form_box .input_box .label_text {width: 5rem; font:var(--14_label_normal_sb)}
-.my_sec .my_withdraw .withdraw_box .form_box .input_box .input_text {font:var(--14_label_normal_r); flex: 1;}
+.my_sec .my_withdraw .withdraw_box .form_box .input_box .label_text {width: 6.25rem;}
+.my_sec .my_withdraw .withdraw_box .form_box .input_box .input_text { flex: 1; height: 3.125rem;}
+.my_sec .my_withdraw .withdraw_box .form_box .input_box textarea.input_text {height: 10rem;} 
+.my_sec .my_withdraw .withdraw_box .form_box .input_box.align_start {align-items:flex-start;}
+.my_sec .my_withdraw .withdraw_box .form_box .input_box.align_start .label_text {margin-top: 0.625rem;}
 
 .my_sec .my_reserve .contbox { display: flex; flex-direction: column;  gap: 1.875rem;}
 .my_sec .my_reserve .contbox .item {border: 1px solid var(--basic-border);border-radius: 0.75rem;padding: 1.25rem; background: var(--basic-white); display: flex; flex-direction: column; gap: 0.75rem;}
@@ -1112,12 +1156,12 @@ border-top: 1px solid var(--basic-border); padding: 2.5rem 2.5rem 3.125rem;backg
 .my_sec .my_reserve .contbox .item .topbox .leftbox .state .badge.type_complete2{background: rgba(76, 136, 251, 0.1); color: var(--state-info); border-color: var(--state-info);}
 .my_sec .my_reserve .contbox .item .topbox .rightbox {width: 50%; display: flex; align-items: center; justify-content: flex-end; gap: 0.625rem;}
 .my_sec .my_reserve .contbox .item .topbox .rightbox .date {font:var(--14_label_normal_m);letter-spacing: 0.01em;color: var(--basic-darkgray);}
-.my_sec .my_reserve .contbox .item .prdbox {display: flex; align-items: center;}
-.my_sec .my_reserve .contbox .item .prdbox .imgbox {width: 16.688rem; aspect-ratio: 1/0.6666; border-radius: 0.75rem; overflow: hidden;}
+.my_sec .my_reserve .contbox .item .prdbox {display: flex; align-items: center; gap: 1.5rem;}
+.my_sec .my_reserve .contbox .item .prdbox .imgbox {width: 25%; max-width: 20rem;  aspect-ratio: 1 / 0.6666; border-radius: 0.75rem; overflow: hidden;}
 .my_sec .my_reserve .contbox .item .prdbox .imgbox .link {display: flex; align-items: center; justify-content: center; width: 100%; height: 100%;}
 .my_sec .my_reserve .contbox .item .prdbox .imgbox .img {width: 100%; height: 100%; object-fit: cover; transition: var(--transition);}
 .my_sec .my_reserve .contbox .item .prdbox .imgbox:hover .img {transform: scale(1.1);}
-.my_sec .my_reserve .contbox .item .prdbox .txtbox {flex: 1; display: flex; flex-direction: column; gap: 0.75rem; padding: 0.875rem 1rem;}
+.my_sec .my_reserve .contbox .item .prdbox .txtbox { width: calc(75% - 1.5rem); flex: 1; display: flex; flex-direction: column; gap: 1.125rem; padding: 0;}
 .my_sec .my_reserve .contbox .item .prdbox .txtbox .title {font:var(--18_headline_sb); color: var(--basic-black);}
 .my_sec .my_reserve .contbox .item .prdbox .txtbox .descbox {display: flex; flex-direction: column; gap: 0.5rem;}
 .my_sec .my_reserve .contbox .item .prdbox .txtbox .descitem {font:var(--14_label_normal_r);letter-spacing: 0.01em;color: var(--basic-darkgray); display: flex; align-items: center; justify-content: space-between;}

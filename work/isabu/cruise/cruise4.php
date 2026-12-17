@@ -31,6 +31,8 @@
 				<div class="banner">
 					<p class="sub">The Cruises</p>
 					<p class="tit">상품안내</p>
+				</div>
+				<div class="breadcrumb_box inner2">
 					<div class="breadcrumb">
 						<a href="<?php echo $path ?>index.php" class="home"></a>
 						<span class="bar"></span>
@@ -70,7 +72,7 @@
 				</div>
 			</div>
 
-			<div class="cre_tabwrap inner2">
+			<!-- <div class="cre_tabwrap inner2">
 				<div class="swiper tab_swiper" data-index="3" data-gappc="24" data-gapmob="16">
 					<div class="swiper-wrapper">
 						<div class="swiper-slide">
@@ -87,7 +89,7 @@
 						</div>
 					</div>
 				</div>
-			</div>
+			</div> -->
 			
 			<section class="sub_section cru_sec cru_sec1">
 				<div class="inner2">
@@ -625,6 +627,9 @@
 
     <!-- JS -->
     <script src="<?php echo $path ?>js/common.js"></script>
+	<script>	
+		$(".header .h_nav > li").eq(1).addClass("active")
+	</script>
 
 
 </body>

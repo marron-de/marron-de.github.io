@@ -31,6 +31,8 @@
 				<div class="banner">
 					<p class="sub">My Account</p>
 					<p class="tit">마이페이지</p>
+				</div>
+				<div class="breadcrumb_box inner2">
 					<div class="breadcrumb">
 						<a href="<?php echo $path ?>index.php" class="home"></a>
 						<span class="bar"></span>
@@ -66,7 +68,7 @@
 							</div>
 						</div>
 					</div>
-				</div>
+				</div>	
 			</div>
 
 			<section class="sub_section my_sec">
@@ -101,11 +103,15 @@
 									<label class="label_text">비밀번호</label>
 									<input type="password" class="input_text" placeholder="비밀번호를 입력해 주세요">
 								</div>
+								<div class="input_box align_start">
+									<label class="label_text">회원탈퇴 사유</label>
+									<textarea  class="input_text" placeholder="회원탈퇴 사유를 입력해 주세요" ></textarea>
+								</div>
 							</div>
 						</div>
 						<div class="button_box center">
-							<!-- <button type="button" class="button typeB medium">취소</ㅠ> -->
-							<button type="button" class="button typeA medium">회원 탈퇴</button>
+							<!-- <button type="button" class="button typeB">취소</ㅠ> -->
+							<button type="button" class="button typeA">회원 탈퇴</button>
 						</div>
 					</div>
 				</div>

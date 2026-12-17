@@ -31,6 +31,8 @@
 				<div class="banner">
 					<p class="sub">My Account</p>
 					<p class="tit">마이페이지</p>
+				</div>
+				<div class="breadcrumb_box inner2">
 					<div class="breadcrumb">
 						<a href="<?php echo $path ?>index.php" class="home"></a>
 						<span class="bar"></span>
@@ -75,6 +77,25 @@
 						<p class="s_txt1">MY BOOKINGS</p>
 						<p class="s_txt2">예약조회</p>
 					</div>
+					<div class="swiper tab_swiper breadcrumb_swiper" data-index="0" data-gappc="24" data-gapmob="8">
+						<div class="swiper-wrapper">
+							<div class="swiper-slide active">
+								<a href="" class="button typeB">전체보기</a>
+							</div>
+							<div class="swiper-slide">
+								<a href="" class="button typeB">결제완료</a>
+							</div>
+							<div class="swiper-slide">
+								<a href="" class="button typeB">결제대기</a>
+							</div>
+							<div class="swiper-slide">
+								<a href="" class="button typeB">사용완료</a>
+							</div>
+							<div class="swiper-slide">
+								<a href="" class="button typeB">취소완료</a>
+							</div>
+						</div>
+					</div>
 					<div class="my_reserve">
 						<div class="contbox">
 							<div class="item">
@@ -113,9 +134,15 @@
 												<p class="desc">94,000원</p>
 											</div>
 										</div>
+										<div class="btnbox pc">
+											<a href="<?php echo $path ?>reservation/view.php" class="button typeB">상품상세</a>
+											<a href="<?php echo $path ?>community/contact.php" class="button typeB">문의하기</a>
+											<a href="<?php echo $path ?>reservation/reservation.php" class="button typeA">결제하기</a>
+											<button type="button" class="button typeF" onclick="rv_write_popup()">리뷰작성</button>
+										</div>
 									</div>
 								</div>
-								<div class="btnbox">
+								<div class="btnbox tablet">
 									<a href="<?php echo $path ?>reservation/view.php" class="button typeB">상품상세</a>
 									<a href="<?php echo $path ?>community/contact.php" class="button typeB">문의하기</a>
 									<a href="<?php echo $path ?>reservation/reservation.php" class="button typeA">결제하기</a>
@@ -158,9 +185,15 @@
 												<p class="desc">94,000원</p>
 											</div>
 										</div>
+										<div class="btnbox pc">
+											<a href="<?php echo $path ?>reservation/view.php" class="button typeB">상품상세</a>
+											<a href="<?php echo $path ?>community/contact.php" class="button typeB">문의하기</a>
+											<a href="<?php echo $path ?>reservation/reservation.php" class="button typeA">결제하기</a>
+											<button type="button" class="button typeF" onclick="rv_write_popup()">리뷰작성</button>
+										</div>
 									</div>
 								</div>
-								<div class="btnbox">
+								<div class="btnbox tablet">
 									<a href="<?php echo $path ?>reservation/view.php" class="button typeB">상품상세</a>
 									<a href="<?php echo $path ?>community/contact.php" class="button typeB">문의하기</a>
 									<button type="button" class="button typeB">취소요청</button>
@@ -203,9 +236,15 @@
 												<p class="desc">94,000원</p>
 											</div>
 										</div>
+										<div class="btnbox pc">
+											<a href="<?php echo $path ?>reservation/view.php" class="button typeB">상품상세</a>
+											<a href="<?php echo $path ?>community/contact.php" class="button typeB">문의하기</a>
+											<a href="<?php echo $path ?>reservation/reservation.php" class="button typeA">결제하기</a>
+											<button type="button" class="button typeF" onclick="rv_write_popup()">리뷰작성</button>
+										</div>
 									</div>
 								</div>
-								<div class="btnbox">
+								<div class="btnbox tablet">
 									<a href="<?php echo $path ?>reservation/view.php" class="button typeB">상품상세</a>
 									<a href="<?php echo $path ?>community/contact.php" class="button typeB">문의하기</a>
 									<button type="button" class="button typeB">취소요청</button>
@@ -248,9 +287,15 @@
 												<p class="desc">94,000원</p>
 											</div>
 										</div>
+										<div class="btnbox pc">
+											<a href="<?php echo $path ?>reservation/view.php" class="button typeB">상품상세</a>
+											<a href="<?php echo $path ?>community/contact.php" class="button typeB">문의하기</a>
+											<a href="<?php echo $path ?>reservation/reservation.php" class="button typeA">결제하기</a>
+											<button type="button" class="button typeF" onclick="rv_write_popup()">리뷰작성</button>
+										</div>
 									</div>
 								</div>
-								<div class="btnbox">
+								<div class="btnbox tablet">
 									<a href="<?php echo $path ?>reservation/view.php" class="button typeB">상품상세</a>
 									<a href="<?php echo $path ?>community/contact.php" class="button typeB">문의하기</a>
 									<button type="button" class="button typeB" disabled>취소요청</button>
@@ -277,6 +322,7 @@
     	<?php include $path."common/mob_nav.php" ?> <!-- 모바일 노출 -->
 
     	<?php include $path."common/footer.php" ?>
+		
 
     	<?php include $path."reservation/rv_write_popup.php" ?>
 		

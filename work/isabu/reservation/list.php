@@ -31,40 +31,6 @@
 				<div class="banner">
 					<p class="sub">Book Now</p>
 					<p class="tit">예약하기</p>
-					<div class="breadcrumb">
-						<a href="<?php echo $path ?>index.php" class="home"></a>
-						<span class="bar"></span>
-						<div class="catebox">
-							<button type="button" class="catetit cate_btn">
-								<span class="txt">예약하기</span>
-								<span class="arrow"></span>
-							</button>
-							<div class="popup cate_popup">
-								<div class="linkbox">
-									<a href="<?php echo $path ?>company/about.php" class="link">이사부소개</a>
-									<a href="<?php echo $path ?>cruise/cruise1.php" class="link">상품안내</a>
-									<a href="<?php echo $path ?>location/location.php" class="link">승선장소</a>
-									<a href="<?php echo $path ?>guide/information.php" class="link">이용안내</a>
-									<a href="<?php echo $path ?>community/notice.php" class="link">커뮤니티</a>
-									<a href="<?php echo $path ?>reservation/list.php" class="link on">예약하기</a>
-									<a href="<?php echo $path ?>mypage/bookings.php" class="link">마이페이지</a>
-								</div>
-							</div>
-						</div>
-						<span class="bar"></span>
-						<div class="catebox">
-							<button type="button" class="catetit cate_btn">
-								<span class="txt">상품예약</span>
-								<span class="arrow"></span>
-							</button>
-							<div class="popup cate_popup">
-								<div class="linkbox">
-									<a href="<?php echo $path ?>reservation/list.php" class="link on">상품예약</a>
-									<a href="<?php echo $path ?>reservation/group.php" class="link">단쳬예약</a>
-								</div>
-							</div>
-						</div>
-					</div>
 				</div>
 			</div>
 			
@@ -235,7 +201,41 @@
 							</div>
 						</div>						
 					</div>
-					<div class="cont_area">
+					<div class="cont_area">						
+						<div class="breadcrumb">
+							<a href="<?php echo $path ?>index.php" class="home"></a>
+							<span class="bar"></span>
+							<div class="catebox">
+								<button type="button" class="catetit cate_btn">
+									<span class="txt">예약하기</span>
+									<span class="arrow"></span>
+								</button>
+								<div class="popup cate_popup">
+									<div class="linkbox">
+										<a href="<?php echo $path ?>company/about.php" class="link">이사부소개</a>
+										<a href="<?php echo $path ?>cruise/cruise1.php" class="link">상품안내</a>
+										<a href="<?php echo $path ?>location/location.php" class="link">승선장소</a>
+										<a href="<?php echo $path ?>guide/information.php" class="link">이용안내</a>
+										<a href="<?php echo $path ?>community/notice.php" class="link">커뮤니티</a>
+										<a href="<?php echo $path ?>reservation/list.php" class="link on">예약하기</a>
+										<a href="<?php echo $path ?>mypage/bookings.php" class="link">마이페이지</a>
+									</div>
+								</div>
+							</div>
+							<span class="bar"></span>
+							<div class="catebox">
+								<button type="button" class="catetit cate_btn">
+									<span class="txt">상품예약</span>
+									<span class="arrow"></span>
+								</button>
+								<div class="popup cate_popup">
+									<div class="linkbox">
+										<a href="<?php echo $path ?>reservation/list.php" class="link on">상품예약</a>
+										<a href="<?php echo $path ?>reservation/group.php" class="link">단쳬예약</a>
+									</div>
+								</div>
+							</div>
+						</div>
 						<div class="pr_list_filter">
 							<div class="ft_item" onclick="boardingDate_popup()">
 								<p class="tit">탑승일</p>

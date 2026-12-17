@@ -5,7 +5,7 @@
 			<div class="h_left">		
 				<div class="logobox">
 					<a href="<?php echo $path ?>index.php">
-						<img src="<?php echo $path ?>img/logo.png" alt="" class="logo" />
+						<img src="<?php echo $path ?>img/logo_color.png" alt="" class="logo" />
 					</a>
 				</div>
 			</div>	

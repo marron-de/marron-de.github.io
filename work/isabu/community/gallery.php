@@ -31,6 +31,8 @@
 				<div class="banner">
 					<p class="sub">Community</p>
 					<p class="tit">커뮤니티</p>
+				</div>
+				<div class="breadcrumb_box inner2">
 					<div class="breadcrumb">
 						<a href="<?php echo $path ?>index.php" class="home"></a>
 						<span class="bar"></span>
@@ -107,92 +109,76 @@
 							</div>
 							<div class="gall_box">
 								<div class="item">
-									<a href="<?php echo $path ?>community/board_view.php" class="link">
-										<div class="imgbox">
-											<img src="<?php echo $path ?>img/gall_img1.jpg" alt="" class="img">
-										</div>
-										<div class="txtbox">
-											<p class="tit">테스트 게시물 제목입니다.</p>
-											<p class="desc">2026.12.01</p>
-										</div>
+									<div class="imgbox" onclick="gallery_popup()">
+										<img src="<?php echo $path ?>img/gall_img1.jpg" alt="" class="img">
+									</div>
+									<a href="<?php echo $path ?>community/board_view.php" class="txtbox">
+										<p class="tit">테스트 게시물 제목입니다.</p>
+										<p class="desc">2026.12.01</p>
 									</a>
 								</div>
 								<div class="item">
-									<a href="<?php echo $path ?>community/board_view.php" class="link">
-										<div class="imgbox">
-											<img src="<?php echo $path ?>img/gall_img2.jpg" alt="" class="img">
-										</div>
-										<div class="txtbox">
-											<p class="tit">테스트 게시물 제목입니다.테스트 게시물 제목입니다.</p>
-											<p class="desc">2026.12.01</p>
-										</div>
+									<div class="imgbox" onclick="gallery_popup()">
+										<img src="<?php echo $path ?>img/gall_img2.jpg" alt="" class="img">
+									</div>
+									<a href="<?php echo $path ?>community/board_view.php" class="txtbox">
+										<p class="tit">테스트 게시물 제목입니다.테스트 게시물 제목입니다.</p>
+										<p class="desc">2026.12.01</p>
 									</a>
 								</div>
 								<div class="item">
-									<a href="<?php echo $path ?>community/board_view.php" class="link">
-										<div class="imgbox">
-											<img src="<?php echo $path ?>img/gall_img3.jpg" alt="" class="img">
-										</div>
-										<div class="txtbox">
-											<p class="tit">테스트 게시물 제목입니다.</p>
-											<p class="desc">2026.12.01</p>
-										</div>
+									<div class="imgbox" onclick="gallery_popup()">
+										<img src="<?php echo $path ?>img/gall_img3.jpg" alt="" class="img">
+									</div>
+									<a href="<?php echo $path ?>community/board_view.php" class="txtbox">
+										<p class="tit">테스트 게시물 제목입니다.</p>
+										<p class="desc">2026.12.01</p>
 									</a>
 								</div>
 								<div class="item">
-									<a href="<?php echo $path ?>community/board_view.php" class="link">
-										<div class="imgbox">
-											<img src="<?php echo $path ?>img/gall_img4.jpg" alt="" class="img">
-										</div>
-										<div class="txtbox">
-											<p class="tit">테스트 게시물 제목입니다.테스트 게시물 제목입니다.</p>
-											<p class="desc">2026.12.01</p>
-										</div>
+									<div class="imgbox" onclick="gallery_popup()">
+										<img src="<?php echo $path ?>img/gall_img4.jpg" alt="" class="img">
+									</div>
+									<a href="<?php echo $path ?>community/board_view.php" class="txtbox">
+										<p class="tit">테스트 게시물 제목입니다.테스트 게시물 제목입니다.</p>
+										<p class="desc">2026.12.01</p>
 									</a>
 								</div>
 
 								<div class="item">
-									<a href="<?php echo $path ?>community/board_view.php" class="link">
-										<div class="imgbox">
-											<img src="<?php echo $path ?>img/gall_img1.jpg" alt="" class="img">
-										</div>
-										<div class="txtbox">
-											<p class="tit">테스트 게시물 제목입니다.</p>
-											<p class="desc">2026.12.01</p>
-										</div>
+									<div class="imgbox" onclick="gallery_popup()">
+										<img src="<?php echo $path ?>img/gall_img1.jpg" alt="" class="img">
+									</div>
+									<a href="<?php echo $path ?>community/board_view.php" class="txtbox">
+										<p class="tit">테스트 게시물 제목입니다.</p>
+										<p class="desc">2026.12.01</p>
 									</a>
 								</div>
 								<div class="item">
-									<a href="<?php echo $path ?>community/board_view.php" class="link">
-										<div class="imgbox">
-											<img src="<?php echo $path ?>img/gall_img2.jpg" alt="" class="img">
-										</div>
-										<div class="txtbox">
-											<p class="tit">테스트 게시물 제목입니다.테스트 게시물 제목입니다.</p>
-											<p class="desc">2026.12.01</p>
-										</div>
+									<div class="imgbox" onclick="gallery_popup()">
+										<img src="<?php echo $path ?>img/gall_img2.jpg" alt="" class="img">
+									</div>
+									<a href="<?php echo $path ?>community/board_view.php" class="txtbox">
+										<p class="tit">테스트 게시물 제목입니다.테스트 게시물 제목입니다.</p>
+										<p class="desc">2026.12.01</p>
 									</a>
 								</div>
 								<div class="item">
-									<a href="<?php echo $path ?>community/board_view.php" class="link">
-										<div class="imgbox">
-											<img src="<?php echo $path ?>img/gall_img3.jpg" alt="" class="img">
-										</div>
-										<div class="txtbox">
-											<p class="tit">테스트 게시물 제목입니다.</p>
-											<p class="desc">2026.12.01</p>
-										</div>
+									<div class="imgbox" onclick="gallery_popup()">
+										<img src="<?php echo $path ?>img/gall_img3.jpg" alt="" class="img">
+									</div>
+									<a href="<?php echo $path ?>community/board_view.php" class="txtbox">
+										<p class="tit">테스트 게시물 제목입니다.</p>
+										<p class="desc">2026.12.01</p>
 									</a>
 								</div>
 								<div class="item">
-									<a href="<?php echo $path ?>community/board_view.php" class="link">
-										<div class="imgbox">
-											<img src="<?php echo $path ?>img/gall_img4.jpg" alt="" class="img">
-										</div>
-										<div class="txtbox">
-											<p class="tit">테스트 게시물 제목입니다.테스트 게시물 제목입니다.</p>
-											<p class="desc">2026.12.01</p>
-										</div>
+									<div class="imgbox" onclick="gallery_popup()">
+										<img src="<?php echo $path ?>img/gall_img4.jpg" alt="" class="img">
+									</div>
+									<a href="<?php echo $path ?>community/board_view.php" class="txtbox">
+										<p class="tit">테스트 게시물 제목입니다.테스트 게시물 제목입니다.</p>
+										<p class="desc">2026.12.01</p>
 									</a>
 								</div>
 							</div>		
@@ -221,12 +207,18 @@
     	<?php include $path."common/mob_nav.php" ?> <!-- 모바일 노출 -->
 
     	<?php include $path."common/footer.php" ?>
+
+
+    	<?php include $path."community/gallery_popup.php" ?>
 		
     </div>
 
 
     <!-- JS -->
     <script src="<?php echo $path ?>js/common.js"></script>
+	<script>	
+		$(".header .h_nav > li").eq(4).addClass("active")
+	</script>
 
 
 </body>

@@ -2,7 +2,7 @@
 /* common */
 // AOS
 AOS.init({
-	duration: 800,
+	duration: 600,
 	easing: "ease-out",
 	// disable: 'tablet',
 })
@@ -453,6 +453,52 @@ const main_popup_swiper = new Swiper('.main_popup_swiper', {
 	},
 })
 
+// 수동 복제
+function cloneSlides(selector, multiply = 3) {
+	const container = document.querySelector(selector);
+	if (!container) return;
+
+	const wrapper = container.querySelector('.swiper-wrapper');
+	const slides = Array.from(wrapper.children)
+		.filter(slide => !slide.hasAttribute('data-clone'));
+
+	const originalCount = slides.length;
+	const cloneCount = originalCount * (multiply - 1);
+
+	for (let i = 0; i < cloneCount; i++) {
+		const clone = slides[i % originalCount].cloneNode(true);
+		clone.setAttribute('data-clone', 'true');
+		wrapper.appendChild(clone);
+	}
+
+	return originalCount; // 원본 개수 반환
+}
+function renderPagination(swiper, originalCount) {
+	const fixedCurrent = (swiper.realIndex % originalCount) + 1;
+
+	const currentStr = ('0' + fixedCurrent).slice(-2);
+	const totalStr = ('0' + originalCount).slice(-2);
+
+	return `<span class="current">${currentStr}</span></span><span class="bar"></span><span class="total">${totalStr}</span>`;
+}
+function initBullets(total) {
+    const paging = document.querySelector('.ms1 .paging');
+    let html = '';
+
+    for (let i = 1; i <= total; i++) {
+        html += `<span class="swiper-pagination-bullet" data-index="${i}"></span>`;
+    }
+    paging.innerHTML = html;
+}
+function updateBullets(swiper, total) {
+    const bullets = document.querySelectorAll('.ms1 .paging .swiper-pagination-bullet');
+    const current = (swiper.realIndex % total) + 1;
+
+    bullets.forEach((b, i) => {
+        b.classList.toggle('swiper-pagination-bullet-active', (i + 1) === current);
+    });
+}
+
 // main section1 swiper
 const ms1_swiper = new Swiper('.ms1_swiper', {
 	observer: true,
@@ -538,6 +584,7 @@ setInterval(() => {
 }, 1500);
 
 // main section7 swiper
+const originalMS7 = cloneSlides('.ms7_swiper', 3);
 const ms7_swiper = new Swiper('.ms7_swiper', {
 	observer: true,
 	observeParents: true,
@@ -548,8 +595,8 @@ const ms7_swiper = new Swiper('.ms7_swiper', {
 		el: '.ms7_controls .paging',
         type: 'custom',
         clickable: true,
-		renderCustom: function (swiper, current, total) {
-			return '<span class="current">' + ('0' + current).slice(-2) + '</span><span class="bar"></span>' + '<span class="total">' + ('0' + total).slice(-2) + '</span>';
+		renderCustom: function (sw, current, total) {
+			return renderPagination(sw, originalMS7);
 		}
 	},
     navigation: {

@@ -31,6 +31,8 @@
 				<div class="banner">
 					<p class="sub">Community</p>
 					<p class="tit">커뮤니티</p>
+				</div>
+				<div class="breadcrumb_box inner2">
 					<div class="breadcrumb">
 						<a href="<?php echo $path ?>index.php" class="home"></a>
 						<span class="bar"></span>
@@ -67,7 +69,7 @@
 							</div>
 						</div>
 					</div>
-				</div>
+				</div>	
 			</div>
 
 			<section class="sub_section cs_sec faq">
@@ -488,6 +490,9 @@
 
     <!-- JS -->
     <script src="<?php echo $path ?>js/common.js"></script>
+	<script>	
+		$(".header .h_nav > li").eq(4).addClass("active")
+	</script>
 
 
 </body>

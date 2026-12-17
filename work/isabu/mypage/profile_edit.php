@@ -31,6 +31,8 @@
 				<div class="banner">
 					<p class="sub">My Account</p>
 					<p class="tit">마이페이지</p>
+				</div>
+				<div class="breadcrumb_box inner2">
 					<div class="breadcrumb">
 						<a href="<?php echo $path ?>index.php" class="home"></a>
 						<span class="bar"></span>
@@ -75,11 +77,21 @@
 						<p class="s_txt1">ACCOUNT INFORMATION</p>
 						<p class="s_txt2">회원 정보</p>
 					</div>
-					<div class="breadcrumb mb">
-						<a href="" class="button typeA">회원정보</a>
-						<a href="" class="button typeB">예약조회</a>
-						<a href="" class="button typeB">찜한상품</a>
-						<a href="" class="button typeB">승선신고서</a>
+					<div class="swiper tab_swiper breadcrumb_swiper" data-index="0" data-gappc="24" data-gapmob="8">
+						<div class="swiper-wrapper">
+							<div class="swiper-slide active">
+								<a href="" class="button typeB">회원정보</a>
+							</div>
+							<div class="swiper-slide">
+								<a href="" class="button typeB">예약조회</a>
+							</div>
+							<div class="swiper-slide">
+								<a href="" class="button typeB">찜한상품</a>
+							</div>
+							<div class="swiper-slide">
+								<a href="" class="button typeB">승선신고서</a>
+							</div>
+						</div>
 					</div>
 					<div class="my_form ver2">
 						<p class="s_subtit">회원 정보 수정</p>
@@ -98,11 +110,11 @@
 										<div class="tit">아이디</div>
 										<div class="desc">test</div>
 									</div>
-									<div class="item align_center">
+									<div class="item align_center last">
 										<div class="tit">이메일</div>
 										<div class="desc">test@testmail.com</div>
 									</div>
-									<div class="item align_center">
+									<div class="item align_center last">
 										<div class="tit">휴대폰</div>
 										<div class="desc">010-1234-5678</div>
 									</div>
@@ -146,7 +158,7 @@
 										<div class="tit">국적</div>
 										<div class="desc">대한민국</div>
 									</div>
-									<div class="item align_center">
+									<div class="item align_center last">
 										<div class="tit">언어</div>
 										<div class="desc">한국어</div>
 									</div>
@@ -201,8 +213,8 @@
 							</div>
 						</div>
 						<div class="button_box center">
-							<button type="button" class="button typeA medium">수정</button>
-							<button type="button" class="button typeB medium">탈퇴</button>
+							<button type="button" class="button typeA">수정</button>
+							<button type="button" class="button typeB">탈퇴</button>
 						</div>
 					</div>
 				</div>

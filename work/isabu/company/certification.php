@@ -31,6 +31,8 @@
 				<div class="banner">
 					<p class="sub">About Us</p>
 					<p class="tit">이사부소개</p>
+				</div>
+				<div class="breadcrumb_box inner2">
 					<div class="breadcrumb">
 						<a href="<?php echo $path ?>index.php" class="home"></a>
 						<span class="bar"></span>
@@ -176,6 +178,9 @@
 
     <!-- JS -->
     <script src="<?php echo $path ?>js/common.js"></script>
+	<script>	
+		$(".header .h_nav > li").eq(0).addClass("active")
+	</script>
 
 
 </body>

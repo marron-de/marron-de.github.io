@@ -1,8 +1,21 @@
 
 /* PC */
+@media screen and (min-aspect-ratio: 1920/960) {
+	
+		
+}
+
+
 @media screen and (max-width: 1560px) {    
 
   	html {font-size: 15.5px !important;}  
+
+
+	@media screen and (min-aspect-ratio: 1920/960) {
+
+		/* html {font-size: 12px !important;}   */
+		
+	}
 
 }
 
@@ -180,7 +193,7 @@
 	/* header */
 	.header { height: 5.4rem;}
 	.header .h_inner {height: 100%; padding: 0 2rem; }
-	.header .h_left .logobox { width: 8.4rem;}
+	.header .h_left .logobox { width: 8rem;}
 	.header .h_nav {display: none;}    
 	.header .h_right .rsv_btnbox {display: none;}
 	.header .h_right .side_btnbox {gap: 1.4rem;}
@@ -192,7 +205,7 @@
 	.navbox {background: var(--basic-white);}
 	.navbox .nav_head {height: 5.4rem;}
 	.navbox .nav_head .h_inner {padding: 0 2rem;}
-	.navbox .nav_head .h_left .logobox { width: 11rem;}
+	.navbox .nav_head .h_left .logobox { width: 8rem;}
 	.navbox .nav_head .h_left .logobox > a .logo_w { opacity: 0;}
 	.navbox .nav_head .h_left .logobox > a .logo { opacity: 1;}
 	.navbox .nav_head .h_nav {display: none;}    
@@ -428,6 +441,7 @@
 
 	/* button */
 	.button { border-radius: 1rem; height: 4.8rem;  width: 16rem; padding: 0 2.4rem;  font: var(--16_body_normal_sb); line-height: 100%;}
+	.button.wid140 { width: 10rem;}
 	.button.icon_ver { width: 4.8rem;}
 	.button.icon_ver .icon {width: 2rem;}
 	.view_more {  max-width: 24rem;  font: var(--16_body_normal_sb);  padding: 1.2rem 0;
@@ -490,9 +504,7 @@
 
 
 	/* breadcrumb */
-	.breadcrumb { gap: 1rem; margin-top: 1rem; font: var(--14_label_normal_m); }
-	.breadcrumb.mb {margin-bottom: 2rem;}
-	.breadcrumb .button { width: calc((100% - 1rem*3) / 4); height: 3.2rem; font-size: 1.2rem; border-radius: 0.6rem; padding: 0; }
+	.breadcrumb { gap: 1rem; font: var(--14_label_normal_m); }
 	.breadcrumb .home { width: 1.4rem; margin-bottom: 0.2rem;}
 	.breadcrumb .bar { height: 1rem;}
 	.breadcrumb .catebox .cate_btn { gap: 0.5rem;}
@@ -502,6 +514,9 @@
 	.breadcrumb .catebox .cate_popup .linkbox {padding-bottom: 1.6rem;}
 	.breadcrumb .catebox .cate_popup .linkbox::before {content: "메뉴 선택"; display: block; font:var(--18_headline_sb); margin-bottom: 1.6rem; color: var(--basic-black);}
 	.breadcrumb .catebox .cate_popup .linkbox .link { position: relative; padding: 1rem 0; font: var(--15_body_normal_m); letter-spacing: 0.01em;}
+	.breadcrumb_swiper { margin-bottom: 3rem;  width: calc(100% + 2rem * 2);  margin: 0 -2rem 3rem; padding: 0 2rem; }
+    .breadcrumb_swiper .swiper-slide { width: auto;}
+    .breadcrumb_swiper .swiper-slide .button { width: auto; height: 3.2rem; border-radius: 0.8rem; padding: 0 1.2rem; font: var(--13_label_m); white-space: nowrap; }
 
 
 	/* modal  */
@@ -665,6 +680,20 @@
 	.prd_swiper .item .txtbox .detailbox .de_item .icon { width: 1.2rem;}
 	.prd_slidebox .prev_btn, .prd_slidebox .next_btn {display: none;}
 
+	.captcha_box .tablet {width: 100%;}
+	.kcaptcha { flex-wrap: wrap;  gap: 1rem 0.8rem; border: none; outline: none;  box-shadow: none;}
+	.kcaptcha.m_captcha audio {margin: 0; width: 100%;  height: 4rem;  border-radius: 10rem; filter: grayscale(100%) contrast(1);}
+	.kcaptcha .captcha_img { width: 9rem; margin-top: 0.5rem;}
+	.kcaptcha .captcha_key { flex: 1; height: 4rem;  border-radius: 0.6rem; font-size: 1.5rem;}
+	.kcaptcha .captcha_mp3, .kcaptcha .captcha_reload { width: 2.4rem;}
+	.kcaptcha .captcha_reload { margin-left: 0.5rem;}
+
+	.kcaptcha.m_captcha .captcha_img { width: 9rem;  height: unset; border: 0;  margin-bottom: 0;  margin-top: 0.5rem;  display: block;}
+	.kcaptcha.m_captcha .captcha_key {border-radius: 0.8rem; height: 4rem; font: var(--14_label_normal_r); padding: 0; max-width: 10rem;  margin-left: 0.4rem; text-align: center;}
+	.kcaptcha.m_captcha .captcha_info { display: none;}
+	.kcaptcha.m_captcha .captcha_reload { width: 2.4rem; height: unset;  border: 0;  aspect-ratio: 1 / 1; background: url(../img/captcha_reset.svg) no-repeat center / contain; margin-left: 0;}
+	.reCAPTCHA_img { max-width: 24rem;}
+
 
 	/* 01 메인 */
 	.main_section {	 padding: 4rem 0; }
@@ -681,7 +710,11 @@
 	.m_controls .bntbox .prev_btn, 
 	.m_controls .bntbox .next_btn { width: 3.2rem;}
 
-	.ms1 { padding: 2.4rem 0 0}
+	.fullver #fullpage { padding: 0;}
+	.fullver #fullpage > .section:not(.fp-auto-height),
+	.fullver #fullpage .fp-tableCell {height: auto !important;}
+
+	.ms1 { padding: calc(5.4rem + 2.4rem) 0 0}
 	.ms1 .ms1_swiper { overflow: hidden; padding-bottom: 4rem;}
 	.ms1 .ms1_swiper .item { align-items: unset; flex-direction: column; gap: 3rem;}
 	.ms1 .ms1_swiper .item .leftbox { width: 100%;}
@@ -754,12 +787,10 @@
 	.ms6 .contbox .rightbox .item .txtbox .tit {font: var(--16_body_normal_sb);}
 	.ms6 .contbox .rightbox .item .txtbox .desc { font: var(--14_label_normal_r);}
 
-	.ms7 { padding-bottom: 0;}
-	.ms7 .m_titwrap { margin-bottom: 3rem;}
 	.ms7 .ms7_swiper { height: 16rem; overflow: hidden; width: calc(100% + 2rem * 2);  margin: 0 -2rem;  padding: 0 1rem;}
 	.ms7 .ms7_swiper .item { width: 26rem; height: 16rem; padding: 0 1rem;}
-	.ms7 .ms7_swiper .item.swiper-slide-next { width: 26rem; height: 16rem; padding: 0 1rem;}
-	.ms7 .ms7_swiper .item .img { border-radius: 1.2rem 1.2rem 0 0;}
+	.ms7 .ms7_swiper .item.swiper-slide-next { width: 26rem; height: 16rem;}
+	.ms7 .ms7_swiper .item .img { border-radius: 1.2rem;}
 
 	.ms8 .contbox { flex-direction: column; gap: 3rem;}
 	.ms8 .contbox .leftbox {  width: 100%;flex: unset; height: 24rem; border-radius: 1.2rem;}
@@ -787,7 +818,7 @@
 	.sub_section:last-child { margin-bottom: 10rem;}
 	.sub_section.ver2 {margin-top: 4rem;}
 
-	.sub_topbanner { padding: 0 0 4rem;}
+	.sub_topbanner { padding: 0 0 4rem; gap: 1.6rem;}
 	.sub_topbanner .banner { height: 16rem;  border-radius: 0; gap: 1rem;}
 	.sub_topbanner .banner .sub { font: var(--15_body_normal_sb);}
 	.sub_topbanner .banner .tit { font: var(--24_title_sb);}
@@ -963,10 +994,12 @@
 
 	.cs_sec.contact .contbox { flex-direction: column; gap: 4rem;}
 	.cs_sec.contact .contbox .leftbox { position: relative; width: 100%; top: unset;  gap: 4rem;}
+	.cs_sec.contact .contbox .leftbox .sub_titbox {align-items: center;}
+	.cs_sec.contact .contbox .leftbox .sub_titbox .s_txt1 {margin-bottom: 0.6rem;}
 	.cs_sec.contact .contbox .leftbox .board_titbox .desc { margin-bottom: 1.4rem;}
 	.cs_sec.contact .contbox .leftbox .board_titbox .tit { font: var(--22_heading_sb);   margin-bottom: 0.6rem;}
 	.cs_sec.contact .contbox .leftbox .board_titbox .sub { font: var(--14_label_normal_r);}
-	.cs_sec.contact .contbox .leftbox .infobox {  gap: 0.6rem;}
+	.cs_sec.contact .contbox .leftbox .infobox {  gap: 0.6rem; align-items: center;}
 	.cs_sec.contact .contbox .leftbox .infobox .item { gap: 0.6rem; font: var(--14_label_normal_r); }
 	.cs_sec.contact .contbox .leftbox .infobox .item .icon { font-size: 1.6rem;}
 	.cs_sec.contact .contbox .rightbox .tab_wrap {gap: 2rem;}
@@ -980,12 +1013,35 @@
 
 	.cs_sec.faq .contbox .faq_wrap {gap: 4rem;}
 
-	.cs_sec .cs_view .titbox { margin-bottom: 2rem;}
-	.cs_sec .cs_view .titbox .tit { font: var(--16_body_normal_sb);}
-	.cs_sec .cs_view .titbox .info { font: var(--14_label_normal_r);  gap: 0.8rem;}
-	.cs_sec .cs_view .titbox .info .badge { font: var(--13_label_m);  padding: 0.2rem 0.8rem; margin-right: 0.2rem;}
-	.cs_sec .cs_view .titbox .info .bar { height: 1.2rem;}
-	.cs_sec .cs_view .contbox { font: var(--14_label_normal_r); min-height: 30rem;}
+	.cs_sec .cs_view .titlebox { position: relative; margin-bottom: 2rem;}
+	.cs_sec .cs_view .titlebox .leftbox .tit { font: var(--16_body_normal_sb);}
+	.cs_sec .cs_view .titlebox .leftbox .info { font: var(--14_label_normal_r);  gap: 0.8rem;}
+	.cs_sec .cs_view .titlebox .leftbox .info .badge { font: var(--13_label_m);  padding: 0.2rem 0.8rem; margin-right: 0.2rem;}
+	.cs_sec .cs_view .titlebox .leftbox .info .bar { height: 1.2rem;}
+	.cs_sec .cs_view .titlebox .rightbox {position: absolute; right: 0; bottom: -0.3rem;}
+	.cs_sec .cs_view .titlebox .rightbox .btn { width: 2rem;}
+	.cs_sec .cs_view .contbox { font: var(--14_label_normal_r); min-height: 30rem; padding: 3rem 0;}
+	.cs_sec .cs_view .cmtbox {  gap: 1rem; padding: 2.4rem 0;}
+	.cs_sec .cs_view .cmtbox .titbox .tit { font-size: 1.6rem;}
+	.cs_sec .cs_view .cmtbox .listbox .item {  padding: 1.2rem; flex-wrap: wrap;}
+	.cs_sec .cs_view .cmtbox .listbox .item .thumbox { width: 4.4rem;}
+	.cs_sec .cs_view .cmtbox .listbox .item .txtbox { gap: 0.4rem; font-size: 1.3rem;}
+	.cs_sec .cs_view .cmtbox .listbox .item .btnbox { width: 100%; justify-content: flex-end; gap: 1rem; margin-top: 1rem;}
+	.cs_sec .cs_view .cmtbox .listbox .item .btnbox .btn { padding: 0.2rem 0.6rem; border-radius: 0.4rem;}
+	.cs_sec .cs_view .cmtbox .writebox .form_item.bottom {  flex-direction: column;  align-items: unset;}
+	.cs_sec .cs_view .cmtbox .writebox .captcha_box {gap: 0.6rem; width: 100%;}
+	.cs_sec .cs_view .cmtbox .writebox .cmt_btn { width: 100%; height: 4rem; font: var(--14_label_normal_m)}
+	.cs_sec .cs_view .bottombox { padding-top: 3.2rem; flex-direction: column; gap: 1rem;}
+	.cs_sec .cs_view .bottombox .leftbox, 
+	.cs_sec .cs_view .bottombox .rightbox {  order: 2;  flex: unset;  width: 100%;  gap: 0.6rem;}
+	.cs_sec .cs_view .bottombox .paging_btn { width: 100%;  flex-direction: row;  align-items: center; gap: 1rem;}
+	.cs_sec .cs_view .bottombox .paging_btn .btn .icon { width: 1.8rem;transform: rotate(90deg);}
+	.cs_sec .cs_view .bottombox .paging_btn .btn {  font-size: 1.4rem; gap: 0.4rem;}
+	.cs_sec .cs_view .bottombox .rightbox .paging_btn { align-items: center;}	
+	.cs_sec .cs_view .bottombox .rightbox .paging_btn .btn {flex-direction: row-reverse;}
+	.cs_sec .cs_view .bottombox .paging_btn .title { flex: 1; font-size: 1.4rem;}
+	.cs_sec .cs_view .bottombox .button.wid140 { margin-bottom: 2rem;  border-radius: 0.8rem; height: 4rem; padding: 0 1.2rem;  font: var(--14_label_normal_sb); }
+
 	.cs_sec .cs_write .form_box { gap: 1.6rem; padding-top: 2.4rem; padding-bottom: 2.4rem;}
 	.cs_sec .cs_write .form_item { padding: 0;  flex-direction: column;  align-items: unset; border-bottom: 0;}
 	.cs_sec .cs_write .form_item.align_center { align-items: unset;}
@@ -1000,9 +1056,11 @@
 
 	/* 07 예약하기 */	
 	.reservation_wrap .sub_topbanner { padding-bottom: 2.4rem;}
-	.reservation_wrap.ver2 .sub_topbanner { padding-bottom: 2.4rem;}
+	.reservation_wrap.ver2 .sub_topbanner { padding-bottom: 4rem;}
 	.reservation_wrap.ver3 .sub_topbanner { padding-bottom: 4rem;}
+	.reservation_wrap.list .sub_topbanner {padding-bottom: 1.6rem;}
 
+	.pr_sec.list .cont_area .breadcrumb {margin-bottom: 3rem;}
 	.pr_sec.list { margin-top: 0; }
 	.pr_sec.list .pr_filter { position: fixed; left: 0;  top: auto;  bottom: 0;  border-radius: 2rem 2rem 0 0;  padding: 4.4rem 2rem 2rem;  width: 100%; max-height: 88vh; transform: translateY(2.5rem); opacity: 0; pointer-events: none; z-index: 100; transition: var(--transition); display: flex; flex-direction: column; overflow: hidden; }
 	.pr_sec.list .pr_filter.show {transform: translateY(0); opacity: 1; pointer-events: auto;}
@@ -1428,7 +1486,7 @@
 	.ac_sec.join .join_form .input_box .input_btn, 
 	.ac_sec.join .join_form .select_box .select, 
 	.ac_sec.join .join_form .radio_wrap {  height: 4rem;}
-	.ac_sec .ac_box .sub_titbox { gap: 1rem;}
+	.ac_sec .ac_box .sub_titbox { gap: 1rem; margin-bottom: 2.4rem;}
 	.ac_sec .ac_box .sub_titbox .s_tit { font: var(--18_headline_sb)}
 	.ac_sec .ac_box .infobox {  border-radius: 1.2rem; padding: 2rem 1.6rem;  gap: 1.4rem;}
 	.ac_sec .ac_box .infobox .item { font: var(--14_label_normal_r); gap: 1rem;}
@@ -1443,6 +1501,7 @@
 	.ac_sec .ac_box .form_box .input_box .input_flex { flex-wrap: wrap;}
 	.ac_sec .ac_box .form_box .input_box .input_btn { width: 100%; height: 4rem;   border-radius: 0.8rem;}
 	.ac_sec .ac_box .form_box .pwd_input_box { margin: 2rem 0 1.6rem;}
+	.ac_sec .ac_box .form_box .pwd_input_box:last-child {margin-bottom: 0;}
 	.ac_sec .ac_box .form_box .pwd_input_box .radio_wrap {  border-radius: 0.8rem;  padding: 2rem 1.4rem;}
 	
 	
@@ -1468,13 +1527,17 @@
 	.my_sec .my_form.ver2 .infoitem .listbox .item .desc .select_box.sns_box { width: 100%;}
 	.my_sec .my_form.ver2 .infoitem .listbox .item .input_box .input_flex {flex-direction: column; align-items: unset;}
 	
-	.my_sec .my_withdraw .withdraw_box { padding: 2.4rem 0 4rem; gap: 2.4rem; margin-bottom: 0.4rem;}
+	.my_sec .my_withdraw { border-bottom: 0; border-top: 1px solid var(--basic-border); padding: 2.4rem 0 0;}
+	.my_sec .my_withdraw .withdraw_box { gap: 2.4rem; margin-bottom: 0.4rem;}
 	.my_sec .my_withdraw .withdraw_box .sub_titbox { gap: 1rem;}
-	.my_sec .my_withdraw .withdraw_box .sub_titbox .s_tit {font:var(--22_heading_sb)}
-	.my_sec .my_withdraw .withdraw_box .sub_titbox .s_desc {font: var(--14_label_normal_r); word-break: keep-all;}
+	.my_sec .my_withdraw .withdraw_box .sub_titbox .s_tit {font:var(--18_headline_sb)}
 	.my_sec .my_withdraw .withdraw_box .form_box { gap: 1.6rem;}
 	.my_sec .my_withdraw .withdraw_box .form_box .input_box { flex-direction: column;  align-items: unset;}
-	.my_sec .my_withdraw .withdraw_box .form_box .input_box .input_text {flex: unset;}
+	.my_sec .my_withdraw .withdraw_box .form_box .input_box .label_text {width: 100%;}
+	.my_sec .my_withdraw .withdraw_box .form_box .input_box .input_text {flex: unset; height: 4rem;}
+	.my_sec .my_withdraw .withdraw_box .form_box .input_box.align_start .label_text {margin-top: 0;}
+	.my_sec .my_withdraw .withdraw_box .form_box .input_box textarea.input_text {  height: 14rem;}
+	.my_sec .my_withdraw .button_box {padding-top: 4rem; margin-top: 4rem; border-top: 1px solid var(--basic-border);}
 
 	.my_sec .my_reserve .contbox .item { border-radius: 1.2rem;  padding: 1.6rem;  gap: 1.2rem;}
 	.my_sec .my_reserve .contbox .item .topbox {  flex-direction: column; align-items: unset; gap: 0.6rem;}
@@ -1484,13 +1547,13 @@
 	.my_sec .my_reserve .contbox .item .topbox .rightbox { width: 100%; justify-content: unset;  gap: 1rem;}
 	.my_sec .my_reserve .contbox .item .topbox .rightbox .date { font: var(--13_label_m);}
 	.my_sec .my_reserve .contbox .item .prdbox { flex-direction: column; gap: 1rem;}
-	.my_sec .my_reserve .contbox .item .prdbox .imgbox { width: 100%;  border-radius: 1rem;}
+	.my_sec .my_reserve .contbox .item .prdbox .imgbox { width: 100%; max-width: 100%; border-radius: 1rem;}
 	.my_sec .my_reserve .contbox .item .prdbox .txtbox { width: 100%; gap: 1.2rem;  padding: 0;}
 	.my_sec .my_reserve .contbox .item .prdbox .txtbox .title {  font: var(--15_body_normal_sb);}
 	.my_sec .my_reserve .contbox .item .prdbox .txtbox .descbox { gap: 0.6rem;}
 	.my_sec .my_reserve .contbox .item .prdbox .txtbox .descitem { font: var(--13_label_r);}
 	.my_sec .my_reserve .contbox .item .prdbox .txtbox .descitem.total { margin-top: 0.2rem; padding-top: 0.8rem; font: var(--14_label_normal_sb);}
-	.my_sec .my_reserve .contbox .item .btnbox { flex-wrap: wrap; gap: 0.6rem 0.8rem;}
+	.my_sec .my_reserve .contbox .item .btnbox.tablet { display: flex !important; flex-wrap: wrap; gap: 0.6rem 0.8rem;}
 	.my_sec .my_reserve .contbox .item .btnbox .button { flex: unset; width: calc((100% - 0.8rem) / 2);height: 3.2rem; font: var(--14_label_normal_m); border-radius: 0.6rem;}
 	.my_sec .my_reserve .contbox .no_item .no_post {padding: 8rem 0;}
 	.my_sec .pagination {justify-content: center;}
