@@ -986,6 +986,12 @@
 
     	<?php include $path."main/main_popup.php" ?>
 
+		<?php include $path."common/terms_popup.php"; ?>
+
+		<?php include $path."common/privacy_popup.php" ?>
+
+		<?php include $path."common/refund_popup.php" ?>
+
 		
     </div>
 
